@@ -278,14 +278,7 @@ DATA.mercado = {
       <li><b>Receta y boleta con detalle</b> permiten al cliente de Isapre recuperar hasta 1 UF por compra: hay que decirlo.</li>
       <li><b>En Instagram ganan las ópticas con un nicho</b> y con precios a la vista; todo debe terminar en WhatsApp.</li>
       <li><b>Dos apuestas de valor:</b> control de miopía infantil y segundo par a precio cerrado.</li></ol>` },
-    { t: "Tu competencia directa: tarea de una tarde", html: `<p>Lo anterior es el panorama nacional. Lo que más pesa son las ópticas a menos de 1 km de tu local. Busca "óptica" en Google Maps desde tu dirección y anota, para las 5 más cercanas:</p>
-      <div class="desliza"><table class="tabla">
-      <tr><th>Óptica</th><th>Distancia</th><th>Nota y n.º de opiniones en Google</th><th>Seguidores en Instagram</th><th>Última publicación</th><th>Precio de entrada</th><th>Cuotas</th><th>Qué hacen bien</th><th>Qué hacen mal</th></tr>
-      <tr><td>1.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-      <tr><td>2.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-      <tr><td>3.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-      <tr><td>4.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-      <tr><td>5.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table></div>
-      <p>Lee sus opiniones de 1 y 2 estrellas: ahí está la lista de lo que tu óptica debe hacer mejor y contar en redes. Como referencia de tamaño en Instagram: Rotter &amp; Krauss tiene unos 71.000 seguidores, Schilling 42.000 y Place Vendôme 27.000 (diciembre de 2026). Una óptica de barrio con 1.000 seguidores reales del sector ya tiene una audiencia útil.</p>` }
+    { t: "Tu competencia directa: tarea de una tarde", html: `<p>Lo anterior es el panorama nacional. Lo que más pesa son las ópticas a menos de 1 km de tu local. En la sección <a href="#competidores"><b>Competidores</b></a> hay una ficha con lo bueno y lo malo de cada cadena y un formulario para anotar las cinco ópticas más cercanas: nota en Google, Instagram, precio de entrada, cuotas, qué hacen bien y qué hacen mal.</p>
+      <p>Como referencia de tamaño en Instagram: Rotter &amp; Krauss tiene unos 71.000 seguidores, Schilling 42.000 y Place Vendôme 27.000 (diciembre de 2026). Una óptica de barrio con 1.000 seguidores reales del sector ya tiene una audiencia útil.</p>` }
   ]
 };

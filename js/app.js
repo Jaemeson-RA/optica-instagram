@@ -30,7 +30,7 @@
   const VISTAS = [
     ["inicio", "Inicio", "house"], ["guia", "Crear la cuenta", "book-open-check"], ["crear", "Crear posts", "pen-line"],
     ["plantillas", "Plantillas", "layout-template"], ["fotos", "Fotos", "camera"], ["calendario", "Calendario", "calendar-days"], ["gestion", "Gestión", "messages-square"], ["publicidad", "Publicidad", "megaphone"], ["canales", "Otros canales", "share-2"],
-    ["competencia", "Competencia", "store"], ["metricas", "Métricas", "chart-line"], ["ajustes", "Ajustes", "settings"]
+    ["competencia", "Mercado", "store"], ["competidores", "Competidores", "binoculars"], ["metricas", "Métricas", "chart-line"], ["ajustes", "Ajustes", "settings"]
   ];
 
   /* ---------- Datos derivados ---------- */
@@ -68,8 +68,9 @@
     <p class="entrada">Todo lo necesario para abrir la cuenta, publicar con orden y convertir seguidores de ${esc(ajustes.comuna)} en clientes. Parte por la guía y sigue el calendario semana a semana.</p>
     <div class="rejilla">
       <div class="carta"><h3>1. Crear la cuenta</h3><p class="cifra">${hechos} / ${ids.length}</p><p class="gris">pasos listos</p><div class="barra"><i style="width:${hechos / ids.length * 100}%"></i></div><p style="margin-top:14px"><a class="btn primario" href="#guia">${hechos ? "Continuar" : "Empezar"}</a></p></div>
-      <div class="carta"><h3>2. Publicar</h3><p class="cifra">${publicados} / ${todos.length}</p><p class="gris">publicaciones hechas del plan</p><div class="barra"><i style="width:${todos.length ? publicados / todos.length * 100 : 0}%"></i></div><p style="margin-top:14px"><a class="btn" href="#calendario">Ver calendario</a> <a class="btn" href="#crear">Pautas</a> <a class="btn" href="#plantillas">Plantillas</a></p></div>
+      <div class="carta"><h3>2. Publicar</h3><p class="cifra">${publicados} / ${todos.length}</p><p class="gris">publicaciones hechas del plan</p><div class="barra"><i style="width:${todos.length ? publicados / todos.length * 100 : 0}%"></i></div><p style="margin-top:14px"><a class="btn" href="#calendario">Ver calendario</a> <a class="btn" href="#crear">Pautas</a> <a class="btn" href="#plantillas">Plantillas</a> <a class="btn" href="#fotos">Fotos</a></p></div>
       <div class="carta"><h3>3. Vender</h3><p>Responde rápido, mide cada mes y refuerza con publicidad lo que ya funciona.</p><p><a class="btn" href="#gestion">Gestión</a> <a class="btn" href="#publicidad">Publicidad</a> <a class="btn" href="#metricas">Métricas</a></p></div>
+      <div class="carta"><h3>4. Más allá de Instagram</h3><p>Deja listos Google y WhatsApp, y mira qué hacen bien y mal las otras ópticas.</p><p><a class="btn" href="#canales">Otros canales</a> <a class="btn" href="#competencia">Mercado</a> <a class="btn" href="#competidores">Competidores</a></p></div>
     </div>
     <div class="rejilla" style="margin-top:16px">
       <div class="carta"><h2>Próximas publicaciones</h2>${prox.length ? prox.map(p => `<div class="item-lista"><span class="gris">${esc(corto(p.fecha))}</span><button class="titulo" data-post="${p.id}">${esc(p.t)}</button><span class="gris">${esc(p.f)}</span></div>`).join("") : `<p class="gris">No quedan publicaciones pendientes. Agrega nuevas en el calendario.</p>`}</div>
@@ -163,6 +164,36 @@
     <section class="carta" id="canal-cab"><div class="fila separa"><h2>${esc(c.nombre)} <span class="pastilla canal-pri">${esc(c.prioridad)}</span></h2><span><button class="btn chico" data-act="imprimir">Imprimir</button> <button class="btn chico" data-act="reiniciar" data-pref="cn-${c.id}-">Desmarcar todo</button></span></div><p>${esc(c.resumen)}</p><div class="barra"><i style="width:${hechos(c) / claves(c).length * 100}%"></i></div></section>
     ${c.fases.map((f, a) => `<section class="carta"><h2>${esc(f.fase)}</h2>${f.pasos.map((p, b) => { const k = `cn-${c.id}-${a}-${b}`; return `<details class="paso ${ch[k] ? "hecho" : ""}"><summary><input type="checkbox" data-check="${k}" ${ch[k] ? "checked" : ""} aria-label="Paso listo"><span>${esc(p.t)}</span></summary><div class="cuerpo">${fillH(p.d)}</div></details>`; }).join("")}</section>`).join("")}
     <p class="gris">Ayuda oficial: ${c.fuentes.map(f => `<a href="${f[1]}" target="_blank" rel="noopener">${esc(f[0])}</a>`).join(" · ")}. Los menús de estas aplicaciones cambian seguido: si un nombre no coincide, busca el más parecido.</p>`;
+  };
+
+  V.competidores = () => {
+    const K = DATA.competidores, riv = store.get("rivales", []);
+    const li = l => `<ul>${l.map(x => `<li>${fillH(x)}</li>`).join("")}</ul>`;
+    const ficha = c => `<section class="carta comp" id="comp-${c.id}">
+      <div class="fila separa"><h3>${esc(c.nombre)}</h3><span class="gris">${esc(c.tipo)}</span></div>
+      <p class="comp-datos">${c.datos.map(d => `<span><b>${esc(d[0])}:</b> ${esc(d[1])}</span>`).join("")}</p>
+      <div class="comp-dos"><div class="comp-bien"><h4>${ic("thumbs-up")} Lo que hacen bien</h4>${li(c.bien)}</div><div class="comp-mal"><h4>${ic("thumbs-down")} Lo que hacen mal</h4>${li(c.mal)}</div></div>
+      <p class="comp-leccion"><b>Qué copiar:</b> ${fillH(c.copiar)}</p>
+      <p class="comp-leccion"><b>Cómo ganarles:</b> ${fillH(c.ganar)}</p>
+      <p class="gris">Fuentes: ${c.fuentes.map(f => `<a href="${f[1]}" target="_blank" rel="noopener">${esc(f[0])}</a>`).join(" · ")}</p></section>`;
+    const campo = f => f[2] === "area" ? `<label class="ancho">${esc(f[1])}<textarea name="${f[0]}" rows="2" placeholder="${esc(f[3] || "")}"></textarea></label>` : `<label>${esc(f[1])}<input type="text" name="${f[0]}" placeholder="${esc(f[3] || "")}" ${f[0] === "nombre" ? "required" : ""}></label>`;
+    return `<h1>Competidores: qué hacen bien y qué hacen mal</h1>
+    <p class="entrada">${fillH(K.entrada)}</p>
+    <section class="carta"><h2>En una mirada</h2><div class="desliza"><table class="tabla"><tr><th>Competidor</th><th>Precio de entrada</th><th>Su mayor fuerza</th><th>Su punto débil</th></tr>
+      ${K.grupos.map(g => `<tr><th colspan="4">${esc(g.nombre)}</th></tr>` + K.lista.filter(c => c.grupo === g.id).map(c => `<tr><td><button class="titulo" data-act="ir" data-n="comp-${c.id}"><b>${esc(c.nombre)}</b></button></td><td>${esc(c.entrada)}</td><td>${esc(c.fuerza)}</td><td>${esc(c.debil)}</td></tr>`).join("")).join("")}</table></div>
+      <p class="gris">${esc(K.aviso)}</p></section>
+    ${K.grupos.map(g => `<h2 class="comp-grupo">${esc(g.nombre)}</h2><p class="gris comp-sub">${fillH(g.sub)}</p>${K.lista.filter(c => c.grupo === g.id).map(ficha).join("")}`).join("")}
+    <h2 class="comp-grupo">Lo que se repite</h2>
+    <div class="rejilla"><div class="carta comp-bien"><h3>${ic("thumbs-up")} Para copiar</h3>${li(K.patrones.bien)}</div><div class="carta comp-mal"><h3>${ic("thumbs-down")} Para no repetir</h3>${li(K.patrones.mal)}</div></div>
+    <h2 class="comp-grupo" id="comp-barrio">Tus competidores del barrio</h2>
+    <p class="gris comp-sub">Lo anterior es el panorama nacional. Las ópticas que de verdad te quitan clientes están a pocas cuadras: anótalas aquí.</p>
+    <section class="carta"><h3>Cómo revisar una óptica vecina en 20 minutos</h3><div class="lista-check">${K.revision.map((t, n) => casilla("cp-" + n, fillH(t))).join("")}</div></section>
+    <section class="carta"><h3>Agregar una óptica</h3><form id="f-rival"><div class="campos">${K.campos.map(campo).join("")}</div><p style="margin-top:12px"><button class="btn primario">${ic("plus")} Guardar</button></p></form></section>
+    ${riv.length ? `<div class="fila separa"><h3>${riv.length} ${riv.length === 1 ? "óptica anotada" : "ópticas anotadas"}</h3><button class="btn chico" data-act="rivales-csv">${ic("download")} Descargar en Excel</button></div>
+      ${riv.map(r => `<section class="carta comp"><div class="fila separa"><h3>${esc(r.nombre)}</h3><button class="btn chico" data-borrar-rival="${r.id}">Borrar</button></div>
+        <p class="comp-datos">${K.campos.filter(f => f[2] !== "area" && f[0] !== "nombre" && r[f[0]]).map(f => `<span><b>${esc(f[1])}:</b> ${esc(r[f[0]])}</span>`).join("")}</p>
+        <div class="comp-dos"><div class="comp-bien"><h4>${ic("thumbs-up")} Lo que hace bien</h4><p>${esc(r.bien || "Sin anotar")}</p></div><div class="comp-mal"><h4>${ic("thumbs-down")} Lo que hace mal</h4><p>${esc(r.mal || "Sin anotar")}</p></div></div>
+        ${r.idea ? `<p class="comp-leccion"><b>Qué haremos distinto:</b> ${esc(r.idea)}</p>` : ""}</section>`).join("")}` : `<p class="gris">Aún no hay ópticas anotadas. Con cinco ya tienes un buen mapa del barrio.</p>`}`;
   };
 
   V.fotos = () => `<h1>Fotos y videos en el local</h1>
@@ -303,8 +334,8 @@
 
   /* ---------- Tutorial de primera visita ---------- */
   const TUTO = [
-    { t: "Bienvenida a tu plan de Instagram", html: () => `<p>Este sitio es el <b>cuaderno de trabajo</b> de la óptica para Instagram: qué hacer, en qué orden, qué publicar cada semana y cómo saber si funciona.</p>
-      <p>En 2 minutos te mostramos <b>qué hay en cada sección y para qué sirve</b>. Primero te pediremos los datos de la óptica, porque con ellos se escriben solos los textos, los hashtags y las respuestas.</p>
+    { t: "Bienvenida a tu plan de Instagram", html: () => `<p>Este sitio es el <b>cuaderno de trabajo</b> de la óptica para Instagram y sus otros canales: qué hacer, en qué orden, qué publicar cada semana, qué hace la competencia y cómo saber si funciona.</p>
+      <p>En 3 minutos te mostramos <b>qué hay en cada sección y para qué sirve</b>. Primero te pediremos los datos de la óptica, porque con ellos se escriben solos los textos, los hashtags y las respuestas.</p>
       <p class="gris">Lo que escribas y marques se guarda solo en este navegador. Nada se envía a internet.</p>` },
     { t: "Los datos de la óptica", form: true, html: () => {
         const g = store.get("ajustes", {}), c = (k, n) => `<label>${n}<input type="text" name="${k}" value="${esc(g[k] || "")}" placeholder="${esc(CONFIG[k])}"></label>`;
@@ -313,31 +344,37 @@
         <div class="ancho">${c("direccion", "Dirección")}</div><div class="ancho">${c("horario", "Horario")}</div>${c("whatsapp", "WhatsApp")}
         <label>Lunes en que parte el plan<input type="date" name="inicio" value="${esc(ajustes.inicio)}"></label></div>
         <p class="gris" style="margin-top:10px">¿Aún no tienes algún dato, como el nombre definitivo? Déjalo en blanco: se usa el ejemplo y lo cambias después en <b>Ajustes</b>. La fecha de inicio ordena el calendario: la semana 1 parte ese lunes.</p>`; } },
-    { v: "inicio", t: "Inicio: qué toca hoy", html: () => `<p><b>Qué hay:</b> el avance de la puesta en marcha, las publicaciones de esta semana y las próximas fechas importantes.</p>
+    { v: "inicio", t: "Inicio: qué toca hoy", html: () => `<p><b>Qué hay:</b> el avance de la puesta en marcha, las publicaciones de esta semana, las próximas fechas importantes y accesos a todas las secciones.</p>
       <p><b>Para qué:</b> es la página para abrir cada mañana. En un minuto sabes qué publicar hoy y qué falta, sin revisar todo lo demás.</p>` },
-    { v: "guia", t: "Crear la cuenta: el paso a paso", html: () => `<p><b>Qué hay:</b> 16 pasos en 4 etapas para dejar el Instagram de empresa bien armado: cuenta profesional, biografía, botón de WhatsApp, destacadas y primeras publicaciones.</p>
+    { v: "guia", t: "Crear la cuenta: el paso a paso", html: () => `<p><b>Qué hay:</b> ${pasosGuia().length} pasos en ${DATA.guia.length} etapas para dejar el Instagram de empresa bien armado: cuenta profesional, biografía, botón de WhatsApp, destacadas y primeras publicaciones.</p>
       <p><b>Para qué:</b> una cuenta mal configurada pierde clientes aunque publique bien. Marca cada paso al terminarlo; el avance se ve en Inicio. <b>Empieza por aquí</b> y hazlo una sola vez.</p>` },
     { v: "crear", t: "Crear posts: cómo hacer una buena publicación", html: () => `<p><b>Qué hay:</b> las pautas de fotos, Reels, carruseles, textos e historias, lo que la norma chilena no permite decir y una lista de revisión antes de publicar.</p>
       <p><b>Para qué:</b> para que cualquier persona del equipo pueda publicar con la misma calidad. Léela completa una vez y vuelve a la lista de revisión cada vez que publiques.</p>` },
-    { v: "plantillas", t: "Plantillas y Fotos: el material", html: () => `<p><b>Qué hay:</b> en <b>Plantillas</b>, ocho diseños de posts e historias con los colores de la maqueta: cambias el texto, subes tu foto y descargas la imagen. En <b>Fotos</b>, cómo sacar con el celular buenas fotos de marcos, clientes y del local, y un texto para pedir permiso a quien aparece.</p>
-      <p><b>Para qué:</b> lo que más frena es no tener qué subir. Con una sesión de fotos de una hora al mes y las plantillas, el material de todo el mes queda listo.</p>` },
-    { v: "calendario", t: "Calendario: 12 semanas ya escritas", html: () => `<p><b>Qué hay:</b> 36 publicaciones (martes, jueves y sábado) con la idea, el texto listo para copiar y los hashtags. Puedes agregar las tuyas, marcar el estado de cada una y exportar a Excel o al calendario del celular.</p>
+    { v: "plantillas", t: "Plantillas: imágenes listas en un minuto", html: () => `<p><b>Qué hay:</b> ${Object.keys(PL.MODELOS).length} diseños de publicaciones e historias (oferta, consejo, modelo nuevo, opinión de cliente, aviso…) en los cuatro estilos de la maqueta. Cambias el texto, subes tu foto y descargas la imagen.</p>
+      <p><b>Para qué:</b> para que todo lo que se publica se vea de la misma marca, sin diseñador ni programas. La imagen sale en la medida exacta de Instagram.</p>` },
+    { v: "fotos", t: "Fotos: el material del mes", html: () => `<p><b>Qué hay:</b> cómo sacar con el celular buenas fotos y videos de marcos, clientes y del local, una lista para revisar antes de disparar y un texto de autorización para quien aparece en las fotos.</p>
+      <p><b>Para qué:</b> lo que más frena es no tener qué subir. Con una sesión de una hora al mes queda listo el material de todo el mes.</p>` },
+    { v: "calendario", t: "Calendario: 12 semanas ya escritas", html: () => `<p><b>Qué hay:</b> ${DATA.posts.length} publicaciones (martes, jueves y sábado) con la idea, el texto listo para copiar y los hashtags. Puedes agregar las tuyas, marcar el estado de cada una y exportar a Excel o al calendario del celular.</p>
       <p><b>Para qué:</b> lo más difícil de Instagram es la constancia. Con el plan escrito, solo falta sacar la foto o grabar el video. Toca cualquier publicación para ver su texto.</p>` },
-    { v: "gestion", t: "Gestión: el día a día", html: () => `<p><b>Qué hay:</b> la rutina diaria y semanal, respuestas rápidas para las preguntas de siempre (precio, horario, receta, cuotas), grupos de hashtags y qué hacer ante un reclamo.</p>
+    { v: "gestion", t: "Gestión: el día a día", html: () => `<p><b>Qué hay:</b> la rutina diaria, semanal y mensual, respuestas rápidas para las preguntas de siempre (precio, horario, receta, cuotas), grupos de hashtags y qué hacer ante un reclamo.</p>
       <p><b>Para qué:</b> en Instagram la venta se cierra en los mensajes. Responder rápido y bien vale más que una publicación perfecta. Cada respuesta se copia con un toque.</p>` },
     { v: "publicidad", t: "Publicidad: anuncios pagados", html: () => `<p><b>Qué hay:</b> la guía para anunciar con Meta: qué documentos piden, cómo se paga, el IVA, los pasos para crear la primera campaña y una calculadora del costo mensual.</p>
       <p><b>Para qué:</b> para saber cuánto presupuestar antes de gastar. No es para el primer día: conviene tener la cuenta armada y unas 9 publicaciones antes de invertir.</p>` },
     { v: "canales", t: "Otros canales: Google, WhatsApp, TikTok y LinkedIn", html: () => `<p><b>Qué hay:</b> cuatro guías paso a paso, con casillas y textos para copiar: la ficha de Google (para aparecer en Maps y juntar opiniones), WhatsApp Business (mensajes automáticos, respuestas rápidas, catálogo), TikTok y LinkedIn.</p>
       <p><b>Para qué:</b> quien te descubre en Instagram te busca después en Google y te escribe por WhatsApp. La ficha de Google y WhatsApp Business conviene dejarlos listos la primera semana; TikTok y LinkedIn pueden esperar.</p>` },
-    { v: "competencia", t: "Competencia: el estudio de mercado", html: () => `<p><b>Qué hay:</b> cuánta gente necesita lentes, quién vende más, precios por marca y por tipo de cristal, cuotas, Fonasa e Isapres, normas, qué publican las otras ópticas y las tendencias.</p>
-      <p><b>Para qué:</b> para fijar precios, elegir en qué diferenciarse y sacar ideas de contenido. Al final hay una tarea: anotar las 5 ópticas más cercanas al local.</p>` },
+    { v: "competencia", t: "Mercado: el estudio completo", html: () => `<p><b>Qué hay:</b> cuánta gente necesita lentes, quién vende más, precios por marca y por tipo de cristal, cuotas, Fonasa e Isapres, normas, y las tendencias. Tiene un índice para saltar a cada tema.</p>
+      <p><b>Para qué:</b> para fijar precios, elegir en qué diferenciarse y sacar ideas de contenido. Es material de consulta: no hace falta leerlo de corrido.</p>` },
+    { v: "competidores", t: "Competidores: qué hacen bien y mal", html: () => `<p><b>Qué hay:</b> una ficha por cada cadena, óptica en línea y óptica independiente destacada: lo que hacen bien, lo que hacen mal, qué copiar y cómo ganarles. Al final, un formulario para anotar las ópticas de tu barrio.</p>
+      <p><b>Para qué:</b> para no competir a ciegas. La tarea más útil de todo el sitio está aquí: revisar las cinco ópticas más cercanas al local y anotar en qué puedes ser mejor.</p>` },
     { v: "metricas", t: "Métricas: saber si funciona", html: () => `<p><b>Qué hay:</b> un formulario para anotar una vez al mes los números que importan y un historial para compararlos.</p>
       <p><b>Para qué:</b> los me gusta no pagan las cuentas. Lo que se mide aquí es cuántas conversaciones y ventas llegan desde Instagram. Son 5 minutos al mes.</p>` },
-    { v: "ajustes", t: "Ajustes y Maqueta web", html: () => `<p><b>Ajustes:</b> aquí cambias los datos de la óptica cuando quieras y descargas un <b>respaldo</b>. Como todo se guarda en este navegador, el respaldo sirve para pasar tu avance a otro computador o al celular.</p>
-      <p><b>Maqueta web</b> (último enlace del menú): cuatro propuestas de estilo para un futuro sitio web de la óptica. Sirve para elegir colores y tipografías que después se usan también en Instagram.</p>` },
+    { v: "ajustes", t: "Ajustes, respaldo y Maqueta web", html: () => `<p><b>Ajustes:</b> aquí cambias los datos de la óptica cuando quieras y descargas un <b>respaldo</b>. Todo lo que marcas y escribes (pasos, publicaciones, métricas, ópticas del barrio) se guarda solo en este navegador: el respaldo sirve para pasarlo a otro computador o al celular.</p>
+      <p><b>Maqueta web</b> (penúltimo enlace del menú): cuatro propuestas de estilo para un futuro sitio web de la óptica. Sirve para elegir colores y tipografías, que después se usan también en las Plantillas.</p>
+      <p><b>Tutorial</b> (último enlace del menú): vuelve a abrir este recorrido.</p>` },
     { v: "inicio", t: "Por dónde empezar", html: () => `<ol><li><b>Hoy:</b> sigue los pasos de <b>Crear la cuenta</b>.</li>
-      <li><b>Esta semana:</b> lee <b>Crear posts</b> y prepara las 3 primeras publicaciones del <b>Calendario</b>.</li>
+      <li><b>Esta semana:</b> deja listos la ficha de Google y WhatsApp Business (<b>Otros canales</b>), lee <b>Crear posts</b> y prepara las 3 primeras publicaciones del <b>Calendario</b> con ayuda de <b>Fotos</b> y <b>Plantillas</b>.</li>
       <li><b>Cada día:</b> abre <b>Inicio</b> y responde los mensajes con ayuda de <b>Gestión</b>.</li>
+      <li><b>En el primer mes:</b> anota en <b>Competidores</b> las cinco ópticas más cercanas y elige el estilo en la <b>Maqueta web</b>.</li>
       <li><b>Al mes:</b> anota los números en <b>Métricas</b> y recién ahí evalúa <b>Publicidad</b>.</li></ol>
       <p class="gris">Puedes volver a ver este recorrido cuando quieras con el botón <b>Tutorial</b> del menú.</p>` }
   ];
@@ -382,6 +419,7 @@
     if (d.plan) { $("#ad-dia").value = DATA.ads.planes[d.plan].dia; return calcAds(); }
     if (d.copiarResp) return copiar(fill(DATA.respuestas[d.copiarResp].x));
     if (d.copiarHash) return copiar(fill(DATA.hashtags[d.copiarHash]));
+    if (d.borrarRival) { if (confirm("¿Borrar esta óptica de tu lista?")) { store.set("rivales", store.get("rivales", []).filter(r => r.id !== d.borrarRival)); pintar(); } return; }
     if (d.borrarKpi) { store.set("kpis", store.get("kpis", []).filter(k => k.mes !== d.borrarKpi)); return pintar(); }
     if (d.borrarPost) { store.set("propios", store.get("propios", []).filter(p => p.id !== d.borrarPost)); dlg.close(); return pintar(); }
     if (d.act && d.act.startsWith("tuto")) ev.preventDefault();
@@ -394,6 +432,8 @@
       case "pl-textos": delete pl.val[pl.modelo]; pintar(); break;
       case "pl-bajar": $("#pl-lienzo").toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `${pl.modelo}-${pl.formato}-estilo${pl.estilo}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); aviso("Imagen descargada"); }, "image/png"); break;
       case "copiar-aut": copiar(fill(DATA.autorizacion)); break;
+      case "ir": document.getElementById(d.n).scrollIntoView({ behavior: "smooth", block: "start" }); break;
+      case "rivales-csv": { const q = s => `"${String(s || "").replace(/"/g, '""')}"`, cs = DATA.competidores.campos; descargar("competidores-del-barrio.csv", "\ufeff" + [cs.map(f => f[1]), ...store.get("rivales", []).map(r => cs.map(f => r[f[0]]))].map(f => f.map(q).join(";")).join("\r\n"), "text/csv;charset=utf-8"); break; }
       case "copiar-pre": copiar(t.parentElement.querySelector("pre").textContent); break;
       case "canal": canal = d.n; store.set("canal", canal); pintar(); $("#canal-cab").scrollIntoView({ block: "start" }); break;
       case "tuto-ir": tuto(+d.n); break;
@@ -433,6 +473,7 @@
     if (f.id === "f-ajustes") { Object.keys(o).forEach(k => o[k] = o[k].trim()); o.usuario = o.usuario.replace(/^@/, ""); ajustes = { ...CONFIG, ...o }; store.set("ajustes", o); cal = null; pintar(); aviso("Datos guardados"); }
     if (f.id === "f-post") { const l = store.get("propios", []); l.push({ id: "x" + Date.now(), fecha: o.fecha, f: o.f, p: o.p, t: o.t.trim(), i: o.i.trim(), c: o.c.trim(), h: "" }); store.set("propios", l); const n = pd(o.fecha); cal.y = n.getFullYear(); cal.m = n.getMonth(); dlg.close(); pintar(); aviso("Publicación agregada"); }
     if (f.id === "f-tuto") { const g = store.get("ajustes", {}); Object.keys(o).forEach(k => { const x = o[k].trim(); if (x) g[k] = k === "usuario" ? x.replace(/^@/, "") : x; }); store.set("ajustes", g); ajustes = { ...CONFIG, ...g }; cal = null; pintar(); tuto(tutoN + 1); }
+    if (f.id === "f-rival") { Object.keys(o).forEach(k => o[k] = o[k].trim()); if (!o.nombre) return; const l = store.get("rivales", []); l.push({ id: "r" + Date.now(), ...o }); store.set("rivales", l); pintar(); aviso("Óptica guardada"); }
     if (f.id === "f-kpi") { const fila = { mes: o.mes }; DATA.kpis.forEach(k => { if (o[k[0]] !== "") fila[k[0]] = +o[k[0]]; }); const l = store.get("kpis", []).filter(k => k.mes !== o.mes); l.push(fila); store.set("kpis", l); pintar(); aviso("Mes guardado"); }
   });
 
