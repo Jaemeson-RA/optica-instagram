@@ -189,3 +189,19 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
 @media (max-width: 860px) { .pl { grid-template-columns: 1fr; } .pl-vista { position: static; order: -1; } .pl-vista canvas { max-height: 60vh; width: auto; max-width: 100%; } }
 @media print { .pl, .pl-galeria { display: none; } }
 pre { overflow-wrap: anywhere; }
+
+/* Otros canales */
+.ic-share-2 { -webkit-mask-image: url(../icons/share-2.svg); mask-image: url(../icons/share-2.svg); }
+.ic-map-pinned { -webkit-mask-image: url(../icons/map-pinned.svg); mask-image: url(../icons/map-pinned.svg); }
+.ic-message-circle { -webkit-mask-image: url(../icons/message-circle.svg); mask-image: url(../icons/message-circle.svg); }
+.ic-video { -webkit-mask-image: url(../icons/video.svg); mask-image: url(../icons/video.svg); }
+.ic-briefcase { -webkit-mask-image: url(../icons/briefcase.svg); mask-image: url(../icons/briefcase.svg); }
+.canales-sel { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.canales-sel .btn small { opacity: .7; font-weight: 500; margin-left: 4px; }
+.canal-pri { background: var(--suave); vertical-align: middle; margin-left: 6px; }
+.copia { margin: 8px 0 14px; }
+.copia pre { margin: 0 0 6px; }
+.paso .cuerpo ul, .paso .cuerpo ol { padding-left: 1.2em; margin: .4em 0 .8em; }
+.paso .cuerpo li { margin-bottom: .35em; }
+@media (max-width: 560px) { .canales-sel .btn { flex: 1 1 calc(50% - 8px); justify-content: center; } }
+@media print { .canales-sel, .copia .btn { display: none; } }

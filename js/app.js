@@ -29,7 +29,7 @@
 
   const VISTAS = [
     ["inicio", "Inicio", "house"], ["guia", "Crear la cuenta", "book-open-check"], ["crear", "Crear posts", "pen-line"],
-    ["plantillas", "Plantillas", "layout-template"], ["fotos", "Fotos", "camera"], ["calendario", "Calendario", "calendar-days"], ["gestion", "Gestión", "messages-square"], ["publicidad", "Publicidad", "megaphone"],
+    ["plantillas", "Plantillas", "layout-template"], ["fotos", "Fotos", "camera"], ["calendario", "Calendario", "calendar-days"], ["gestion", "Gestión", "messages-square"], ["publicidad", "Publicidad", "megaphone"], ["canales", "Otros canales", "share-2"],
     ["competencia", "Competencia", "store"], ["metricas", "Métricas", "chart-line"], ["ajustes", "Ajustes", "settings"]
   ];
 
@@ -148,6 +148,21 @@
         <li>En <b>historias</b>, el diseño deja libre arriba y abajo para los botones de Instagram.</li></ol>
         <p class="gris">El nombre y el usuario que aparecen al pie salen de <a href="#ajustes">Ajustes</a>.</p></section>
     </div>`;
+  };
+
+  let canal = store.get("canal", "google");
+  V.canales = () => {
+    const ch = checks();
+    const c = DATA.canales.find(x => x.id === canal) || DATA.canales[0];
+    const claves = x => x.fases.flatMap((f, a) => f.pasos.map((_, b) => `cn-${x.id}-${a}-${b}`));
+    const hechos = x => claves(x).filter(k => ch[k]).length;
+    return `<h1>Otros canales</h1>
+    <p class="entrada">Instagram no trabaja solo. Estas cuatro guías cubren la ficha de Google, WhatsApp Business, TikTok y LinkedIn: qué aporta cada uno, cómo crearlo paso a paso y textos listos para copiar.</p>
+    <section class="carta"><h2>En qué orden</h2><div class="desliza"><table class="tabla"><tr><th></th><th>Canal</th><th>Cuándo</th><th>Para qué</th><th>Tiempo</th></tr>${DATA.canalesOrden.map(o => `<tr>${o.map((x, n) => `<td>${n === 1 ? "<b>" + esc(x) + "</b>" : esc(x)}</td>`).join("")}</tr>`).join("")}</table></div></section>
+    <div class="canales-sel" role="tablist">${DATA.canales.map(x => `<button class="btn ${x.id === c.id ? "primario" : ""}" role="tab" aria-selected="${x.id === c.id}" data-act="canal" data-n="${x.id}">${ic(x.icono)} ${esc(x.nombre)} <small>${hechos(x)}/${claves(x).length}</small></button>`).join("")}</div>
+    <section class="carta" id="canal-cab"><div class="fila separa"><h2>${esc(c.nombre)} <span class="pastilla canal-pri">${esc(c.prioridad)}</span></h2><span><button class="btn chico" data-act="imprimir">Imprimir</button> <button class="btn chico" data-act="reiniciar" data-pref="cn-${c.id}-">Desmarcar todo</button></span></div><p>${esc(c.resumen)}</p><div class="barra"><i style="width:${hechos(c) / claves(c).length * 100}%"></i></div></section>
+    ${c.fases.map((f, a) => `<section class="carta"><h2>${esc(f.fase)}</h2>${f.pasos.map((p, b) => { const k = `cn-${c.id}-${a}-${b}`; return `<details class="paso ${ch[k] ? "hecho" : ""}"><summary><input type="checkbox" data-check="${k}" ${ch[k] ? "checked" : ""} aria-label="Paso listo"><span>${esc(p.t)}</span></summary><div class="cuerpo">${fillH(p.d)}</div></details>`; }).join("")}</section>`).join("")}
+    <p class="gris">Ayuda oficial: ${c.fuentes.map(f => `<a href="${f[1]}" target="_blank" rel="noopener">${esc(f[0])}</a>`).join(" · ")}. Los menús de estas aplicaciones cambian seguido: si un nombre no coincide, busca el más parecido.</p>`;
   };
 
   V.fotos = () => `<h1>Fotos y videos en el local</h1>
@@ -312,6 +327,8 @@
       <p><b>Para qué:</b> en Instagram la venta se cierra en los mensajes. Responder rápido y bien vale más que una publicación perfecta. Cada respuesta se copia con un toque.</p>` },
     { v: "publicidad", t: "Publicidad: anuncios pagados", html: () => `<p><b>Qué hay:</b> la guía para anunciar con Meta: qué documentos piden, cómo se paga, el IVA, los pasos para crear la primera campaña y una calculadora del costo mensual.</p>
       <p><b>Para qué:</b> para saber cuánto presupuestar antes de gastar. No es para el primer día: conviene tener la cuenta armada y unas 9 publicaciones antes de invertir.</p>` },
+    { v: "canales", t: "Otros canales: Google, WhatsApp, TikTok y LinkedIn", html: () => `<p><b>Qué hay:</b> cuatro guías paso a paso, con casillas y textos para copiar: la ficha de Google (para aparecer en Maps y juntar opiniones), WhatsApp Business (mensajes automáticos, respuestas rápidas, catálogo), TikTok y LinkedIn.</p>
+      <p><b>Para qué:</b> quien te descubre en Instagram te busca después en Google y te escribe por WhatsApp. La ficha de Google y WhatsApp Business conviene dejarlos listos la primera semana; TikTok y LinkedIn pueden esperar.</p>` },
     { v: "competencia", t: "Competencia: el estudio de mercado", html: () => `<p><b>Qué hay:</b> cuánta gente necesita lentes, quién vende más, precios por marca y por tipo de cristal, cuotas, Fonasa e Isapres, normas, qué publican las otras ópticas y las tendencias.</p>
       <p><b>Para qué:</b> para fijar precios, elegir en qué diferenciarse y sacar ideas de contenido. Al final hay una tarea: anotar las 5 ópticas más cercanas al local.</p>` },
     { v: "metricas", t: "Métricas: saber si funciona", html: () => `<p><b>Qué hay:</b> un formulario para anotar una vez al mes los números que importan y un historial para compararlos.</p>
@@ -377,6 +394,8 @@
       case "pl-textos": delete pl.val[pl.modelo]; pintar(); break;
       case "pl-bajar": $("#pl-lienzo").toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `${pl.modelo}-${pl.formato}-estilo${pl.estilo}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); aviso("Imagen descargada"); }, "image/png"); break;
       case "copiar-aut": copiar(fill(DATA.autorizacion)); break;
+      case "copiar-pre": copiar(t.parentElement.querySelector("pre").textContent); break;
+      case "canal": canal = d.n; store.set("canal", canal); pintar(); $("#canal-cab").scrollIntoView({ block: "start" }); break;
       case "tuto-ir": tuto(+d.n); break;
       case "tuto-fin": dlg.close(); location.hash = "guia"; break;
       case "imprimir": document.querySelectorAll("#vista details").forEach(x => x.open = true); print(); break;
