@@ -29,7 +29,7 @@
 
   const VISTAS = [
     ["inicio", "Inicio", "house"], ["guia", "Crear la cuenta", "book-open-check"], ["crear", "Crear posts", "pen-line"],
-    ["calendario", "Calendario", "calendar-days"], ["gestion", "Gestión", "messages-square"], ["publicidad", "Publicidad", "megaphone"],
+    ["plantillas", "Plantillas", "layout-template"], ["fotos", "Fotos", "camera"], ["calendario", "Calendario", "calendar-days"], ["gestion", "Gestión", "messages-square"], ["publicidad", "Publicidad", "megaphone"],
     ["competencia", "Competencia", "store"], ["metricas", "Métricas", "chart-line"], ["ajustes", "Ajustes", "settings"]
   ];
 
@@ -68,7 +68,7 @@
     <p class="entrada">Todo lo necesario para abrir la cuenta, publicar con orden y convertir seguidores de ${esc(ajustes.comuna)} en clientes. Parte por la guía y sigue el calendario semana a semana.</p>
     <div class="rejilla">
       <div class="carta"><h3>1. Crear la cuenta</h3><p class="cifra">${hechos} / ${ids.length}</p><p class="gris">pasos listos</p><div class="barra"><i style="width:${hechos / ids.length * 100}%"></i></div><p style="margin-top:14px"><a class="btn primario" href="#guia">${hechos ? "Continuar" : "Empezar"}</a></p></div>
-      <div class="carta"><h3>2. Publicar</h3><p class="cifra">${publicados} / ${todos.length}</p><p class="gris">publicaciones hechas del plan</p><div class="barra"><i style="width:${todos.length ? publicados / todos.length * 100 : 0}%"></i></div><p style="margin-top:14px"><a class="btn" href="#calendario">Ver calendario</a> <a class="btn" href="#crear">Pautas</a></p></div>
+      <div class="carta"><h3>2. Publicar</h3><p class="cifra">${publicados} / ${todos.length}</p><p class="gris">publicaciones hechas del plan</p><div class="barra"><i style="width:${todos.length ? publicados / todos.length * 100 : 0}%"></i></div><p style="margin-top:14px"><a class="btn" href="#calendario">Ver calendario</a> <a class="btn" href="#crear">Pautas</a> <a class="btn" href="#plantillas">Plantillas</a></p></div>
       <div class="carta"><h3>3. Vender</h3><p>Responde rápido, mide cada mes y refuerza con publicidad lo que ya funciona.</p><p><a class="btn" href="#gestion">Gestión</a> <a class="btn" href="#publicidad">Publicidad</a> <a class="btn" href="#metricas">Métricas</a></p></div>
     </div>
     <div class="rejilla" style="margin-top:16px">
@@ -96,6 +96,68 @@
     <p class="entrada">Pautas para que cada publicación se vea profesional y se entienda en dos segundos. Vuelve a esta página cada vez que prepares la semana.</p>
     ${secciones(DATA.crear)}
     <section class="carta"><div class="fila separa"><h2>Antes de publicar</h2><button class="btn chico" data-act="reiniciar" data-pref="c-">Desmarcar todo</button></div><div class="lista-check">${DATA.checklistPost.map((t, n) => casilla("c-" + n, esc(t))).join("")}</div></section>`;
+
+  /* ---------- Plantillas de posts e historias (js/plantillas.js) ---------- */
+  const pl = { estilo: 1, formato: "post", modelo: "oferta", ...store.get("plantilla", {}), val: {}, fotos: {} };
+  if (!PL.MODELOS[pl.modelo]) pl.modelo = "oferta";
+  const PL_FOTO = { modelo: "maqueta/fotos/prod-5.jpg", foto: "maqueta/fotos/cat-sol.jpg" }, plImg = {};
+  const plGuardar = () => store.set("plantilla", { estilo: pl.estilo, formato: pl.formato, modelo: pl.modelo });
+  const plDef = f => { const t = fill(f[2]); return f[3] ? t.replace(/ · /g, "\n") : t; };
+  const plVal = m => { const o = {}; PL.MODELOS[m].campos.forEach(f => { o[f[0]] = pl.val[m] && pl.val[m][f[0]] != null ? pl.val[m][f[0]] : plDef(f); }); return o; };
+  const plFoto = m => pl.fotos[m] || plImg[PL_FOTO[m]] || null;
+  const plCargarImg = src => plImg[src] ? Promise.resolve() : new Promise(r => { const i = new Image(); i.onload = () => { plImg[src] = i; r(); }; i.onerror = r; i.src = src; });
+  function plDibujar(soloGrande) {
+    const cv = $("#pl-lienzo"); if (!cv) return;
+    const o = m => ({ estilo: pl.estilo, formato: pl.formato, modelo: m, valores: plVal(m), foto: plFoto(m), marca: { nombre: ajustes.nombre, usuario: ajustes.usuario } });
+    PL.dibujar(cv, o(pl.modelo));
+    if (!soloGrande) document.querySelectorAll("canvas[data-mini]").forEach(c => PL.dibujar(c, { ...o(c.dataset.mini), ancho: 324 }));
+  }
+  function plListo() { plDibujar(); Promise.all([PL.cargar(pl.estilo), ...Object.values(PL_FOTO).map(plCargarImg)]).then(() => plDibujar()); }
+
+  V.plantillas = () => {
+    const E = PL.ESTILOS[pl.estilo], M = PL.MODELOS[pl.modelo], v = plVal(pl.modelo);
+    const op = (act, n, txt, on) => `<button class="btn chico ${on ? "primario" : ""}" data-act="${act}" data-n="${n}" aria-pressed="${on}">${txt}</button>`;
+    return `<h1>Plantillas de posts e historias</h1>
+    <p class="entrada">Ocho diseños listos, con los colores y tipografías de los cuatro estilos de la <a href="maqueta/">maqueta web</a>. Elige uno, cambia el texto, sube tu foto y descarga la imagen lista para publicar.</p>
+    <div class="pl">
+      <section class="carta">
+        <h2>1. Estilo y formato</h2>
+        <p class="fila">${Object.entries(PL.ESTILOS).map(([n, e]) => op("pl-estilo", n, `<i class="pl-color" style="background:${e.oscuro}"></i><i class="pl-color" style="background:${e.acento}"></i>${n}. ${e.n}`, +n === +pl.estilo)).join("")}</p>
+        <p class="fila">${op("pl-formato", "post", "Post · 4:5", pl.formato !== "historia")}${op("pl-formato", "historia", "Historia · 9:16", pl.formato === "historia")}</p>
+        <h2>2. Diseño</h2>
+        <div class="campos"><label class="ancho">Plantilla<select id="pl-modelo">${Object.entries(PL.MODELOS).map(([k, m]) => `<option value="${k}" ${k === pl.modelo ? "selected" : ""}>${esc(m.n)}</option>`).join("")}</select></label></div>
+        <p class="gris" style="margin-top:8px">${esc(M.uso)}</p>
+        <h2>3. Texto${M.foto ? " y foto" : ""}</h2>
+        <div class="campos">${M.campos.map(f => `<label class="ancho">${esc(f[1])}${f[3] ? `<textarea rows="3" data-pl-campo="${f[0]}">${esc(v[f[0]])}</textarea>` : `<input type="text" data-pl-campo="${f[0]}" value="${esc(v[f[0]])}">`}</label>`).join("")}</div>
+        ${M.foto ? `<p class="fila" style="margin-top:12px"><label class="btn">${ic("upload")} Subir mi foto<input type="file" id="pl-foto" accept="image/*" hidden></label>${pl.fotos[pl.modelo] ? `<button class="btn" data-act="pl-sin-foto">Volver a la foto de ejemplo</button>` : ""}</p><p class="gris">La foto no sale de tu equipo: solo se usa aquí para armar la imagen.</p>` : ""}
+        <p class="fila" style="margin-top:14px"><button class="btn primario" data-act="pl-bajar">${ic("download")} Descargar imagen</button><button class="btn" data-act="pl-textos">Volver a los textos de ejemplo</button></p>
+      </section>
+      <section class="carta pl-vista"><canvas id="pl-lienzo" role="img" aria-label="Vista previa: ${esc(M.n)}, estilo ${esc(E.n)}"></canvas><p class="gris">${pl.formato === "historia" ? "Historia · 1080 × 1920 px" : "Post · 1080 × 1350 px"} · PNG</p></section>
+    </div>
+    <section class="carta"><h2>Los ocho diseños en estilo ${esc(E.n)}</h2><p class="gris">Toca uno para editarlo.</p>
+      <div class="pl-galeria">${Object.entries(PL.MODELOS).map(([k, m]) => `<button data-act="pl-modelo" data-n="${k}" class="${k === pl.modelo ? "activo" : ""}"><canvas data-mini="${k}"></canvas><span>${esc(m.n)}</span></button>`).join("")}</div></section>
+    <div class="rejilla">
+      <section class="carta"><h2>Colores y tipografías: ${esc(E.n)}</h2><p class="gris">Para usar los mismos en Canva, en las historias o en la gráfica del local.</p>
+        <div class="pl-paleta">${[["Fondo claro", E.claro], ["Fondo alterno", E.medio], ["Oscuro", E.oscuro], ["Acento", E.acento]].map(c => `<div><i style="background:${c[1]}"></i><b>${c[0]}</b><code>${c[1]}</code></div>`).join("")}</div>
+        <p style="margin-top:12px"><b>Títulos:</b> ${esc(E.fam[0])}<br><b>Textos:</b> ${esc(E.fam[1])}</p><p class="gris">Son tipografías gratuitas de Google Fonts y están en Canva con el mismo nombre.</p></section>
+      <section class="carta"><h2>Cómo usarlas</h2><ol>
+        <li>Elijan <b>un solo estilo</b> y manténganlo: el perfil se reconoce cuando todo se ve de la misma familia.</li>
+        <li>Combinen: de cada tres publicaciones, que al menos dos sean <b>fotos reales</b> del local, los marcos o el equipo. Las plantillas son el apoyo, no el perfil entero.</li>
+        <li><b>Poco texto:</b> un titular que se lea en dos segundos. El detalle va en el texto de la publicación.</li>
+        <li>Descarguen la imagen, pásenla al celular y súbanla a Instagram. El texto y los hashtags están en el <a href="#calendario">Calendario</a>.</li>
+        <li>En <b>historias</b>, el diseño deja libre arriba y abajo para los botones de Instagram.</li></ol>
+        <p class="gris">El nombre y el usuario que aparecen al pie salen de <a href="#ajustes">Ajustes</a>.</p></section>
+    </div>`;
+  };
+
+  V.fotos = () => `<h1>Fotos y videos en el local</h1>
+    <p class="entrada">Cómo sacar con el celular fotos de marcos, clientes y del local que se vean profesionales. Una hora al mes alcanza para tener material de todo el mes.</p>
+    <section class="carta"><div class="fila separa"><h2>Antes de disparar</h2><button class="btn chico" data-act="reiniciar" data-pref="f-">Desmarcar todo</button></div><div class="lista-check">${DATA.checklistFoto.map((t, n) => casilla("f-" + n, esc(t))).join("")}</div></section>
+    ${secciones(DATA.fotos)}
+    <section class="carta"><div class="fila separa"><h2>Autorización para publicar fotos de personas</h2><button class="btn chico primario" data-act="copiar-aut">${ic("copy")} Copiar texto</button></div>
+      <p>La imagen de una persona es un dato personal: para publicarla con fines comerciales se necesita su consentimiento, y el de la madre, el padre o quien tenga el cuidado cuando es menor de edad. Lo más simple es una hoja firmada que se guarda en el local. Para una historia del momento, al menos un «sí» por escrito en WhatsApp.</p>
+      <pre>${esc(fill(DATA.autorizacion))}</pre>
+      <p class="gris">Es un modelo de referencia, no asesoría legal. Pide a tu abogado o contador que lo revise según la ley chilena de protección de datos personales.</p></section>`;
 
   let cal = null;
   V.calendario = () => {
@@ -242,6 +304,8 @@
       <p><b>Para qué:</b> una cuenta mal configurada pierde clientes aunque publique bien. Marca cada paso al terminarlo; el avance se ve en Inicio. <b>Empieza por aquí</b> y hazlo una sola vez.</p>` },
     { v: "crear", t: "Crear posts: cómo hacer una buena publicación", html: () => `<p><b>Qué hay:</b> las pautas de fotos, Reels, carruseles, textos e historias, lo que la norma chilena no permite decir y una lista de revisión antes de publicar.</p>
       <p><b>Para qué:</b> para que cualquier persona del equipo pueda publicar con la misma calidad. Léela completa una vez y vuelve a la lista de revisión cada vez que publiques.</p>` },
+    { v: "plantillas", t: "Plantillas y Fotos: el material", html: () => `<p><b>Qué hay:</b> en <b>Plantillas</b>, ocho diseños de posts e historias con los colores de la maqueta: cambias el texto, subes tu foto y descargas la imagen. En <b>Fotos</b>, cómo sacar con el celular buenas fotos de marcos, clientes y del local, y un texto para pedir permiso a quien aparece.</p>
+      <p><b>Para qué:</b> lo que más frena es no tener qué subir. Con una sesión de fotos de una hora al mes y las plantillas, el material de todo el mes queda listo.</p>` },
     { v: "calendario", t: "Calendario: 12 semanas ya escritas", html: () => `<p><b>Qué hay:</b> 36 publicaciones (martes, jueves y sábado) con la idea, el texto listo para copiar y los hashtags. Puedes agregar las tuyas, marcar el estado de cada una y exportar a Excel o al calendario del celular.</p>
       <p><b>Para qué:</b> lo más difícil de Instagram es la constancia. Con el plan escrito, solo falta sacar la foto o grabar el video. Toca cualquier publicación para ver su texto.</p>` },
     { v: "gestion", t: "Gestión: el día a día", html: () => `<p><b>Qué hay:</b> la rutina diaria y semanal, respuestas rápidas para las preguntas de siempre (precio, horario, receta, cuotas), grupos de hashtags y qué hacer ante un reclamo.</p>
@@ -286,6 +350,7 @@
     $("#vista").innerHTML = V[v]();
     document.querySelectorAll("#vista details summary span").forEach(s => { if (abiertos.includes(s.textContent)) s.closest("details").open = true; });
     if (v === "publicidad") calcAds();
+    if (v === "plantillas") plListo();
     document.title = `${VISTAS.find(x => x[0] === v)[1]} · ${ajustes.nombre}`;
   }
   addEventListener("hashchange", () => { pintar(); scrollTo(0, 0); $("#vista").focus({ preventScroll: true }); });
@@ -305,6 +370,13 @@
     if (d.act && d.act.startsWith("tuto")) ev.preventDefault();
     switch (d.act) {
       case "cerrar": dlg.close(); break;
+      case "pl-estilo": pl.estilo = +d.n; plGuardar(); pintar(); break;
+      case "pl-formato": pl.formato = d.n; plGuardar(); pintar(); break;
+      case "pl-modelo": pl.modelo = d.n; plGuardar(); pintar(); $("#pl-lienzo").scrollIntoView({ block: "center" }); break;
+      case "pl-sin-foto": delete pl.fotos[pl.modelo]; pintar(); break;
+      case "pl-textos": delete pl.val[pl.modelo]; pintar(); break;
+      case "pl-bajar": $("#pl-lienzo").toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `${pl.modelo}-${pl.formato}-estilo${pl.estilo}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); aviso("Imagen descargada"); }, "image/png"); break;
+      case "copiar-aut": copiar(fill(DATA.autorizacion)); break;
       case "tuto-ir": tuto(+d.n); break;
       case "tuto-fin": dlg.close(); location.hash = "guia"; break;
       case "imprimir": document.querySelectorAll("#vista details").forEach(x => x.open = true); print(); break;
@@ -324,11 +396,16 @@
     const t = ev.target;
     if (t.dataset.check) { const ch = checks(); t.checked ? ch[t.dataset.check] = true : delete ch[t.dataset.check]; store.set("checks", ch); return pintar(); }
     if (t.dataset.estado) { const e = estados(); e[t.dataset.estado] = t.value; store.set("estados", e); if (!dlg.open) pintar(); else aviso("Estado guardado"); return; }
+    if (t.id === "pl-modelo") { pl.modelo = t.value; plGuardar(); return pintar(); }
+    if (t.id === "pl-foto" && t.files[0]) { const i = new Image(); i.onload = () => { pl.fotos[pl.modelo] = i; pintar(); }; i.onerror = () => aviso("No se pudo abrir la foto"); i.src = URL.createObjectURL(t.files[0]); return; }
     if (t.id === "f-import" && t.files[0]) {
       t.files[0].text().then(txt => { const o = JSON.parse(txt); Object.entries(o).forEach(([k, v]) => { if (k.startsWith(PREF) && typeof v === "string") { JSON.parse(v); localStorage.setItem(k, v); } }); ajustes = { ...CONFIG, ...store.get("ajustes", {}) }; cal = null; pintar(); aviso("Respaldo cargado"); }).catch(() => aviso("Archivo no válido"));
     }
   });
-  document.addEventListener("input", ev => { if (ev.target.id && ev.target.id.startsWith("ad-")) calcAds(); });
+  document.addEventListener("input", ev => {
+    if (ev.target.id && ev.target.id.startsWith("ad-")) calcAds();
+    if (ev.target.dataset.plCampo) { (pl.val[pl.modelo] = pl.val[pl.modelo] || plVal(pl.modelo))[ev.target.dataset.plCampo] = ev.target.value; plDibujar(true); }
+  });
   dlg.addEventListener("close", () => { if (location.hash === "#calendario" || location.hash === "" || location.hash === "#inicio") pintar(); });
 
   document.addEventListener("submit", ev => {
