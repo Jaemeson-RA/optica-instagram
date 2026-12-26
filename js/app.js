@@ -224,11 +224,64 @@
     descargar("calendario-instagram.ics", ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//optica-instagram//ES", ...ev, "END:VCALENDAR"].join("\r\n"), "text/calendar;charset=utf-8");
   }
 
+  /* ---------- Tutorial de primera visita ---------- */
+  const TUTO = [
+    { t: "Bienvenida a tu plan de Instagram", html: () => `<p>Este sitio es el <b>cuaderno de trabajo</b> de la óptica para Instagram: qué hacer, en qué orden, qué publicar cada semana y cómo saber si funciona.</p>
+      <p>En 2 minutos te mostramos <b>qué hay en cada sección y para qué sirve</b>. Primero te pediremos los datos de la óptica, porque con ellos se escriben solos los textos, los hashtags y las respuestas.</p>
+      <p class="gris">Lo que escribas y marques se guarda solo en este navegador. Nada se envía a internet.</p>` },
+    { t: "Los datos de la óptica", form: true, html: () => {
+        const g = store.get("ajustes", {}), c = (k, n) => `<label>${n}<input type="text" name="${k}" value="${esc(g[k] || "")}" placeholder="${esc(CONFIG[k])}"></label>`;
+        return `<p><b>Por qué:</b> el nombre, la comuna, la dirección, el horario y el WhatsApp aparecen en los 36 textos listos del calendario, en la guía y en las respuestas rápidas. Con los datos reales, todo queda listo para copiar y pegar.</p>
+        <div class="campos">${c("nombre", "Nombre de la óptica")}${c("usuario", "Usuario de Instagram (sin @)")}${c("comuna", "Comuna")}${c("ciudad", "Ciudad")}
+        <div class="ancho">${c("direccion", "Dirección")}</div><div class="ancho">${c("horario", "Horario")}</div>${c("whatsapp", "WhatsApp")}
+        <label>Lunes en que parte el plan<input type="date" name="inicio" value="${esc(ajustes.inicio)}"></label></div>
+        <p class="gris" style="margin-top:10px">¿Aún no tienes algún dato, como el nombre definitivo? Déjalo en blanco: se usa el ejemplo y lo cambias después en <b>Ajustes</b>. La fecha de inicio ordena el calendario: la semana 1 parte ese lunes.</p>`; } },
+    { v: "inicio", t: "Inicio: qué toca hoy", html: () => `<p><b>Qué hay:</b> el avance de la puesta en marcha, las publicaciones de esta semana y las próximas fechas importantes.</p>
+      <p><b>Para qué:</b> es la página para abrir cada mañana. En un minuto sabes qué publicar hoy y qué falta, sin revisar todo lo demás.</p>` },
+    { v: "guia", t: "Crear la cuenta: el paso a paso", html: () => `<p><b>Qué hay:</b> 16 pasos en 4 etapas para dejar el Instagram de empresa bien armado: cuenta profesional, biografía, botón de WhatsApp, destacadas y primeras publicaciones.</p>
+      <p><b>Para qué:</b> una cuenta mal configurada pierde clientes aunque publique bien. Marca cada paso al terminarlo; el avance se ve en Inicio. <b>Empieza por aquí</b> y hazlo una sola vez.</p>` },
+    { v: "crear", t: "Crear posts: cómo hacer una buena publicación", html: () => `<p><b>Qué hay:</b> las pautas de fotos, Reels, carruseles, textos e historias, lo que la norma chilena no permite decir y una lista de revisión antes de publicar.</p>
+      <p><b>Para qué:</b> para que cualquier persona del equipo pueda publicar con la misma calidad. Léela completa una vez y vuelve a la lista de revisión cada vez que publiques.</p>` },
+    { v: "calendario", t: "Calendario: 12 semanas ya escritas", html: () => `<p><b>Qué hay:</b> 36 publicaciones (martes, jueves y sábado) con la idea, el texto listo para copiar y los hashtags. Puedes agregar las tuyas, marcar el estado de cada una y exportar a Excel o al calendario del celular.</p>
+      <p><b>Para qué:</b> lo más difícil de Instagram es la constancia. Con el plan escrito, solo falta sacar la foto o grabar el video. Toca cualquier publicación para ver su texto.</p>` },
+    { v: "gestion", t: "Gestión: el día a día", html: () => `<p><b>Qué hay:</b> la rutina diaria y semanal, respuestas rápidas para las preguntas de siempre (precio, horario, receta, cuotas), grupos de hashtags y qué hacer ante un reclamo.</p>
+      <p><b>Para qué:</b> en Instagram la venta se cierra en los mensajes. Responder rápido y bien vale más que una publicación perfecta. Cada respuesta se copia con un toque.</p>` },
+    { v: "publicidad", t: "Publicidad: anuncios pagados", html: () => `<p><b>Qué hay:</b> la guía para anunciar con Meta: qué documentos piden, cómo se paga, el IVA, los pasos para crear la primera campaña y una calculadora del costo mensual.</p>
+      <p><b>Para qué:</b> para saber cuánto presupuestar antes de gastar. No es para el primer día: conviene tener la cuenta armada y unas 9 publicaciones antes de invertir.</p>` },
+    { v: "competencia", t: "Competencia: el estudio de mercado", html: () => `<p><b>Qué hay:</b> cuánta gente necesita lentes, quién vende más, precios por marca y por tipo de cristal, cuotas, Fonasa e Isapres, normas, qué publican las otras ópticas y las tendencias.</p>
+      <p><b>Para qué:</b> para fijar precios, elegir en qué diferenciarse y sacar ideas de contenido. Al final hay una tarea: anotar las 5 ópticas más cercanas al local.</p>` },
+    { v: "metricas", t: "Métricas: saber si funciona", html: () => `<p><b>Qué hay:</b> un formulario para anotar una vez al mes los números que importan y un historial para compararlos.</p>
+      <p><b>Para qué:</b> los me gusta no pagan las cuentas. Lo que se mide aquí es cuántas conversaciones y ventas llegan desde Instagram. Son 5 minutos al mes.</p>` },
+    { v: "ajustes", t: "Ajustes y Maqueta web", html: () => `<p><b>Ajustes:</b> aquí cambias los datos de la óptica cuando quieras y descargas un <b>respaldo</b>. Como todo se guarda en este navegador, el respaldo sirve para pasar tu avance a otro computador o al celular.</p>
+      <p><b>Maqueta web</b> (último enlace del menú): cuatro propuestas de estilo para un futuro sitio web de la óptica. Sirve para elegir colores y tipografías que después se usan también en Instagram.</p>` },
+    { v: "inicio", t: "Por dónde empezar", html: () => `<ol><li><b>Hoy:</b> sigue los pasos de <b>Crear la cuenta</b>.</li>
+      <li><b>Esta semana:</b> lee <b>Crear posts</b> y prepara las 3 primeras publicaciones del <b>Calendario</b>.</li>
+      <li><b>Cada día:</b> abre <b>Inicio</b> y responde los mensajes con ayuda de <b>Gestión</b>.</li>
+      <li><b>Al mes:</b> anota los números en <b>Métricas</b> y recién ahí evalúa <b>Publicidad</b>.</li></ol>
+      <p class="gris">Puedes volver a ver este recorrido cuando quieras con el botón <b>Tutorial</b> del menú.</p>` }
+  ];
+  let tutoN = 0;
+  function tuto(n) {
+    tutoN = Math.max(0, Math.min(TUTO.length - 1, n));
+    const p = TUTO[tutoN], ult = tutoN === TUTO.length - 1, vista = p.v && VISTAS.find(x => x[0] === p.v);
+    store.set("tuto", 1);
+    if (p.v && location.hash !== "#" + p.v) location.hash = p.v;
+    const cuerpo = `${cerrarBtn}<p class="gris tuto-paso">${vista && !ult ? ic(vista[2]) + " " : ""}Paso ${tutoN + 1} de ${TUTO.length}</p>
+      <div class="tuto-barra"><i style="width:${(tutoN + 1) / TUTO.length * 100}%"></i></div>
+      <h2>${esc(p.t)}</h2>${fillH(p.html())}
+      <p class="fila tuto-pie">${tutoN ? `<button type="button" class="btn" data-act="tuto-ir" data-n="${tutoN - 1}">Atrás</button>` : ""}
+      ${p.form ? `<button class="btn primario">Guardar y seguir</button>` : ult ? `<button type="button" class="btn primario" data-act="tuto-fin">Ir a Crear la cuenta</button>` : `<button type="button" class="btn primario" data-act="tuto-ir" data-n="${tutoN + 1}">${tutoN ? "Siguiente" : "Empezar"}</button>`}
+      ${ult ? "" : `<button type="button" class="btn enlace" data-act="cerrar">Saltar</button>`}</p>`;
+    dlgC.innerHTML = p.form ? `<form id="f-tuto">${cuerpo}</form>` : cuerpo;
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+  }
+
   /* ---------- Navegación y eventos ---------- */
   function pintar() {
     const v = V[location.hash.slice(1)] ? location.hash.slice(1) : "inicio";
     $("#logo-nombre").textContent = ajustes.nombre;
-    $("#nav").innerHTML = VISTAS.map(x => `<a href="#${x[0]}" class="${x[0] === v ? "activo" : ""}" ${x[0] === v ? 'aria-current="page"' : ""}>${ic(x[2])}<span>${x[1]}</span></a>`).join("") + `<hr><a href="maqueta/">${ic("monitor")}<span>Maqueta web</span></a>`;
+    $("#nav").innerHTML = VISTAS.map(x => `<a href="#${x[0]}" class="${x[0] === v ? "activo" : ""}" ${x[0] === v ? 'aria-current="page"' : ""}>${ic(x[2])}<span>${x[1]}</span></a>`).join("") + `<hr><a href="maqueta/">${ic("monitor")}<span>Maqueta web</span></a><a href="#" data-act="tuto-ir" data-n="0">${ic("compass")}<span>Tutorial</span></a>`;
     const abiertos = [...document.querySelectorAll("#vista details[open] summary span")].map(s => s.textContent);
     $("#vista").innerHTML = V[v]();
     document.querySelectorAll("#vista details summary span").forEach(s => { if (abiertos.includes(s.textContent)) s.closest("details").open = true; });
@@ -249,8 +302,11 @@
     if (d.copiarHash) return copiar(fill(DATA.hashtags[d.copiarHash]));
     if (d.borrarKpi) { store.set("kpis", store.get("kpis", []).filter(k => k.mes !== d.borrarKpi)); return pintar(); }
     if (d.borrarPost) { store.set("propios", store.get("propios", []).filter(p => p.id !== d.borrarPost)); dlg.close(); return pintar(); }
+    if (d.act && d.act.startsWith("tuto")) ev.preventDefault();
     switch (d.act) {
       case "cerrar": dlg.close(); break;
+      case "tuto-ir": tuto(+d.n); break;
+      case "tuto-fin": dlg.close(); location.hash = "guia"; break;
       case "imprimir": document.querySelectorAll("#vista details").forEach(x => x.open = true); print(); break;
       case "mes": { const n = new Date(cal.y, cal.m + +d.n, 1); cal.y = n.getFullYear(); cal.m = n.getMonth(); pintar(); break; }
       case "vista": cal.vista = cal.vista === "mes" ? "lista" : "mes"; pintar(); break;
@@ -280,8 +336,10 @@
     const f = ev.target, o = Object.fromEntries(new FormData(f));
     if (f.id === "f-ajustes") { Object.keys(o).forEach(k => o[k] = o[k].trim()); o.usuario = o.usuario.replace(/^@/, ""); ajustes = { ...CONFIG, ...o }; store.set("ajustes", o); cal = null; pintar(); aviso("Datos guardados"); }
     if (f.id === "f-post") { const l = store.get("propios", []); l.push({ id: "x" + Date.now(), fecha: o.fecha, f: o.f, p: o.p, t: o.t.trim(), i: o.i.trim(), c: o.c.trim(), h: "" }); store.set("propios", l); const n = pd(o.fecha); cal.y = n.getFullYear(); cal.m = n.getMonth(); dlg.close(); pintar(); aviso("Publicación agregada"); }
+    if (f.id === "f-tuto") { const g = store.get("ajustes", {}); Object.keys(o).forEach(k => { const x = o[k].trim(); if (x) g[k] = k === "usuario" ? x.replace(/^@/, "") : x; }); store.set("ajustes", g); ajustes = { ...CONFIG, ...g }; cal = null; pintar(); tuto(tutoN + 1); }
     if (f.id === "f-kpi") { const fila = { mes: o.mes }; DATA.kpis.forEach(k => { if (o[k[0]] !== "") fila[k[0]] = +o[k[0]]; }); const l = store.get("kpis", []).filter(k => k.mes !== o.mes); l.push(fila); store.set("kpis", l); pintar(); aviso("Mes guardado"); }
   });
 
   pintar();
+  if (!store.get("tuto") && !store.get("ajustes") && !Object.keys(store.get("checks", {})).length) tuto(0);
 })();
