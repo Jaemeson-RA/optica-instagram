@@ -18,16 +18,16 @@ DATA.ads = {
       <tr><th>Qué</th><th>Para qué</th><th>Obligatorio</th></tr>
       <tr><td><b>RUT</b> de la empresa (o del dueño, si es persona natural con giro)</td><td>Datos de facturación de la cuenta publicitaria e IVA</td><td>Sí</td></tr>
       <tr><td><b>Razón social y dirección</b> tal como aparecen en el SII</td><td>Información del negocio en el portafolio comercial</td><td>Sí</td></tr>
-      <tr><td><b>Tarjeta de crédito o débito</b> (Visa, Mastercard, Amex) del negocio o del dueño</td><td>Pago de los anuncios</td><td>Sí</td></tr>
+      <tr><td><b>Tarjeta de crédito o débito</b> (Visa, Mastercard, American Express) o <b>PayPal</b>, del negocio o del dueño</td><td>Pago de los anuncios</td><td>Sí</td></tr>
       <tr><td><b>Correo y teléfono</b> del negocio</td><td>Avisos de cobro y seguridad</td><td>Sí</td></tr>
       <tr><td><b>Cédula de identidad</b> del administrador</td><td>Confirmación de identidad, si Meta la pide</td><td>Solo si la pide</td></tr>
-      <tr><td><b>e-RUT</b> y <b>certificado de inicio de actividades</b> del SII; escritura o estatuto con vigencia si es sociedad</td><td>Verificación del negocio</td><td>Solo si la pide</td></tr>
-      <tr><td>Cuenta de servicios o cartola bancaria <b>a nombre del negocio</b></td><td>Comprobar dirección o teléfono en la verificación</td><td>Solo si la pide</td></tr></table></div>
-      <p class="nota">La verificación del negocio no es necesaria para partir. Meta la solicita en ciertos casos y no publica una lista de documentos propia de Chile: el nombre legal y la dirección de los documentos deben ser <b>idénticos</b> a los del portafolio. Listado sugerido por ${F("https://superpyme.cl/verificar-negocio-meta-chile/", "SuperPyme")}; ten los PDF a mano y confirma en el momento qué acepta Meta.</p>` },
+      <tr><td><b>Documento oficial del negocio</b>: Meta menciona "una licencia comercial o los estatutos de la sociedad". En Chile, lo equivalente es el e-RUT, el certificado de inicio de actividades del SII o el estatuto con vigencia</td><td>Verificación del negocio, cuando Meta no encuentra tu empresa en sus registros</td><td>Solo si la pide</td></tr>
+      <tr><td>Acceso al <b>correo, teléfono o WhatsApp del negocio</b>, o al dominio del sitio web</td><td>Confirmar que el negocio es tuyo al final de la verificación</td><td>Solo si la pide</td></tr></table></div>
+      <p class="nota"><b>Verificación del negocio:</b> no hace falta para partir; Meta la exige solo para ciertas funciones. La inicia quien tiene control total del portafolio, en el Centro de seguridad de Meta Business Suite. El nombre legal, la dirección y el teléfono deben coincidir <b>exactamente</b> con los del SII, y si declaras un sitio web, tiene que cargar con https. La respuesta puede tardar hasta 14 días hábiles. ${F("https://www.facebook.com/business/help/2058515294227817", "Ayuda de Meta")}. Meta no publica una lista de documentos chilenos aceptados: los equivalentes indicados arriba son los que sugiere ${F("https://superpyme.cl/verificar-negocio-meta-chile/", "SuperPyme")}.</p>` },
     { t: "Configuración paso a paso", html: `<ol>
       <li>En <code>business.facebook.com</code> → <b>Configuración</b> → <b>Cuentas</b> → <b>Cuentas publicitarias</b> → <b>Agregar</b> → <b>Crear una cuenta publicitaria nueva</b>.</li>
       <li>Elige <b>país Chile</b>, <b>moneda peso chileno (CLP)</b> y <b>zona horaria de Santiago</b>. Revisa bien: la moneda y el tipo de pago no se pueden cambiar después.</li>
-      <li>En <b>Facturación y pagos</b> agrega el medio de pago. Con tarjeta, Meta cobra al llegar a un monto límite y a fin de mes. También existe la modalidad de <b>prepago</b> (cargas saldo antes), que en Chile admite Mercado Pago y Redcompra y solo se puede elegir al crear la cuenta.</li>
+      <li>En <b>Facturación y pagos</b> agrega el medio de pago. Con tarjeta, Meta cobra al llegar a un monto límite y a fin de mes. También existe el <b>pago manual</b> (cargas saldo antes de anunciar) con Mercado Pago o Redcompra: solo está disponible con país Chile y moneda CLP, y solo si lo eliges la primera vez que configuras la cuenta. ${F("https://www.facebook.com/business/help/1525694030785625", "Medios de pago en Chile")}.</li>
       <li>Ingresa el <b>RUT</b> en los datos fiscales (ver "IVA y facturación" más abajo).</li>
       <li>Asigna a la cuenta la página de Facebook, la cuenta de Instagram y el WhatsApp.</li>
       <li>Da acceso a las personas con <b>su propio usuario</b> y el permiso justo (por ejemplo, "anunciante" para quien crea campañas). Nunca se comparte la clave.</li>
@@ -58,7 +58,8 @@ DATA.ads = {
       <li>Si registras el <b>RUT</b> y marcas que eres <b>contribuyente de IVA</b>, Meta no lo cobra y el negocio debe declararlo por su cuenta. ${F("https://www.facebook.com/business/help/294135091769608", "Ayuda de Meta")} · ${F("https://forrate.cl/blog/factura-de-compra-iva-meta-ads", "explicación contable")}.</li>
       <li><b>Decide esto con tu contador antes de crear la cuenta</b>: define cómo se registra el gasto y si recuperas el IVA.</li>
       <li>Los comprobantes de cada cobro se descargan en <b>Facturación y pagos</b>. Guárdalos mes a mes.</li>
-      <li>En modalidad prepago, el IVA se descuenta al cargar el saldo.</li></ul>` },
+      <li>Con pago manual, el IVA se aplica al cargar el saldo. Con tarjeta, como el IVA se suma al gasto, el cobro puede superar tu límite de facturación.</li>
+      <li>Meta no da asesoría tributaria: lo dice su propia página de ayuda.</li></ul>` },
     { t: "Qué mirar cada semana", html: `<div class="desliza"><table class="tabla">
       <tr><th>Dato</th><th>Referencia en Chile</th><th>Qué hacer</th></tr>
       <tr><td>Costo por conversación</td><td>$600 a $2.000 en comercio</td><td>Si pasa de $2.500 durante una semana, cambia el anuncio (no el público)</td></tr>
