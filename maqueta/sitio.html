@@ -49,7 +49,7 @@ header nav a { text-decoration: none; } header nav a:hover { color: var(--marca)
 .heroe p.bajada { font-size: 1.15rem; color: var(--suave); max-width: 46ch; }
 .heroe .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.4em; }
 .lamina { background: var(--arena); border-radius: var(--r); aspect-ratio: 5/4; display: grid; place-items: center; position: relative; overflow: hidden; }
-.lamina svg { width: 82%; }
+.lamina img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .lamina .sello { position: absolute; right: 18px; bottom: 18px; background: #fff; color: var(--tinta); border-radius: 16px; padding: 10px 16px; font-size: .85rem; line-height: 1.3; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
 .lamina .sello b { display: block; font-size: 1.15rem; }
 .garantias { border-bottom: 1px solid var(--linea); padding: 26px 0; }
@@ -58,11 +58,15 @@ header nav a { text-decoration: none; } header nav a:hover { color: var(--marca)
 .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
 .cat { border-radius: var(--r); padding: 22px; min-height: 190px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; transition: transform .2s; }
 .cat:hover { transform: translateY(-4px); }
-.cat svg { width: 70%; align-self: flex-end; }
+.cat { position: relative; overflow: hidden; min-height: 230px; justify-content: flex-end; color: #fff; background: #222; }
+.cat img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.cat:hover img { transform: scale(1.05); }
+.cat::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.65), rgba(0,0,0,0) 55%); }
+.cat h3 { position: relative; z-index: 1; margin: 0; color: #fff; }
 .productos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
 .prod { border: 1px solid var(--linea); border-radius: var(--r); overflow: hidden; }
 .prod .foto { background: var(--crema); aspect-ratio: 4/3; display: grid; place-items: center; }
-.prod .foto svg { width: 70%; }
+.prod .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .prod .info { padding: 16px 18px 18px; }
 .prod .precio { font-weight: 700; } .prod small { color: var(--suave); }
 .colores { display: flex; gap: 6px; margin-top: 8px; } .colores i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); }
@@ -77,7 +81,8 @@ header nav a { text-decoration: none; } header nav a:hover { color: var(--marca)
 .opiniones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
 .opinion { border: 1px solid var(--linea); border-radius: var(--r); padding: 22px; } .opinion .est { color: #e0a100; letter-spacing: 2px; }
 .insta { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 24px; }
-.insta div { aspect-ratio: 3/4; border-radius: 12px; display: grid; place-items: center; font-size: .75rem; color: var(--suave); text-align: center; padding: 6px; }
+.insta div { aspect-ratio: 1; border-radius: min(12px, var(--r)); overflow: hidden; }
+.insta img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .mapa { background: repeating-linear-gradient(45deg, var(--arena), var(--arena) 14px, var(--crema) 14px, var(--crema) 28px); border-radius: var(--r); min-height: 300px; display: grid; place-items: center; color: var(--suave); font-size: .9rem; }
 details { border-top: 1px solid var(--linea); padding: 16px 0; } summary { font-weight: 700; cursor: pointer; }
 details p { margin: .6em 0 0; color: var(--suave); }
@@ -92,12 +97,12 @@ footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-between; 
 [data-estilo="2"] .heroe { background: var(--fondo); border-bottom: 1px solid var(--linea); }
 [data-estilo="2"] .heroe .ancho { grid-template-columns: 1fr; text-align: center; }
 [data-estilo="2"] .heroe p.bajada { margin-inline: auto; } [data-estilo="2"] .heroe .acciones { justify-content: center; }
-[data-estilo="2"] .lamina { aspect-ratio: 21/8; background: var(--crema); } [data-estilo="2"] .lamina svg { width: 38%; }
+[data-estilo="2"] .lamina { aspect-ratio: 21/8; background: var(--crema); }
 [data-estilo="2"] header nav, [data-estilo="2"] .btn { text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; }
 [data-estilo="2"] .btn { border-width: 1px; padding: 14px 24px; }
-[data-estilo="2"] .cat { border: 1px solid var(--linea); background: var(--fondo) !important; }
+[data-estilo="2"] .cat img { filter: grayscale(1); }
 [data-estilo="2"] .sobre { color: var(--suave); }
-@media (max-width: 860px) { [data-estilo="2"] .lamina { aspect-ratio: 4/3; } [data-estilo="2"] .lamina svg { width: 70%; } }
+@media (max-width: 860px) { [data-estilo="2"] .lamina { aspect-ratio: 4/3; } }
 /* ---------- Estilo 3 · Boutique ---------- */
 [data-estilo="3"] { --tinta:#1f2b24; --suave:#66705f; --crema:#f1ebdf; --arena:#e2d6c0; --marca:#23402f; --acento:#a8823a; --linea:#dcd2bf; --fondo:#fbf8f2; --ft:"Playfair Display", Georgia, serif; --fc:"Montserrat", system-ui, sans-serif; --r:4px; --rb:2px; }
 [data-estilo="3"] body, body[data-estilo="3"] { font-size: 16px; }
@@ -115,7 +120,7 @@ footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-between; 
 [data-estilo="4"] h1 { letter-spacing: -.03em; line-height: 1.05; }
 [data-estilo="4"] .btn, [data-estilo="4"] .prod, [data-estilo="4"] .cat, [data-estilo="4"] .opinion, [data-estilo="4"] .lamina, [data-estilo="4"] .pagos { border: 2px solid var(--tinta); box-shadow: 5px 5px 0 var(--tinta); }
 [data-estilo="4"] .btn.lleno { background: var(--acento); color: #fff; } [data-estilo="4"] .btn.wa { border-color: var(--tinta); }
-[data-estilo="4"] .lamina { background: var(--arena); transform: rotate(2deg); overflow: visible; }
+[data-estilo="4"] .lamina { background: var(--arena); transform: rotate(2deg); }
 [data-estilo="4"] .oscuro { background: var(--marca); }
 [data-estilo="4"] .oscuro .n { color: var(--crema); }
 [data-estilo="4"] .sobre { background: var(--tinta); color: #fff; display: inline-block; padding: 4px 12px; border-radius: 99px; }
@@ -252,12 +257,13 @@ document.body.dataset.estilo = est;
 if (q.get("vista") === "mini") document.body.classList.add("mini");
 document.getElementById("titular").textContent = e.t;
 document.getElementById("estilos").insertAdjacentHTML("beforeend", Object.entries(E).map(([k, v]) => `<a href="?estilo=${k}" class="${k === est ? "activo" : ""}">${k}. ${v.n}</a>`).join("") + `<a href="./">Comparar los 4</a><a href="../">Plan de redes</a>`);
-document.getElementById("lamina-heroe").insertAdjacentHTML("afterbegin", marco(e.h[0], e.h[1]));
-document.getElementById("cats").innerHTML = [["Lentes ópticos", "redondo", 0], ["Lentes de sol", "aviador", 1], ["Niños", "cuadrado", 0], ["Lentes de contacto", "gato", 0]].map((c, n) => [c[0], c[1], e.cats[n][0], e.cats[n][1], c[2]])
-  .map(c => `<a class="cat" href="#coleccion" style="background:${c[3]}"><h3>${c[0]}</h3>${marco(c[1], c[2], c[4])}</a>`).join("");
-document.getElementById("productos").innerHTML = [["Modelo Lastarria", "Acetato · cuadrado", "cuadrado", "#16263a", 49990, 0], ["Modelo Italia", "Metal · redondo", "redondo", "#b08d57", 59990, 0], ["Modelo Bellavista", "Acetato · ojo de gato", "gato", "#8a2f3c", 54990, 0], ["Modelo Pacífico", "Sol · aviador UV400", "aviador", "#3b3b3b", 44990, 1], ["Modelo Ñuble", "Liviano · rectangular", "cuadrado", "#0f5e63", 39990, 0], ["Modelo Atacama", "Sol · redondo UV400", "redondo", "#5a3d2b", 47990, 1]]
-  .map(p => `<article class="prod"><div class="foto">${marco(p[2], p[3], p[5])}</div><div class="info"><h3>${p[0]}</h3><small>${p[1]}</small><p class="precio" style="margin:.5em 0 0">Desde $${p[4].toLocaleString("es-CL")}</p><div class="colores"><i style="background:${p[3]}"></i><i style="background:#c9b79a"></i><i style="background:#6b7c8f"></i></div></div></article>`).join("");
-document.getElementById("insta").innerHTML = ["#e3f0ee", "#f6e6c8", "#fbe6dd", "#ece6fb", "#e4ecf7", "#ece5d6"].map((c, n) => `<div style="background:${c}">Publicación ${n + 1}</div>`).join("");
+document.getElementById("lamina-heroe").insertAdjacentHTML("afterbegin", `<img src="fotos/heroe-${est}.jpg" alt="${["Mujer con lentes leyendo", "Marco negro sobre fondo blanco", "Lentes de metal sobre una mesa", "Lentes de sol amarillos sobre fondo de color"][est - 1]}">`);
+const foto = (n, alt) => `<img src="fotos/${n}.jpg" alt="${alt}" loading="lazy">`;
+document.getElementById("cats").innerHTML = [["Lentes ópticos", "cat-opticos", "Mujer con lentes ópticos redondos"], ["Lentes de sol", "cat-sol", "Mujer con lentes de sol"], ["Lectura y pantallas", "cat-lectura", "Mujer con lentes trabajando en un computador"], ["Marcos de diseño", "cat-diseno", "Marco negro junto a una cámara y un reloj"]]
+  .map(c => `<a class="cat" href="#coleccion">${foto(c[1], c[2])}<h3>${c[0]}</h3></a>`).join("");
+document.getElementById("productos").innerHTML = [["Modelo Lastarria", "Acetato · rectangular", "#1d2a3a", 49990], ["Modelo Italia", "Acetato · redondo", "#1b1b1b", 59990], ["Modelo Bellavista", "Combinado · estilo retro", "#222", 54990], ["Modelo Pacífico", "Sol · aviador UV400", "#c0532b", 44990], ["Modelo Ñuble", "Carey · redondo", "#8a5a2b", 39990], ["Modelo Atacama", "Acetato y madera", "#2a2a2a", 47990]]
+  .map((p, n) => `<article class="prod"><div class="foto">${foto("prod-" + (n + 1), p[0] + ": " + p[1])}</div><div class="info"><h3>${p[0]}</h3><small>${p[1]}</small><p class="precio" style="margin:.5em 0 0">Desde $${p[3].toLocaleString("es-CL")}</p><div class="colores"><i style="background:${p[2]}"></i><i style="background:#c9b79a"></i><i style="background:#6b7c8f"></i></div></div></article>`).join("");
+document.getElementById("insta").innerHTML = ["Lentes sobre un escritorio", "Lentes de sol redondos", "Clienta mostrando un marco", "Lentes en su estuche", "Lentes de sol junto a un teclado", "Lentes sobre un libro"].map((a, n) => `<div>${foto("insta-" + (n + 1), a)}</div>`).join("");
 </script>
 </body>
 </html>
