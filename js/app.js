@@ -158,8 +158,9 @@
       .map(x => `<div class="carta"><p class="gris">${x[0]}</p><p class="cifra">${x[1]}</p><p class="gris">${x[2]}</p></div>`).join("");
   }
 
-  V.competencia = () => `<h1>Competencia y precios</h1>
+  V.competencia = () => `<h1>Estudio de mercado y competencia</h1>
     <p class="entrada">${fillH(DATA.mercado.entrada)}</p>
+    <nav class="carta indice" aria-label="Contenido"><h2>Contenido</h2><ol>${DATA.mercado.secciones.map((x, i) => `<li><a href="#competencia" onclick="document.querySelectorAll('#vista section.carta')[${i}].scrollIntoView({behavior:'smooth'});return false">${esc(x.t)}</a></li>`).join("")}</ol></nav>
     ${secciones(DATA.mercado.secciones)}`;
 
   V.metricas = () => {
