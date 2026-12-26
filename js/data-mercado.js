@@ -10,7 +10,7 @@ DATA.ads = {
   antes: [
     { t: "Lo que debes tener antes de invertir", html: `<ol>
       <li><b>Cuenta de Instagram profesional</b> y <b>página de Facebook</b> vinculadas (ver <a href="#guia">Crear la cuenta</a>).</li>
-      <li>Un <b>portafolio comercial</b> en <code>business.facebook.com</code> a nombre de la óptica, con el dueño como administrador.</li>
+      <li>Un <b>portafolio comercial</b> en <code>business.facebook.com</code> a nombre de la óptica, con el dueño como administrador (los pasos están arriba, en «Primero: la cuenta de administración»).</li>
       <li>Al menos <b>12 publicaciones</b> y un mes de actividad: un perfil vacío hace que la publicidad rinda mal.</li>
       <li><b>WhatsApp Business</b> conectado a la página, con respuestas rápidas listas (ver <a href="#gestion">Gestión</a>).</li>
       <li>Alguien que <b>responda en menos de una hora</b> en horario de atención. Pagar por mensajes que nadie contesta es botar la plata.</li></ol>` },

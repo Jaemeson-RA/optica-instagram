@@ -246,10 +246,30 @@
     <section class="carta"><h2>Hashtags por tema</h2><p class="gris">De 3 a 5 por publicación. Toca un grupo para copiarlo.</p><div class="desliza"><table class="tabla">${Object.entries(DATA.hashtags).map(([k, h]) => `<tr><th style="width:140px">${esc(DATA.hashtagsNombres[k])}</th><td>${esc(fill(h))}</td><td style="width:90px"><button class="btn chico" data-copiar-hash="${k}">${ic("copy")} Copiar</button></td></tr>`).join("")}</table></div></section>
     ${secciones(DATA.gestion)}`;
 
-  V.publicidad = () => `<h1>Publicidad en Meta Ads</h1>
-    <p class="entrada">Cómo dejar lista la publicidad en Instagram y Facebook: cuentas, documentos, primera campaña y cuánta plata reservar cada mes.</p>
+  let gestor = store.get("gestor", "meta");
+  const gestores = () => {
+    const ch = checks();
+    const c = DATA.gestores.find(x => x.id === gestor) || DATA.gestores[0];
+    const claves = x => x.fases.flatMap((f, a) => f.pasos.map((_, b) => `bm-${x.id}-${a}-${b}`));
+    const hechos = x => claves(x).filter(k => ch[k]).length;
+    return `<h2 class="comp-grupo" id="gestores">Primero: la cuenta de administración</h2>
+    <p class="gris comp-sub">Cada plataforma tiene una «carpeta» del negocio donde quedan sus cuentas y los permisos de cada persona. Se crea una sola vez, a nombre de la óptica, antes de pagar el primer anuncio.</p>
+    <section class="carta"><div class="desliza"><table class="tabla"><tr><th>Plataforma</th><th>Cómo se llama</th><th>¿Hace falta?</th><th>Dónde se crea</th><th>Tiempo</th></tr>${DATA.gestoresOrden.map(o => `<tr>${o.map((x, n) => `<td>${n === 0 ? "<b>" + esc(x) + "</b>" : n === 3 ? "<code>" + esc(x) + "</code>" : esc(x)}</td>`).join("")}</tr>`).join("")}</table></div>
+      <p class="nota"><b>La regla de oro:</b> las cuentas las crea la óptica y quedan a su nombre. Los empleados y las agencias reciben un permiso; nunca la clave, y nunca son los dueños.</p></section>
+    <div class="canales-sel" role="tablist">${DATA.gestores.map(x => `<button class="btn ${x.id === c.id ? "primario" : ""}" role="tab" aria-selected="${x.id === c.id}" data-act="gestor" data-n="${x.id}">${ic(x.icono)} ${esc(x.nombre)} <small>${hechos(x)}/${claves(x).length}</small></button>`).join("")}</div>
+    <section class="carta" id="gestor-cab"><div class="fila separa"><h2>${esc(c.nombre)} <span class="pastilla canal-pri">${esc(c.prioridad)}</span></h2><span><button class="btn chico" data-act="reiniciar" data-pref="bm-${c.id}-">Desmarcar todo</button></span></div><p>${esc(c.resumen)}</p><div class="barra"><i style="width:${hechos(c) / claves(c).length * 100}%"></i></div></section>
+    ${c.fases.map((f, a) => `<section class="carta"><h2>${esc(f.fase)}</h2>${f.pasos.map((p, b) => { const k = `bm-${c.id}-${a}-${b}`; return `<details class="paso ${ch[k] ? "hecho" : ""}"><summary><input type="checkbox" data-check="${k}" ${ch[k] ? "checked" : ""} aria-label="Paso listo"><span>${esc(p.t)}</span></summary><div class="cuerpo">${fillH(p.d)}</div></details>`; }).join("")}</section>`).join("")}
+    <p class="gris">Ayuda oficial: ${c.fuentes.map(f => `<a href="${f[1]}" target="_blank" rel="noopener">${esc(f[0])}</a>`).join(" · ")}. Los menús cambian seguido: si un nombre no coincide, busca el más parecido.</p>`;
+  };
+
+  V.publicidad = () => `<h1>Publicidad</h1>
+    <p class="entrada">Cómo dejar lista la publicidad: primero la cuenta de administración de cada plataforma (Meta, TikTok, LinkedIn) y después, para Instagram y Facebook, los documentos, la primera campaña y cuánta plata reservar cada mes.</p>
+    <p class="fila"><button class="btn chico" data-act="ir" data-n="gestores">Cuentas de administración</button> <button class="btn chico" data-act="ir" data-n="meta-ads">Meta Ads paso a paso</button> <button class="btn chico" data-act="ir" data-n="ad-calc">Calculadora</button></p>
+    ${gestores()}
+    <h2 class="comp-grupo" id="meta-ads">Publicidad en Meta Ads (Instagram y Facebook)</h2>
+    <p class="gris comp-sub">Documentos, pagos, IVA, primera campaña y presupuesto mensual.</p>
     ${secciones(DATA.ads.antes)}
-    <section class="carta"><h2>Calculadora de presupuesto mensual</h2>
+    <section class="carta" id="ad-calc"><h2>Calculadora de presupuesto mensual</h2>
       <div class="fila" style="margin-bottom:12px">${DATA.ads.planes.map((p, n) => `<button class="btn chico" data-plan="${n}">${esc(p.nombre)}</button>`).join("")}</div>
       <div class="campos"><label>Presupuesto diario (CLP)<input type="number" id="ad-dia" min="1000" step="500" value="${DATA.ads.planes[1].dia}"></label>
       <label>Días activos al mes<input type="number" id="ad-dias" min="1" max="31" value="30"></label>
@@ -358,8 +378,8 @@
       <p><b>Para qué:</b> lo más difícil de Instagram es la constancia. Con el plan escrito, solo falta sacar la foto o grabar el video. Toca cualquier publicación para ver su texto.</p>` },
     { v: "gestion", t: "Gestión: el día a día", html: () => `<p><b>Qué hay:</b> la rutina diaria, semanal y mensual, respuestas rápidas para las preguntas de siempre (precio, horario, receta, cuotas), grupos de hashtags y qué hacer ante un reclamo.</p>
       <p><b>Para qué:</b> en Instagram la venta se cierra en los mensajes. Responder rápido y bien vale más que una publicación perfecta. Cada respuesta se copia con un toque.</p>` },
-    { v: "publicidad", t: "Publicidad: anuncios pagados", html: () => `<p><b>Qué hay:</b> la guía para anunciar con Meta: qué documentos piden, cómo se paga, el IVA, los pasos para crear la primera campaña y una calculadora del costo mensual.</p>
-      <p><b>Para qué:</b> para saber cuánto presupuestar antes de gastar. No es para el primer día: conviene tener la cuenta armada y unas 9 publicaciones antes de invertir.</p>` },
+    { v: "publicidad", t: "Publicidad: anuncios pagados", html: () => `<p><b>Qué hay:</b> primero, cómo crear la cuenta de administración de cada plataforma (el portafolio comercial de Meta, el Centro de negocios de TikTok y el Business Manager de LinkedIn), con pasos para marcar. Después, la guía para anunciar con Meta: qué documentos piden, cómo se paga, el IVA, la primera campaña y una calculadora del costo mensual.</p>
+      <p><b>Para qué:</b> para que las cuentas queden a nombre de la óptica (y no de un empleado o una agencia) y para saber cuánto presupuestar antes de gastar. No es para el primer día: conviene tener la cuenta armada y unas 9 publicaciones antes de invertir.</p>` },
     { v: "canales", t: "Otros canales: Google, WhatsApp, TikTok y LinkedIn", html: () => `<p><b>Qué hay:</b> cuatro guías paso a paso, con casillas y textos para copiar: la ficha de Google (para aparecer en Maps y juntar opiniones), WhatsApp Business (mensajes automáticos, respuestas rápidas, catálogo), TikTok y LinkedIn.</p>
       <p><b>Para qué:</b> quien te descubre en Instagram te busca después en Google y te escribe por WhatsApp. La ficha de Google y WhatsApp Business conviene dejarlos listos la primera semana; TikTok y LinkedIn pueden esperar.</p>` },
     { v: "competencia", t: "Mercado: el estudio completo", html: () => `<p><b>Qué hay:</b> cuánta gente necesita lentes, quién vende más, precios por marca y por tipo de cristal, cuotas, Fonasa e Isapres, normas, y las tendencias. Tiene un índice para saltar a cada tema.</p>
@@ -435,6 +455,7 @@
       case "ir": document.getElementById(d.n).scrollIntoView({ behavior: "smooth", block: "start" }); break;
       case "rivales-csv": { const q = s => `"${String(s || "").replace(/"/g, '""')}"`, cs = DATA.competidores.campos; descargar("competidores-del-barrio.csv", "\ufeff" + [cs.map(f => f[1]), ...store.get("rivales", []).map(r => cs.map(f => r[f[0]]))].map(f => f.map(q).join(";")).join("\r\n"), "text/csv;charset=utf-8"); break; }
       case "copiar-pre": copiar(t.parentElement.querySelector("pre").textContent); break;
+      case "gestor": gestor = d.n; store.set("gestor", gestor); pintar(); $("#gestor-cab").scrollIntoView({ block: "start" }); break;
       case "canal": canal = d.n; store.set("canal", canal); pintar(); $("#canal-cab").scrollIntoView({ block: "start" }); break;
       case "tuto-ir": tuto(+d.n); break;
       case "tuto-fin": dlg.close(); location.hash = "guia"; break;

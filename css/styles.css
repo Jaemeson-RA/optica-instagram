@@ -195,6 +195,7 @@ pre { overflow-wrap: anywhere; }
 .ic-map-pinned { -webkit-mask-image: url(../icons/map-pinned.svg); mask-image: url(../icons/map-pinned.svg); }
 .ic-message-circle { -webkit-mask-image: url(../icons/message-circle.svg); mask-image: url(../icons/message-circle.svg); }
 .ic-video { -webkit-mask-image: url(../icons/video.svg); mask-image: url(../icons/video.svg); }
+.ic-infinity { -webkit-mask-image: url(../icons/infinity.svg); mask-image: url(../icons/infinity.svg); }
 .ic-briefcase { -webkit-mask-image: url(../icons/briefcase.svg); mask-image: url(../icons/briefcase.svg); }
 .canales-sel { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
 .canales-sel .btn small { opacity: .7; font-weight: 500; margin-left: 4px; }
@@ -228,3 +229,6 @@ pre { overflow-wrap: anywhere; }
 #f-rival textarea { width: 100%; resize: vertical; }
 @media (max-width: 640px) { .comp-dos { grid-template-columns: 1fr; } }
 @media print { #f-rival, [data-borrar-rival] { display: none; } }
+
+/* Direcciones largas en los pasos: que no ensanchen la página en el celular */
+.paso summary span, .paso .cuerpo { overflow-wrap: anywhere; min-width: 0; }
