@@ -1,0 +1,286 @@
+/* Aplicación sin dependencias. Todo lo que marca el usuario se guarda en este navegador (localStorage). */
+(function () {
+  "use strict";
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const PREF = "optica.";
+  const store = {
+    get(k, d) { try { const v = JSON.parse(localStorage.getItem(PREF + k)); return v ?? d; } catch { return d; } },
+    set(k, v) { localStorage.setItem(PREF + k, JSON.stringify(v)); }
+  };
+
+  let ajustes = { ...CONFIG, ...store.get("ajustes", {}) };
+  const tag = () => ajustes.comuna.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+  const valor = k => (k === "tag" ? tag() : ajustes[k]);
+  /* fill: texto plano · fillH: HTML de data.js con los datos del usuario escapados */
+  const fill = t => t.replace(/\{(\w+)\}/g, (m, k) => valor(k) ?? m);
+  const fillH = t => t.replace(/\{(\w+)\}/g, (m, k) => (valor(k) === undefined ? m : esc(valor(k))));
+
+  /* Fechas locales, sin zonas horarias */
+  const pd = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const fd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const mas = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const lunes = d => mas(d, -((d.getDay() + 6) % 7));
+  const HOY = fd(new Date());
+  const largo = s => pd(s).toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "long" });
+  const corto = s => pd(s).toLocaleDateString("es-CL", { weekday: "short", day: "numeric", month: "short" });
+  const clp = n => "$" + Math.round(n).toLocaleString("es-CL");
+
+  const VISTAS = [
+    ["inicio", "Inicio", "house"], ["guia", "Crear la cuenta", "book-open-check"], ["crear", "Crear posts", "pen-line"],
+    ["calendario", "Calendario", "calendar-days"], ["gestion", "Gestión", "messages-square"], ["publicidad", "Publicidad", "megaphone"],
+    ["competencia", "Competencia", "store"], ["metricas", "Métricas", "chart-line"], ["ajustes", "Ajustes", "settings"]
+  ];
+
+  /* ---------- Datos derivados ---------- */
+  function posts() {
+    const ini = lunes(pd(ajustes.inicio));
+    const base = DATA.posts.map((p, n) => ({ id: "b" + n, fecha: fd(mas(ini, (p.s - 1) * 7 + p.d)), f: p.f, p: p.p, t: fill(p.t), i: fill(p.i), c: fill(p.c), h: fill(DATA.hashtags[p.h] || "") }));
+    return [...base, ...store.get("propios", [])].sort((a, b) => a.fecha.localeCompare(b.fecha));
+  }
+  const estados = () => store.get("estados", {});
+  const estadoDe = id => estados()[id] || DATA.estados[0];
+  const checks = () => store.get("checks", {});
+  const pasosGuia = () => DATA.guia.flatMap((f, a) => f.pasos.map((_, b) => `g-${a}-${b}`));
+
+  /* ---------- Piezas ---------- */
+  const ic = n => `<i class="ic ic-${n}"></i>`;
+  const pastilla = p => `<span class="pastilla" style="background:${DATA.pilares[p].color}">${esc(DATA.pilares[p].nombre)}</span>`;
+  const casilla = (clave, texto) => { const on = !!checks()[clave]; return `<label class="${on ? "hecho" : ""}"><input type="checkbox" data-check="${clave}" ${on ? "checked" : ""}><span>${texto}</span></label>`; };
+  const secciones = lista => lista.map(s => `<section class="carta"><h2>${esc(s.t)}</h2>${fillH(s.html)}</section>`).join("");
+
+  function aviso(t) { const a = $("#aviso"); a.textContent = t; a.classList.add("ver"); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove("ver"), 1800); }
+  function copiar(t) { navigator.clipboard.writeText(t).then(() => aviso("Copiado"), () => aviso("No se pudo copiar")); }
+  function descargar(nombre, contenido, tipo) {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([contenido], { type: tipo })); a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  /* ---------- Vistas ---------- */
+  const V = {};
+
+  V.inicio = () => {
+    const ids = pasosGuia(), ch = checks(), hechos = ids.filter(k => ch[k]).length;
+    const todos = posts(), prox = todos.filter(p => p.fecha >= HOY && estadoDe(p.id) !== "Publicado").slice(0, 4);
+    const fechas = DATA.fechas.filter(f => f[0] >= HOY).slice(0, 4);
+    const publicados = todos.filter(p => estadoDe(p.id) === "Publicado").length;
+    return `<h1>${esc(ajustes.nombre)} en Instagram</h1>
+    <p class="entrada">Todo lo necesario para abrir la cuenta, publicar con orden y convertir seguidores de ${esc(ajustes.comuna)} en clientes. Parte por la guía y sigue el calendario semana a semana.</p>
+    <div class="rejilla">
+      <div class="carta"><h3>1. Crear la cuenta</h3><p class="cifra">${hechos} / ${ids.length}</p><p class="gris">pasos listos</p><div class="barra"><i style="width:${hechos / ids.length * 100}%"></i></div><p style="margin-top:14px"><a class="btn primario" href="#guia">${hechos ? "Continuar" : "Empezar"}</a></p></div>
+      <div class="carta"><h3>2. Publicar</h3><p class="cifra">${publicados} / ${todos.length}</p><p class="gris">publicaciones hechas del plan</p><div class="barra"><i style="width:${todos.length ? publicados / todos.length * 100 : 0}%"></i></div><p style="margin-top:14px"><a class="btn" href="#calendario">Ver calendario</a> <a class="btn" href="#crear">Pautas</a></p></div>
+      <div class="carta"><h3>3. Vender</h3><p>Responde rápido, mide cada mes y refuerza con publicidad lo que ya funciona.</p><p><a class="btn" href="#gestion">Gestión</a> <a class="btn" href="#publicidad">Publicidad</a> <a class="btn" href="#metricas">Métricas</a></p></div>
+    </div>
+    <div class="rejilla" style="margin-top:16px">
+      <div class="carta"><h2>Próximas publicaciones</h2>${prox.length ? prox.map(p => `<div class="item-lista"><span class="gris">${esc(corto(p.fecha))}</span><button class="titulo" data-post="${p.id}">${esc(p.t)}</button><span class="gris">${esc(p.f)}</span></div>`).join("") : `<p class="gris">No quedan publicaciones pendientes. Agrega nuevas en el calendario.</p>`}</div>
+      <div class="carta"><h2>Fechas clave</h2>${fechas.map(f => `<div class="item-lista" style="grid-template-columns:92px 1fr"><span class="gris">${esc(corto(f[0]))}</span><span>${esc(f[1])}</span></div>`).join("")}</div>
+    </div>
+    <div class="carta"><h2>De qué hablamos</h2><p class="gris">Cinco temas y cuánto pesa cada uno en el mes. Si solo publicas ofertas, la gente deja de mirar.</p>
+      <div class="desliza"><table class="tabla"><tr><th>Tema</th><th>Peso</th><th>Ejemplos</th></tr>
+      <tr><td>${pastilla("educa")}</td><td>30 %</td><td>Señales de que necesitas examen, cuidado de los lentes, mitos</td></tr>
+      <tr><td>${pastilla("producto")}</td><td>30 %</td><td>Marcos nuevos, qué marco le queda a tu cara, lentes de sol</td></tr>
+      <tr><td>${pastilla("confianza")}</td><td>20 %</td><td>El equipo, el taller, opiniones de clientes</td></tr>
+      <tr><td>${pastilla("local")}</td><td>10 %</td><td>Cómo llegar, vecinos de ${esc(ajustes.comuna)}, vida de barrio</td></tr>
+      <tr><td>${pastilla("promo")}</td><td>10 %</td><td>Promociones con fecha, convenios, medios de pago</td></tr></table></div></div>`;
+  };
+
+  V.guia = () => {
+    const ids = pasosGuia(), ch = checks(), hechos = ids.filter(k => ch[k]).length;
+    return `<h1>Crear la cuenta de Instagram</h1>
+    <p class="entrada">Sigue los pasos en orden y marca cada uno al terminar. Con todo a mano toma cerca de dos horas.</p>
+    <div class="carta"><div class="fila separa"><b>${hechos} de ${ids.length} pasos listos</b><button class="btn chico" data-act="imprimir">Imprimir</button></div><div class="barra" style="margin-top:10px"><i style="width:${hechos / ids.length * 100}%"></i></div></div>
+    ${DATA.guia.map((f, a) => `<section class="carta"><h2>${esc(f.fase)}</h2>${f.pasos.map((p, b) => { const k = `g-${a}-${b}`; return `<details class="paso ${ch[k] ? "hecho" : ""}"><summary><input type="checkbox" data-check="${k}" ${ch[k] ? "checked" : ""} aria-label="Paso listo"><span>${esc(p.t)}</span></summary><div class="cuerpo">${fillH(p.d)}</div></details>`; }).join("")}</section>`).join("")}`;
+  };
+
+  V.crear = () => `<h1>Crear posts</h1>
+    <p class="entrada">Pautas para que cada publicación se vea profesional y se entienda en dos segundos. Vuelve a esta página cada vez que prepares la semana.</p>
+    ${secciones(DATA.crear)}
+    <section class="carta"><div class="fila separa"><h2>Antes de publicar</h2><button class="btn chico" data-act="reiniciar" data-pref="c-">Desmarcar todo</button></div><div class="lista-check">${DATA.checklistPost.map((t, n) => casilla("c-" + n, esc(t))).join("")}</div></section>`;
+
+  let cal = null;
+  V.calendario = () => {
+    const todos = posts();
+    if (!cal) { const ref = pd(HOY < ajustes.inicio ? ajustes.inicio : HOY); cal = { y: ref.getFullYear(), m: ref.getMonth(), vista: innerWidth < 700 ? "lista" : "mes", filtro: "" }; }
+    const primero = new Date(cal.y, cal.m, 1), titulo = primero.toLocaleDateString("es-CL", { month: "long", year: "numeric" });
+    const mesK = fd(primero).slice(0, 7), est = estados();
+    const ver = todos.filter(p => !cal.filtro || p.p === cal.filtro);
+    const chip = p => `<button class="chip ${est[p.id] === "Publicado" ? "publicado" : ""}" style="--c:${DATA.pilares[p.p].color}" data-post="${p.id}" title="${esc(p.t)}"><b>${esc(p.f)}</b>${esc(p.t)}</button>`;
+    let cuerpo;
+    if (cal.vista === "mes") {
+      let d = lunes(primero), celdas = "";
+      do {
+        for (let n = 0; n < 7; n++, d = mas(d, 1)) {
+          const k = fd(d);
+          celdas += `<div class="dia ${d.getMonth() !== cal.m ? "fuera" : ""} ${k === HOY ? "hoy" : ""}"><span class="num">${d.getDate()}</span>${DATA.fechas.filter(f => f[0] === k).map(f => `<span class="clave">${esc(f[1])}</span>`).join("")}${ver.filter(p => p.fecha === k).map(chip).join("")}</div>`;
+        }
+      } while (d.getMonth() === cal.m);
+      cuerpo = `<div class="cal-cab">${["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"].map(x => `<span>${x}</span>`).join("")}</div><div class="cal">${celdas}</div>`;
+    }
+    const delMes = ver.filter(p => p.fecha.startsWith(mesK)), clavesMes = DATA.fechas.filter(f => f[0].startsWith(mesK));
+    const lista = `<div class="carta" style="margin-top:16px"><h2>${cal.vista === "mes" ? "Detalle del mes" : "Publicaciones"}</h2>
+      ${clavesMes.length ? `<p class="gris"><b>Fechas clave:</b> ${clavesMes.map(f => `${pd(f[0]).getDate()} · ${esc(f[1])}`).join(" &nbsp;|&nbsp; ")}</p>` : ""}
+      ${delMes.length ? delMes.map(p => `<div class="item-lista"><span class="gris">${esc(corto(p.fecha))}</span><div><button class="titulo" data-post="${p.id}">${esc(p.t)}</button><div class="fila" style="margin-top:4px">${pastilla(p.p)}<span class="gris">${esc(p.f)}</span></div></div>
+        <select data-estado="${p.id}" aria-label="Estado">${DATA.estados.map(e => `<option ${estadoDe(p.id) === e ? "selected" : ""}>${e}</option>`).join("")}</select></div>`).join("") : `<p class="gris">Sin publicaciones este mes. Usa "Agregar" para crear una.</p>`}</div>`;
+    return `<h1>Calendario de publicaciones</h1>
+    <p class="entrada">Plan de 12 semanas: martes, jueves y sábado. Toca una publicación para ver la idea, copiar el texto y cambiar su estado.</p>
+    <div class="fila separa"><div class="fila"><button class="btn chico" data-act="mes" data-n="-1" aria-label="Mes anterior">${ic("chevron-left")}</button><h2 class="mayus" style="margin:0;min-width:170px;text-align:center">${esc(titulo)}</h2><button class="btn chico" data-act="mes" data-n="1" aria-label="Mes siguiente">${ic("chevron-right")}</button></div>
+      <div class="fila"><button class="btn chico" data-act="vista">${cal.vista === "mes" ? "Ver lista" : "Ver mes"}</button><button class="btn chico primario" data-act="nuevo">${ic("plus")} Agregar</button><button class="btn chico" data-act="csv">${ic("download")} Excel (CSV)</button><button class="btn chico" data-act="ics">${ic("download")} Calendario (.ics)</button></div></div>
+    <div class="leyenda" style="margin-top:12px"><button data-filtro="" class="${cal.filtro ? "" : "activo"}">Todos</button>${Object.entries(DATA.pilares).map(([k, p]) => `<button data-filtro="${k}" class="${cal.filtro === k ? "activo" : ""}" style="--c:${p.color}"><i></i>${esc(p.nombre)}</button>`).join("")}</div>
+    ${cal.vista === "mes" ? cuerpo : ""}${lista}
+    <div class="carta"><h2>Historias: rutina de la semana</h2><p class="gris">Las historias no se planifican una por una. Sigue esta pauta fija y adapta según lo que pase en el local.</p><div class="desliza"><table class="tabla">${DATA.historias.map(h => `<tr><th style="width:110px">${h[0]}</th><td>${esc(h[1])}</td></tr>`).join("")}</table></div></div>`;
+  };
+
+  V.gestion = () => `<h1>Gestión del día a día</h1>
+    <p class="entrada">Rutinas cortas, respuestas listas para copiar y las reglas del rubro. La meta: que ningún mensaje quede más de un día hábil sin respuesta.</p>
+    <div class="rejilla">${Object.entries(DATA.rutina).map(([k, r]) => `<section class="carta"><div class="fila separa"><h3>${esc(r.titulo)}</h3><button class="btn chico" data-act="reiniciar" data-pref="r-${k}-">Reiniciar</button></div><div class="lista-check">${r.items.map((t, n) => casilla(`r-${k}-${n}`, esc(t))).join("")}</div></section>`).join("")}</div>
+    <section class="carta" style="margin-top:16px"><h2>Respuestas rápidas</h2><p class="gris">Cópialas en WhatsApp Business (Herramientas → Respuestas rápidas) y en Instagram (Respuestas guardadas). Cambia lo que está entre [corchetes].</p>
+      ${DATA.respuestas.map((r, n) => `<details class="paso"><summary><span>${esc(r.t)}</span></summary><div class="cuerpo"><div class="texto-post">${esc(fill(r.x))}</div><button class="btn chico" data-copiar-resp="${n}">${ic("copy")} Copiar</button></div></details>`).join("")}</section>
+    <section class="carta"><h2>Hashtags por tema</h2><p class="gris">De 3 a 5 por publicación. Toca un grupo para copiarlo.</p><div class="desliza"><table class="tabla">${Object.entries(DATA.hashtags).map(([k, h]) => `<tr><th style="width:140px">${esc(DATA.hashtagsNombres[k])}</th><td>${esc(fill(h))}</td><td style="width:90px"><button class="btn chico" data-copiar-hash="${k}">${ic("copy")} Copiar</button></td></tr>`).join("")}</table></div></section>
+    ${secciones(DATA.gestion)}`;
+
+  V.publicidad = () => `<h1>Publicidad en Meta Ads</h1>
+    <p class="entrada">Cómo dejar lista la publicidad en Instagram y Facebook: cuentas, documentos, primera campaña y cuánta plata reservar cada mes.</p>
+    ${secciones(DATA.ads.antes)}
+    <section class="carta"><h2>Calculadora de presupuesto mensual</h2>
+      <div class="fila" style="margin-bottom:12px">${DATA.ads.planes.map((p, n) => `<button class="btn chico" data-plan="${n}">${esc(p.nombre)}</button>`).join("")}</div>
+      <div class="campos"><label>Presupuesto diario (CLP)<input type="number" id="ad-dia" min="1000" step="500" value="${DATA.ads.planes[1].dia}"></label>
+      <label>Días activos al mes<input type="number" id="ad-dias" min="1" max="31" value="30"></label>
+      <label>Costo por conversación estimado (CLP)<input type="number" id="ad-cpc" min="100" step="50" value="${DATA.ads.costoConversacion}"></label>
+      <label>De cada 10 conversaciones, ¿cuántas compran?<input type="number" id="ad-cierre" min="0" max="10" step="1" value="1"></label></div>
+      <div class="rejilla" style="margin-top:16px" id="ad-res"></div>
+      <p class="gris" style="margin-top:12px">${fillH(DATA.ads.notaCalculadora)}</p></section>
+    ${secciones(DATA.ads.despues)}`;
+
+  function calcAds() {
+    const dia = +$("#ad-dia").value || 0, dias = +$("#ad-dias").value || 0, cpc = +$("#ad-cpc").value || 1, cierre = Math.min(10, +$("#ad-cierre").value || 0);
+    const neto = dia * dias, iva = neto * 0.19, conv = neto / cpc, ventas = conv * cierre / 10;
+    $("#ad-res").innerHTML = [["Inversión en anuncios", clp(neto), "al mes"], ["IVA (19 %)", clp(iva), "se suma al cobro"], ["Total a pagar", clp(neto + iva), "cargo en la tarjeta"], ["Conversaciones", "≈ " + Math.round(conv), "estimadas al mes"], ["Ventas", "≈ " + Math.round(ventas), ventas ? `${clp((neto + iva) / ventas)} por venta` : "estimadas"]]
+      .map(x => `<div class="carta"><p class="gris">${x[0]}</p><p class="cifra">${x[1]}</p><p class="gris">${x[2]}</p></div>`).join("");
+  }
+
+  V.competencia = () => `<h1>Competencia y precios</h1>
+    <p class="entrada">${fillH(DATA.mercado.entrada)}</p>
+    ${secciones(DATA.mercado.secciones)}`;
+
+  V.metricas = () => {
+    const filas = store.get("kpis", []).sort((a, b) => a.mes.localeCompare(b.mes));
+    return `<h1>Métricas</h1>
+    <p class="entrada">Una vez al mes, cinco minutos. Lo que importa no son los me gusta sino cuántas conversaciones y ventas llegan desde Instagram.</p>
+    <form class="carta" id="f-kpi"><h2>Anotar un mes</h2><div class="campos"><label>Mes<input type="month" name="mes" required value="${HOY.slice(0, 7)}"></label>
+      ${DATA.kpis.map(k => `<label>${esc(k[1])}<input type="number" name="${k[0]}" min="0" placeholder="${esc(k[2])}"></label>`).join("")}</div>
+      <p style="margin-top:14px"><button class="btn primario">Guardar mes</button></p></form>
+    <div class="carta"><h2>Historial</h2>${filas.length ? `<div class="desliza"><table class="tabla"><tr><th>Mes</th>${DATA.kpis.map(k => `<th>${esc(k[1])}</th>`).join("")}<th></th></tr>
+      ${filas.map((f, n) => `<tr><td><b>${esc(f.mes)}</b></td>${DATA.kpis.map(k => { const v = f[k[0]], a = n ? filas[n - 1][k[0]] : null; const dif = v != null && a ? Math.round((v - a) / a * 100) : null; return `<td>${v ?? "–"}${dif !== null ? ` <span class="gris" style="color:${dif >= 0 ? "var(--ok)" : "#b42318"}">${dif >= 0 ? "+" : ""}${dif} %</span>` : ""}</td>`; }).join("")}<td><button class="btn chico peligro" data-borrar-kpi="${esc(f.mes)}">Borrar</button></td></tr>`).join("")}</table></div>` : `<p class="gris">Todavía no hay meses anotados.</p>`}</div>
+    <div class="carta"><h2>Metas razonables para los primeros 3 meses</h2><ul><li><b>Mes 1:</b> 200 a 300 seguidores del sector, perfil completo, 12 publicaciones.</li><li><b>Mes 2:</b> 10 o más conversaciones por semana desde Instagram.</li><li><b>Mes 3:</b> saber cuántas ventas vienen de redes. Pregunta siempre en el mesón: "¿Cómo nos conociste?".</li></ul></div>`;
+  };
+
+  V.ajustes = () => {
+    const c = (k, n, tipo = "text") => `<label>${n}<input type="${tipo}" name="${k}" value="${esc(ajustes[k])}" required></label>`;
+    return `<h1>Ajustes</h1>
+    <p class="entrada">Escribe los datos reales de la óptica: se usan en la guía, los textos de las publicaciones, los hashtags y las respuestas rápidas.</p>
+    <form class="carta" id="f-ajustes"><h2>Datos del negocio</h2><div class="campos">
+      ${c("nombre", "Nombre de la óptica")}${c("usuario", "Usuario de Instagram (sin @)")}${c("comuna", "Comuna")}${c("ciudad", "Ciudad")}
+      <div class="ancho">${c("direccion", "Dirección")}</div><div class="ancho">${c("horario", "Horario")}</div>${c("whatsapp", "WhatsApp")}${c("inicio", "Lunes de inicio del plan", "date")}</div>
+      <p style="margin-top:14px" class="fila"><button class="btn primario">Guardar</button><button type="button" class="btn" data-act="restablecer">Volver a los datos de ejemplo</button></p></form>
+    <div class="carta"><h2>Respaldo</h2><p>Lo que marcas (pasos, estados, métricas, publicaciones propias) se guarda <b>solo en este navegador</b>. Para pasarlo a otro computador o celular, descarga el respaldo y cárgalo allá.</p>
+      <p class="fila"><button class="btn" data-act="respaldo">${ic("download")} Descargar respaldo</button><label class="btn">Cargar respaldo<input type="file" id="f-import" accept="application/json" hidden></label></p></div>`;
+  };
+
+  /* ---------- Diálogos ---------- */
+  const dlg = $("#dlg"), dlgC = $("#dlg-cuerpo");
+  const cerrarBtn = `<button class="cerrar" data-act="cerrar" aria-label="Cerrar">${ic("x")}</button>`;
+  function verPost(id) {
+    const p = posts().find(x => x.id === id); if (!p) return;
+    dlgC.innerHTML = `${cerrarBtn}<p class="gris mayus">${esc(largo(p.fecha))}</p><h2>${esc(p.t)}</h2>
+      <p class="fila">${pastilla(p.p)}<span class="gris">${esc(p.f)}</span></p>
+      ${p.i ? `<h3>Qué grabar o diseñar</h3><p>${esc(p.i)}</p>` : ""}
+      <h3>Texto de la publicación</h3><div class="texto-post" id="txt-post">${esc(p.c)}${p.h ? "\n\n" + esc(p.h) : ""}</div>
+      <div class="fila separa"><div class="fila"><button class="btn primario" data-act="copiar-post">${ic("copy")} Copiar texto</button>${id[0] === "x" ? `<button class="btn peligro" data-borrar-post="${id}">Eliminar</button>` : ""}</div>
+      <label class="fila gris">Estado <select data-estado="${id}" style="width:auto">${DATA.estados.map(e => `<option ${estadoDe(id) === e ? "selected" : ""}>${e}</option>`).join("")}</select></label></div>`;
+    dlg.showModal();
+  }
+  function nuevoPost() {
+    dlgC.innerHTML = `${cerrarBtn}<h2>Agregar publicación</h2><form id="f-post"><div class="campos">
+      <label>Fecha<input type="date" name="fecha" required value="${HOY}"></label>
+      <label>Formato<select name="f">${DATA.formatos.map(f => `<option>${f}</option>`).join("")}</select></label>
+      <label>Tema<select name="p">${Object.entries(DATA.pilares).map(([k, p]) => `<option value="${k}">${esc(p.nombre)}</option>`).join("")}</select></label>
+      <label class="ancho">Título<input type="text" name="t" required maxlength="90"></label>
+      <label class="ancho">Qué grabar o diseñar<textarea name="i" rows="2"></textarea></label>
+      <label class="ancho">Texto de la publicación<textarea name="c" rows="5"></textarea></label></div>
+      <p style="margin-top:14px"><button class="btn primario">Guardar</button></p></form>`;
+    dlg.showModal();
+  }
+
+  /* ---------- Exportar ---------- */
+  function exportCSV() {
+    const q = s => `"${String(s).replace(/"/g, '""')}"`;
+    const filas = [["Fecha", "Formato", "Tema", "Título", "Qué grabar o diseñar", "Texto", "Hashtags", "Estado"], ...posts().map(p => [p.fecha, p.f, DATA.pilares[p.p].nombre, p.t, p.i || "", p.c || "", p.h || "", estadoDe(p.id)])];
+    descargar("calendario-instagram.csv", "\ufeff" + filas.map(f => f.map(q).join(";")).join("\r\n"), "text/csv;charset=utf-8");
+  }
+  function exportICS() {
+    const e = s => String(s).replace(/([,;\\])/g, "\\$1").replace(/\n/g, "\\n");
+    const ev = posts().map(p => ["BEGIN:VEVENT", `UID:${p.id}-${p.fecha}@optica-instagram`, `DTSTAMP:${HOY.replace(/-/g, "")}T000000Z`, `DTSTART;VALUE=DATE:${p.fecha.replace(/-/g, "")}`, `DTEND;VALUE=DATE:${fd(mas(pd(p.fecha), 1)).replace(/-/g, "")}`, `SUMMARY:${e("Instagram · " + p.f + ": " + p.t)}`, `DESCRIPTION:${e((p.i ? p.i + "\n\n" : "") + (p.c || ""))}`, "END:VEVENT"].join("\r\n"));
+    descargar("calendario-instagram.ics", ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//optica-instagram//ES", ...ev, "END:VCALENDAR"].join("\r\n"), "text/calendar;charset=utf-8");
+  }
+
+  /* ---------- Navegación y eventos ---------- */
+  function pintar() {
+    const v = V[location.hash.slice(1)] ? location.hash.slice(1) : "inicio";
+    $("#logo-nombre").textContent = ajustes.nombre;
+    $("#nav").innerHTML = VISTAS.map(x => `<a href="#${x[0]}" class="${x[0] === v ? "activo" : ""}" ${x[0] === v ? 'aria-current="page"' : ""}>${ic(x[2])}<span>${x[1]}</span></a>`).join("") + `<hr><a href="maqueta/">${ic("monitor")}<span>Maqueta web</span></a>`;
+    const abiertos = [...document.querySelectorAll("#vista details[open] summary span")].map(s => s.textContent);
+    $("#vista").innerHTML = V[v]();
+    document.querySelectorAll("#vista details summary span").forEach(s => { if (abiertos.includes(s.textContent)) s.closest("details").open = true; });
+    if (v === "publicidad") calcAds();
+    document.title = `${VISTAS.find(x => x[0] === v)[1]} · ${ajustes.nombre}`;
+  }
+  addEventListener("hashchange", () => { pintar(); scrollTo(0, 0); $("#vista").focus({ preventScroll: true }); });
+
+  document.addEventListener("click", ev => {
+    const t = ev.target.closest("[data-act],[data-post],[data-filtro],[data-plan],[data-copiar-resp],[data-copiar-hash],[data-borrar-kpi],[data-borrar-post]");
+    if (ev.target === dlg) return dlg.close();
+    if (!t) return;
+    const d = t.dataset;
+    if (d.post) return verPost(d.post);
+    if (d.filtro !== undefined) { cal.filtro = d.filtro; return pintar(); }
+    if (d.plan) { $("#ad-dia").value = DATA.ads.planes[d.plan].dia; return calcAds(); }
+    if (d.copiarResp) return copiar(fill(DATA.respuestas[d.copiarResp].x));
+    if (d.copiarHash) return copiar(fill(DATA.hashtags[d.copiarHash]));
+    if (d.borrarKpi) { store.set("kpis", store.get("kpis", []).filter(k => k.mes !== d.borrarKpi)); return pintar(); }
+    if (d.borrarPost) { store.set("propios", store.get("propios", []).filter(p => p.id !== d.borrarPost)); dlg.close(); return pintar(); }
+    switch (d.act) {
+      case "cerrar": dlg.close(); break;
+      case "imprimir": document.querySelectorAll("#vista details").forEach(x => x.open = true); print(); break;
+      case "mes": { const n = new Date(cal.y, cal.m + +d.n, 1); cal.y = n.getFullYear(); cal.m = n.getMonth(); pintar(); break; }
+      case "vista": cal.vista = cal.vista === "mes" ? "lista" : "mes"; pintar(); break;
+      case "nuevo": nuevoPost(); break;
+      case "csv": exportCSV(); break;
+      case "ics": exportICS(); break;
+      case "copiar-post": copiar($("#txt-post").textContent); break;
+      case "reiniciar": { const ch = checks(); Object.keys(ch).forEach(k => k.startsWith(d.pref) && delete ch[k]); store.set("checks", ch); pintar(); break; }
+      case "restablecer": if (confirm("¿Volver a los datos de ejemplo? Tus pasos y publicaciones no se borran.")) { localStorage.removeItem(PREF + "ajustes"); ajustes = { ...CONFIG }; cal = null; pintar(); } break;
+      case "respaldo": { const o = {}; Object.keys(localStorage).filter(k => k.startsWith(PREF)).forEach(k => o[k] = localStorage.getItem(k)); descargar("respaldo-optica-instagram.json", JSON.stringify(o, null, 1), "application/json"); break; }
+    }
+  });
+
+  document.addEventListener("change", ev => {
+    const t = ev.target;
+    if (t.dataset.check) { const ch = checks(); t.checked ? ch[t.dataset.check] = true : delete ch[t.dataset.check]; store.set("checks", ch); return pintar(); }
+    if (t.dataset.estado) { const e = estados(); e[t.dataset.estado] = t.value; store.set("estados", e); if (!dlg.open) pintar(); else aviso("Estado guardado"); return; }
+    if (t.id === "f-import" && t.files[0]) {
+      t.files[0].text().then(txt => { const o = JSON.parse(txt); Object.entries(o).forEach(([k, v]) => { if (k.startsWith(PREF) && typeof v === "string") { JSON.parse(v); localStorage.setItem(k, v); } }); ajustes = { ...CONFIG, ...store.get("ajustes", {}) }; cal = null; pintar(); aviso("Respaldo cargado"); }).catch(() => aviso("Archivo no válido"));
+    }
+  });
+  document.addEventListener("input", ev => { if (ev.target.id && ev.target.id.startsWith("ad-")) calcAds(); });
+  dlg.addEventListener("close", () => { if (location.hash === "#calendario" || location.hash === "" || location.hash === "#inicio") pintar(); });
+
+  document.addEventListener("submit", ev => {
+    ev.preventDefault();
+    const f = ev.target, o = Object.fromEntries(new FormData(f));
+    if (f.id === "f-ajustes") { Object.keys(o).forEach(k => o[k] = o[k].trim()); o.usuario = o.usuario.replace(/^@/, ""); ajustes = { ...CONFIG, ...o }; store.set("ajustes", o); cal = null; pintar(); aviso("Datos guardados"); }
+    if (f.id === "f-post") { const l = store.get("propios", []); l.push({ id: "x" + Date.now(), fecha: o.fecha, f: o.f, p: o.p, t: o.t.trim(), i: o.i.trim(), c: o.c.trim(), h: "" }); store.set("propios", l); const n = pd(o.fecha); cal.y = n.getFullYear(); cal.m = n.getMonth(); dlg.close(); pintar(); aviso("Publicación agregada"); }
+    if (f.id === "f-kpi") { const fila = { mes: o.mes }; DATA.kpis.forEach(k => { if (o[k[0]] !== "") fila[k[0]] = +o[k[0]]; }); const l = store.get("kpis", []).filter(k => k.mes !== o.mes); l.push(fila); store.set("kpis", l); pintar(); aviso("Mes guardado"); }
+  });
+
+  pintar();
+})();

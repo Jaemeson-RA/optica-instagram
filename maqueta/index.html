@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta de sitio web · Óptica</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icons/glasses.svg">
+<style>
+@font-face { font-family: "DM Sans"; font-weight: 500; font-display: swap; src: url("../fonts/dm-sans-v17-latin_latin-ext-500.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-weight: 700; font-display: swap; src: url("../fonts/dm-sans-v17-latin_latin-ext-700.woff2") format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-weight: 700; font-display: swap; src: url("../fonts/playfair-display-v40-latin_latin-ext-700.woff2") format("woff2"); }
+:root { --tinta:#16263a; --suave:#5b6878; --crema:#f6f3ec; --arena:#ece5d6; --marca:#0f5e63; --acento:#d9603b; --linea:#e4dfd3; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 500 17px/1.6 "DM Sans", system-ui, sans-serif; color: var(--tinta); background: #fff; }
+h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; line-height: 1.15; margin: 0 0 .5em; }
+h1 { font-size: clamp(2.3rem, 6vw, 4rem); letter-spacing: -.01em; }
+h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); }
+h3 { font-size: 1.1rem; font-family: inherit; font-weight: 700; }
+p { margin: 0 0 1em; } a { color: inherit; }
+.ancho { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+section { padding: clamp(48px, 8vw, 92px) 0; }
+.sobre { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 700; color: var(--acento); margin-bottom: .8em; }
+.suave { color: var(--suave); }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid var(--tinta); }
+.btn.lleno { background: var(--tinta); color: #fff; }
+.btn.wa { background: #1faa59; border-color: #1faa59; color: #fff; }
+.aviso-maqueta { background: var(--acento); color: #fff; font-size: .85rem; text-align: center; padding: 7px 12px; }
+.aviso-maqueta a { font-weight: 700; }
+header { position: sticky; top: 0; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea); z-index: 10; }
+header .ancho { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+.marca { font-family: "Playfair Display", serif; font-size: 1.35rem; text-decoration: none; }
+header nav { display: flex; gap: 24px; font-size: .95rem; }
+header nav a { text-decoration: none; } header nav a:hover { color: var(--marca); }
+.heroe { background: var(--crema); padding: clamp(40px, 7vw, 84px) 0; }
+.heroe .ancho { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; }
+.heroe p.bajada { font-size: 1.15rem; color: var(--suave); max-width: 46ch; }
+.heroe .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.4em; }
+.lamina { background: var(--arena); border-radius: 28px; aspect-ratio: 5/4; display: grid; place-items: center; position: relative; overflow: hidden; }
+.lamina svg { width: 82%; }
+.lamina .sello { position: absolute; right: 18px; bottom: 18px; background: #fff; border-radius: 16px; padding: 10px 16px; font-size: .85rem; line-height: 1.3; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+.lamina .sello b { display: block; font-size: 1.15rem; }
+.garantias { border-bottom: 1px solid var(--linea); padding: 26px 0; }
+.garantias .ancho { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.garantias b { display: block; } .garantias span { font-size: .9rem; color: var(--suave); }
+.cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
+.cat { border-radius: 20px; padding: 22px; min-height: 190px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; transition: transform .2s; }
+.cat:hover { transform: translateY(-4px); }
+.cat svg { width: 70%; align-self: flex-end; }
+.productos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
+.prod { border: 1px solid var(--linea); border-radius: 20px; overflow: hidden; }
+.prod .foto { background: var(--crema); aspect-ratio: 4/3; display: grid; place-items: center; }
+.prod .foto svg { width: 70%; }
+.prod .info { padding: 16px 18px 18px; }
+.prod .precio { font-weight: 700; } .prod small { color: var(--suave); }
+.colores { display: flex; gap: 6px; margin-top: 8px; } .colores i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); }
+.oscuro { background: var(--tinta); color: #fff; } .oscuro .suave { color: rgba(255,255,255,.7); }
+.pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 32px; }
+.pasos .n { font-family: "Playfair Display", serif; font-size: 2.6rem; color: var(--acento); line-height: 1; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.lista-serv { list-style: none; padding: 0; margin: 0; } .lista-serv li { padding: 16px 0; border-top: 1px solid var(--linea); display: flex; justify-content: space-between; gap: 16px; }
+.lista-serv li span { color: var(--suave); text-align: right; }
+.pagos { background: var(--crema); border-radius: 24px; padding: 28px; }
+.etiquetas { display: flex; flex-wrap: wrap; gap: 8px; } .etiquetas span { background: #fff; border: 1px solid var(--linea); border-radius: 999px; padding: 6px 14px; font-size: .88rem; }
+.opiniones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
+.opinion { border: 1px solid var(--linea); border-radius: 20px; padding: 22px; } .opinion .est { color: #e0a100; letter-spacing: 2px; }
+.insta { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 24px; }
+.insta div { aspect-ratio: 3/4; border-radius: 12px; display: grid; place-items: center; font-size: .75rem; color: var(--suave); text-align: center; padding: 6px; }
+.mapa { background: repeating-linear-gradient(45deg, var(--arena), var(--arena) 14px, var(--crema) 14px, var(--crema) 28px); border-radius: 24px; min-height: 300px; display: grid; place-items: center; color: var(--suave); font-size: .9rem; }
+details { border-top: 1px solid var(--linea); padding: 16px 0; } summary { font-weight: 700; cursor: pointer; }
+details p { margin: .6em 0 0; color: var(--suave); }
+footer { background: var(--tinta); color: rgba(255,255,255,.75); padding: 40px 0; font-size: .9rem; }
+footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; }
+.flota { position: fixed; right: 18px; bottom: 18px; z-index: 20; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+@media (max-width: 860px) {
+  header nav { display: none; }
+  .heroe .ancho, .dos { grid-template-columns: 1fr; }
+  .garantias .ancho, .cats { grid-template-columns: 1fr 1fr; }
+  .productos, .pasos, .opiniones { grid-template-columns: 1fr; }
+  .insta { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="aviso-maqueta">Maqueta de sitio web: textos, precios y opiniones son ejemplos. <a href="../">Volver al plan de redes</a></div>
+
+<header><div class="ancho">
+  <a class="marca" href="#" data-d="nombre">Óptica Ejemplo</a>
+  <nav aria-label="Principal"><a href="#coleccion">Colección</a><a href="#servicios">Servicios</a><a href="#pagos">Convenios y pagos</a><a href="#local">Dónde estamos</a></nav>
+  <a class="btn lleno" href="#agenda">Agenda tu hora</a>
+</div></header>
+
+<div class="heroe"><div class="ancho">
+  <div>
+    <p class="sobre">Óptica en <span data-d="comuna">Providencia</span></p>
+    <h1>Lentes que te quedan bien. Atención sin apuro.</h1>
+    <p class="bajada">Evaluación visual, marcos para todos los estilos y cristales hechos a tu medida. Te explicamos cada opción y tú eliges.</p>
+    <div class="acciones"><a class="btn lleno" href="#agenda">Agenda tu hora</a><a class="btn" href="#coleccion">Ver marcos</a></div>
+  </div>
+  <div class="lamina" id="lamina-heroe"><div class="sello"><b>4,9 ★</b>en Google · ejemplo</div></div>
+</div></div>
+
+<div class="garantias"><div class="ancho">
+  <div><b>Evaluación visual</b><span>Con profesional habilitado y hora agendada</span></div>
+  <div><b>Listos en 5 días hábiles</b><span>Te avisamos por WhatsApp</span></div>
+  <div><b>Hasta 6 cuotas sin interés</b><span>Con tarjetas de crédito</span></div>
+  <div><b>Ajustes gratis de por vida</b><span>Pasa cuando quieras</span></div>
+</div></div>
+
+<section><div class="ancho">
+  <p class="sobre">Qué buscas</p><h2>Encuentra los tuyos</h2>
+  <div class="cats" id="cats"></div>
+</div></section>
+
+<section id="coleccion" style="padding-top:0"><div class="ancho">
+  <p class="sobre">Colección</p><h2>Los más pedidos</h2>
+  <p class="suave">Precios con IVA incluido. El valor final depende de tus cristales.</p>
+  <div class="productos" id="productos"></div>
+</div></section>
+
+<section class="oscuro"><div class="ancho">
+  <p class="sobre">Cómo funciona</p><h2>Tus lentes en tres pasos</h2>
+  <div class="pasos">
+    <div><div class="n">1</div><h3>Agenda o trae tu receta</h3><p class="suave">Hacemos tu evaluación visual o trabajamos con la receta vigente de tu oftalmólogo o tecnólogo médico.</p></div>
+    <div><div class="n">2</div><h3>Elige marco y cristales</h3><p class="suave">Pruébate los que quieras. Te mostramos las opciones de cristales con su precio, sin sorpresas.</p></div>
+    <div><div class="n">3</div><h3>Retira y ajusta</h3><p class="suave">Te avisamos cuando estén listos y los ajustamos a tu cara en el momento.</p></div>
+  </div>
+</div></section>
+
+<section id="servicios"><div class="ancho dos">
+  <div><p class="sobre">Servicios</p><h2>Todo para tu vista, en un solo lugar</h2>
+    <ul class="lista-serv">
+      <li><b>Evaluación visual</b><span>30 minutos · con hora</span></li>
+      <li><b>Lentes ópticos y multifocales</b><span>Monofocales, bifocales, progresivos</span></li>
+      <li><b>Lentes de sol con y sin receta</b><span>Filtro UV400</span></li>
+      <li><b>Lentes de contacto</b><span>Adaptación y reposición</span></li>
+      <li><b>Reparaciones y repuestos</b><span>Plaquetas, tornillos, soldaduras</span></li>
+    </ul></div>
+  <div class="pagos" id="pagos"><h3>Convenios</h3><p class="suave">Entregamos boleta y detalle para tu reembolso.</p>
+    <div class="etiquetas"><span>Isapres</span><span>Seguros complementarios</span><span>Cajas de compensación</span><span>Empresas del sector</span></div>
+    <h3 style="margin-top:24px">Medios de pago</h3>
+    <div class="etiquetas"><span>Débito</span><span>Crédito en cuotas sin interés</span><span>Transferencia</span><span>Efectivo</span></div></div>
+</div></section>
+
+<section style="background:var(--crema)"><div class="ancho">
+  <p class="sobre">Opiniones</p><h2>Lo que dicen los vecinos</h2>
+  <div class="opiniones">
+    <div class="opinion"><div class="est">★★★★★</div><p>"Me explicaron la diferencia entre los cristales con mucha paciencia. Quedé feliz con mis multifocales."</p><b>Carolina M.</b></div>
+    <div class="opinion"><div class="est">★★★★★</div><p>"Llevé a mi hijo antes de entrar a clases. Buen trato con los niños y los lentes estuvieron listos en la semana."</p><b>Rodrigo P.</b></div>
+    <div class="opinion"><div class="est">★★★★★</div><p>"Se me soltó una patilla y me la arreglaron al tiro, sin cobrarme. Así da gusto volver."</p><b>Patricia S.</b></div>
+  </div>
+</div></section>
+
+<section><div class="ancho">
+  <div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px"><div><p class="sobre">Instagram</p><h2 style="margin:0">Síguenos en @<span data-d="usuario">optica.ejemplo</span></h2></div><a class="btn" href="#">Ver perfil</a></div>
+  <div class="insta" id="insta"></div>
+</div></section>
+
+<section id="local" style="padding-top:0"><div class="ancho dos">
+  <div><p class="sobre">Dónde estamos</p><h2>Pasa a vernos</h2>
+    <p><b data-d="direccion">Av. Ejemplo 1234, local 5</b><br><span data-d="comuna">Providencia</span>, <span data-d="ciudad">Santiago</span></p>
+    <p><b>Horario</b><br><span data-d="horario">Lun a vie 10:00–19:00 · Sáb 10:00–14:00</span></p>
+    <p><b>WhatsApp</b><br><span data-d="whatsapp">+56 9 0000 0000</span></p>
+    <h3 style="margin-top:28px">Preguntas frecuentes</h3>
+    <details><summary>¿Necesito hora para probarme marcos?</summary><p>No. Solo la evaluación visual es con hora agendada.</p></details>
+    <details><summary>¿Puedo usar mi marco actual?</summary><p>En la mayoría de los casos sí. Lo revisamos en el local para confirmar que resiste el cambio de cristales.</p></details>
+    <details><summary>¿Cuánto demoran los lentes?</summary><p>En general 5 días hábiles. Los multifocales y las graduaciones altas pueden tomar unos días más.</p></details>
+    <details><summary>¿Sirve mi receta de otro lugar?</summary><p>Sí, mientras esté vigente y sea de un oftalmólogo o tecnólogo médico con mención en oftalmología.</p></details></div>
+  <div class="mapa">Mapa de Google</div>
+</div></section>
+
+<section id="agenda" class="oscuro" style="text-align:center"><div class="ancho">
+  <h2>¿Hace cuánto no revisas tu vista?</h2>
+  <p class="suave" style="max-width:48ch;margin:0 auto 1.6em">Escríbenos y te reservamos una hora esta misma semana.</p>
+  <a class="btn wa" href="#">Agendar por WhatsApp</a>
+</div></section>
+
+<footer><div class="ancho"><div><b style="color:#fff" data-d="nombre">Óptica Ejemplo</b><br><span data-d="direccion">Av. Ejemplo 1234, local 5</span>, <span data-d="comuna">Providencia</span></div><div>Instagram · Facebook · WhatsApp<br>© 2027 · Maqueta de demostración</div></div></footer>
+<a class="btn wa flota" href="#agenda">WhatsApp</a>
+
+<script src="../js/config.js"></script>
+<script>
+/* Datos del negocio: los mismos que en el plan de redes (pestaña Ajustes) */
+let d = CONFIG;
+try { d = { ...CONFIG, ...(JSON.parse(localStorage.getItem("optica.ajustes")) || {}) }; } catch {}
+document.querySelectorAll("[data-d]").forEach(e => { e.textContent = d[e.dataset.d]; });
+document.title = d.nombre + " · Óptica en " + d.comuna + " (maqueta)";
+
+/* Marcos dibujados en SVG: se reemplazan por fotos reales del local */
+function marco(forma, color, sol) {
+  const lente = sol ? `fill="${color}" fill-opacity=".85"` : `fill="#fff" fill-opacity=".55"`;
+  const f = { redondo: x => `<circle cx="${x}" cy="60" r="34" ${lente} stroke="${color}" stroke-width="7"/>`,
+    cuadrado: x => `<rect x="${x - 40}" y="30" width="80" height="58" rx="12" ${lente} stroke="${color}" stroke-width="7"/>`,
+    gato: x => `<path d="M${x - 42} 42 q0 -14 16 -14 h44 q${x < 120 ? 22 : 26} -6 ${x < 120 ? 24 : 26} 10 q-2 50 -42 50 q-40 0 -42 -46z" transform="${x > 120 ? `translate(${2 * x},0) scale(-1,1)` : ""}" ${lente} stroke="${color}" stroke-width="7" stroke-linejoin="round"/>`,
+    aviador: x => `<path d="M${x - 38} 32 h76 q6 0 4 10 q-6 46 -42 46 q-36 0 -42 -46 q-2 -10 4 -10z" ${lente} stroke="${color}" stroke-width="5"/>` }[forma];
+  return `<svg viewBox="0 0 260 120" role="img" aria-label="Marco ${forma}"><path d="M${forma === "redondo" ? 104 : 110} 54 q20 -14 ${forma === "redondo" ? 52 : 40} 0" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round"/><path d="M${forma === "redondo" ? 36 : 30} 50 L6 40 M${forma === "redondo" ? 224 : 230} 50 L254 40" stroke="${color}" stroke-width="6" stroke-linecap="round"/>${f(70)}${f(190)}</svg>`;
+}
+document.getElementById("lamina-heroe").insertAdjacentHTML("afterbegin", marco("cuadrado", "#16263a"));
+document.getElementById("cats").innerHTML = [["Lentes ópticos", "redondo", "#0f5e63", "#e3f0ee", 0], ["Lentes de sol", "aviador", "#16263a", "#f6e6c8", 1], ["Niños", "cuadrado", "#d9603b", "#fbe6dd", 0], ["Lentes de contacto", "gato", "#7c3aed", "#ece6fb", 0]]
+  .map(c => `<a class="cat" href="#coleccion" style="background:${c[3]}"><h3>${c[0]}</h3>${marco(c[1], c[2], c[4])}</a>`).join("");
+document.getElementById("productos").innerHTML = [["Modelo Lastarria", "Acetato · cuadrado", "cuadrado", "#16263a", 49990, 0], ["Modelo Italia", "Metal · redondo", "redondo", "#b08d57", 59990, 0], ["Modelo Bellavista", "Acetato · ojo de gato", "gato", "#8a2f3c", 54990, 0], ["Modelo Pacífico", "Sol · aviador UV400", "aviador", "#3b3b3b", 44990, 1], ["Modelo Ñuble", "Liviano · rectangular", "cuadrado", "#0f5e63", 39990, 0], ["Modelo Atacama", "Sol · redondo UV400", "redondo", "#5a3d2b", 47990, 1]]
+  .map(p => `<article class="prod"><div class="foto">${marco(p[2], p[3], p[5])}</div><div class="info"><h3>${p[0]}</h3><small>${p[1]}</small><p class="precio" style="margin:.5em 0 0">Desde $${p[4].toLocaleString("es-CL")}</p><div class="colores"><i style="background:${p[3]}"></i><i style="background:#c9b79a"></i><i style="background:#6b7c8f"></i></div></div></article>`).join("");
+document.getElementById("insta").innerHTML = ["#e3f0ee", "#f6e6c8", "#fbe6dd", "#ece6fb", "#e4ecf7", "#ece5d6"].map((c, n) => `<div style="background:${c}">Publicación ${n + 1}</div>`).join("");
+</script>
+</body>
+</html>
