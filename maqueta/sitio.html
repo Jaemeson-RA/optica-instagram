@@ -2,136 +2,216 @@
 <html lang="es-CL">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Maqueta de sitio web · Óptica</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="../icons/glasses.svg">
 <style>
-@font-face { font-family: "DM Sans"; font-weight: 500; font-display: swap; src: url("../fonts/dm-sans-v17-latin_latin-ext-500.woff2") format("woff2"); }
-@font-face { font-family: "DM Sans"; font-weight: 700; font-display: swap; src: url("../fonts/dm-sans-v17-latin_latin-ext-700.woff2") format("woff2"); }
-@font-face { font-family: "Playfair Display"; font-weight: 700; font-display: swap; src: url("../fonts/playfair-display-v40-latin_latin-ext-700.woff2") format("woff2"); }
-@font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url("../fonts/inter-v20-latin_latin-ext-500.woff2") format("woff2"); }
-@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("../fonts/inter-v20-latin_latin-ext-600.woff2") format("woff2"); }
-@font-face { font-family: "Inter"; font-weight: 700; font-display: swap; src: url("../fonts/inter-v20-latin_latin-ext-700.woff2") format("woff2"); }
-@font-face { font-family: "Poppins"; font-weight: 500; font-display: swap; src: url("../fonts/poppins-v24-latin_latin-ext-500.woff2") format("woff2"); }
-@font-face { font-family: "Poppins"; font-weight: 600; font-display: swap; src: url("../fonts/poppins-v24-latin_latin-ext-600.woff2") format("woff2"); }
-@font-face { font-family: "Poppins"; font-weight: 700; font-display: swap; src: url("../fonts/poppins-v24-latin_latin-ext-700.woff2") format("woff2"); }
-@font-face { font-family: "Montserrat"; font-weight: 500; font-display: swap; src: url("../fonts/montserrat-v31-latin_latin-ext-500.woff2") format("woff2"); }
-@font-face { font-family: "Montserrat"; font-weight: 600; font-display: swap; src: url("../fonts/montserrat-v31-latin_latin-ext-600.woff2") format("woff2"); }
-@font-face { font-family: "Montserrat"; font-weight: 700; font-display: swap; src: url("../fonts/montserrat-v31-latin_latin-ext-700.woff2") format("woff2"); }
-:root, body { --tinta:#16263a; --suave:#5b6878; --crema:#f6f3ec; --arena:#ece5d6; --marca:#0f5e63; --acento:#d9603b; --linea:#e4dfd3; --fondo:#fff; --ft:"Playfair Display", Georgia, serif; --fc:"DM Sans", system-ui, sans-serif; --r:22px; --rb:var(--rb); }
+@font-face { font-family: "Young Serif"; font-weight: 400; font-display: swap; src: url("../fonts/young-serif-v2-latin_latin-ext-regular.woff2") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 400; font-display: swap; src: url("../fonts/hanken-grotesk-v12-latin_latin-ext-regular.woff2") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 600; font-display: swap; src: url("../fonts/hanken-grotesk-v12-latin_latin-ext-600.woff2") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 700; font-display: swap; src: url("../fonts/hanken-grotesk-v12-latin_latin-ext-700.woff2") format("woff2"); }
+@font-face { font-family: "Familjen Grotesk"; font-weight: 400; font-display: swap; src: url("../fonts/familjen-grotesk-v11-latin_latin-ext-regular.woff2") format("woff2"); }
+@font-face { font-family: "Familjen Grotesk"; font-weight: 600; font-display: swap; src: url("../fonts/familjen-grotesk-v11-latin_latin-ext-600.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-weight: 400; font-display: swap; src: url("../fonts/instrument-serif-v5-latin_latin-ext-regular.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-weight: 400; font-style: italic; font-display: swap; src: url("../fonts/instrument-serif-v5-latin_latin-ext-italic.woff2") format("woff2"); }
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 400; font-display: swap; src: url("../fonts/bricolage-grotesque-v10-latin_latin-ext-regular.woff2") format("woff2"); }
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 600; font-display: swap; src: url("../fonts/bricolage-grotesque-v10-latin_latin-ext-600.woff2") format("woff2"); }
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 800; font-display: swap; src: url("../fonts/bricolage-grotesque-v10-latin_latin-ext-800.woff2") format("woff2"); }
+
+/* ---------- Base común: solo lo que no es estética ---------- */
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; font: 500 17px/1.6 var(--fc); color: var(--tinta); background: var(--fondo); }
-h1, h2, h3 { font-family: var(--ft); line-height: 1.15; margin: 0 0 .5em; }
-h1 { font-size: clamp(2.3rem, 6vw, 4rem); letter-spacing: -.01em; }
-h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); }
-h3 { font-size: 1.1rem; font-family: var(--fc); font-weight: 700; }
-p { margin: 0 0 1em; } a { color: inherit; }
-.ancho { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
-section { padding: clamp(48px, 8vw, 92px) 0; }
-.sobre { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 700; color: var(--acento); margin-bottom: .8em; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; font: 400 17px/1.6 var(--fc); color: var(--tinta); background: var(--fondo); -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--acento); color: var(--sobre-acento, #fff); }
+h1, h2, h3 { font-family: var(--ft); font-weight: var(--pt, 400); line-height: 1.12; margin: 0 0 .5em; text-wrap: balance; }
+h3 { font-family: var(--fc); font-weight: 700; font-size: 1.05rem; line-height: 1.3; margin: 0 0 .25em; }
+p { margin: 0 0 1em; } ul, ol { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ancho { max-width: var(--ancho, 1120px); margin: 0 auto; padding: 0 22px; }
+main > section { padding: clamp(44px, 7vw, 84px) 0; scroll-margin-top: 70px; }
 .suave { color: var(--suave); }
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: var(--rb); font-weight: 700; text-decoration: none; border: 2px solid var(--tinta); }
-.btn.lleno { background: var(--tinta); color: #fff; }
-.btn.wa { background: #1faa59; border-color: #1faa59; color: #fff; }
-.aviso-maqueta { background: #111; color: #fff; font: 500 .82rem/1.3 "DM Sans", sans-serif; padding: 8px 14px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: center; }
-.aviso-maqueta a { color: #fff; text-decoration: none; padding: 4px 12px; border: 1px solid rgba(255,255,255,.35); border-radius: 99px; }
+.num { font-variant-numeric: tabular-nums; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 22px; border-radius: var(--rb); font-weight: 600; text-decoration: none; border: 1.5px solid var(--tinta); background: transparent; color: var(--tinta); font: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; transition: background-color .15s, color .15s, transform .1s; }
+.btn.lleno { background: var(--tinta); color: var(--fondo); }
+.btn.wa { background: #0f7a3d; border-color: #0f7a3d; color: #fff; }
+.btn:active { transform: scale(.97); }
+@media (hover: hover) { .btn:hover { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento, #fff); } .btn.wa:hover { background: #0b5f30; border-color: #0b5f30; color: #fff; } nav a:hover { text-decoration: underline; } }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+.acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.5em; }
+
+.aviso-maqueta { background: #111; color: #fff; font: 400 .82rem/1.3 system-ui, sans-serif; padding: 8px 14px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: center; }
+.aviso-maqueta a { color: #fff; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; padding: 5px 14px; border: 1px solid rgba(255,255,255,.4); border-radius: 99px; }
 .aviso-maqueta a.activo { background: #fff; color: #111; font-weight: 700; }
-.mini .aviso-maqueta, .mini .flota { display: none; }
-header { position: sticky; top: 0; background: color-mix(in srgb, var(--fondo) 94%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea); z-index: 10; }
-header .ancho { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
-.marca { font-family: var(--ft); font-size: 1.35rem; text-decoration: none; }
-header nav { display: flex; gap: 24px; font-size: .95rem; }
-header nav a { text-decoration: none; } header nav a:hover { color: var(--marca); }
-.heroe { background: var(--crema); padding: clamp(40px, 7vw, 84px) 0; }
-.heroe .ancho { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; }
-.heroe p.bajada { font-size: 1.15rem; color: var(--suave); max-width: 46ch; }
-.heroe .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.4em; }
-.lamina { background: var(--arena); border-radius: var(--r); aspect-ratio: 5/4; display: grid; place-items: center; position: relative; overflow: hidden; }
-.lamina img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.lamina .sello { position: absolute; right: 18px; bottom: 18px; background: #fff; color: var(--tinta); border-radius: 16px; padding: 10px 16px; font-size: .85rem; line-height: 1.3; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
-.lamina .sello b { display: block; font-size: 1.15rem; }
-.garantias { border-bottom: 1px solid var(--linea); padding: 26px 0; }
-.garantias .ancho { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-.garantias b { display: block; } .garantias span { font-size: .9rem; color: var(--suave); }
-.cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
-.cat { border-radius: var(--r); padding: 22px; min-height: 190px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; transition: transform .2s; }
-.cat:hover { transform: translateY(-4px); }
-.cat { position: relative; overflow: hidden; min-height: 230px; justify-content: flex-end; color: #fff; background: #222; }
-.cat img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
-.cat:hover img { transform: scale(1.05); }
-.cat::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.65), rgba(0,0,0,0) 55%); }
-.cat h3 { position: relative; z-index: 1; margin: 0; color: #fff; }
-.productos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
-.prod { border: 1px solid var(--linea); border-radius: var(--r); overflow: hidden; }
-.prod .foto { background: var(--crema); aspect-ratio: 4/3; display: grid; place-items: center; }
-.prod .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.prod .info { padding: 16px 18px 18px; }
-.prod .precio { font-weight: 700; } .prod small { color: var(--suave); }
-.colores { display: flex; gap: 6px; margin-top: 8px; } .colores i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); }
-.oscuro { background: var(--tinta); color: #fff; } .oscuro .suave { color: rgba(255,255,255,.7); }
-.pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 32px; }
-.pasos .n { font-family: var(--ft); font-size: 2.6rem; color: var(--acento); line-height: 1; }
-.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
-.lista-serv { list-style: none; padding: 0; margin: 0; } .lista-serv li { padding: 16px 0; border-top: 1px solid var(--linea); display: flex; justify-content: space-between; gap: 16px; }
-.lista-serv li span { color: var(--suave); text-align: right; }
-.pagos { background: var(--crema); border-radius: var(--r); padding: 28px; }
-.etiquetas { display: flex; flex-wrap: wrap; gap: 8px; } .etiquetas span { background: #fff; border: 1px solid var(--linea); border-radius: var(--rb); padding: 6px 14px; font-size: .88rem; }
-.opiniones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
-.opinion { border: 1px solid var(--linea); border-radius: var(--r); padding: 22px; } .opinion .est { color: #e0a100; letter-spacing: 2px; }
-.insta { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 24px; }
-.insta div { aspect-ratio: 1; border-radius: min(12px, var(--r)); overflow: hidden; }
-.insta img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.mapa { background: repeating-linear-gradient(45deg, var(--arena), var(--arena) 14px, var(--crema) 14px, var(--crema) 28px); border-radius: var(--r); min-height: 300px; display: grid; place-items: center; color: var(--suave); font-size: .9rem; }
-details { border-top: 1px solid var(--linea); padding: 16px 0; } summary { font-weight: 700; cursor: pointer; }
-details p { margin: .6em 0 0; color: var(--suave); }
-footer { background: var(--tinta); color: rgba(255,255,255,.75); padding: 40px 0; font-size: .9rem; }
-footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; }
-.flota { position: fixed; right: 18px; bottom: 18px; z-index: 20; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
-:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
-/* ---------- Estilo 2 · Minimal ---------- */
-[data-estilo="2"] { --tinta:#111; --suave:#666; --crema:#f4f4f2; --arena:#e8e8e4; --marca:#111; --acento:#1d4ed8; --linea:#111; --fondo:#fff; --ft:"Inter", system-ui, sans-serif; --fc:"Inter", system-ui, sans-serif; --r:0px; --rb:0px; }
-[data-estilo="2"] h1 { letter-spacing: -.04em; font-size: clamp(2.6rem, 8vw, 5.4rem); line-height: 1; }
-[data-estilo="2"] h2 { letter-spacing: -.03em; }
-[data-estilo="2"] .heroe { background: var(--fondo); border-bottom: 1px solid var(--linea); }
-[data-estilo="2"] .heroe .ancho { grid-template-columns: 1fr; text-align: center; }
-[data-estilo="2"] .heroe p.bajada { margin-inline: auto; } [data-estilo="2"] .heroe .acciones { justify-content: center; }
-[data-estilo="2"] .lamina { aspect-ratio: 21/8; background: var(--crema); }
-[data-estilo="2"] header nav, [data-estilo="2"] .btn { text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; }
-[data-estilo="2"] .btn { border-width: 1px; padding: 14px 24px; }
-[data-estilo="2"] .cat img { filter: grayscale(1); }
-[data-estilo="2"] .sobre { color: var(--suave); }
-@media (max-width: 860px) { [data-estilo="2"] .lamina { aspect-ratio: 4/3; } }
-/* ---------- Estilo 3 · Boutique ---------- */
-[data-estilo="3"] { --tinta:#1f2b24; --suave:#66705f; --crema:#f1ebdf; --arena:#e2d6c0; --marca:#23402f; --acento:#a8823a; --linea:#dcd2bf; --fondo:#fbf8f2; --ft:"Playfair Display", Georgia, serif; --fc:"Montserrat", system-ui, sans-serif; --r:4px; --rb:2px; }
-[data-estilo="3"] body, body[data-estilo="3"] { font-size: 16px; }
-[data-estilo="3"] .heroe { background: var(--marca); color: #f6efe0; }
-[data-estilo="3"] .heroe p.bajada { color: rgba(246,239,224,.75); }
-[data-estilo="3"] .heroe .btn { border-color: #f6efe0; color: #f6efe0; } [data-estilo="3"] .heroe .btn.lleno { background: var(--acento); border-color: var(--acento); color: #fff; }
-[data-estilo="3"] .lamina { background: rgba(255,255,255,.07); border: 1px solid rgba(246,239,224,.25); }
-[data-estilo="3"] .btn { text-transform: uppercase; letter-spacing: .14em; font-size: .74rem; border-width: 1px; padding: 15px 26px; }
-[data-estilo="3"] .sobre { letter-spacing: .28em; }
-[data-estilo="3"] h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); }
-[data-estilo="3"] .oscuro { background: var(--marca); }
-[data-estilo="3"] .marca { letter-spacing: .04em; }
-/* ---------- Estilo 4 · Vibrante ---------- */
-[data-estilo="4"] { --tinta:#1a1a2e; --suave:#55556b; --crema:#ffe28a; --arena:#ffd3df; --marca:#3d5afe; --acento:#ff5c39; --linea:#1a1a2e; --fondo:#fffaf0; --ft:"Poppins", system-ui, sans-serif; --fc:"Poppins", system-ui, sans-serif; --r:28px; --rb:999px; }
-[data-estilo="4"] h1 { letter-spacing: -.03em; line-height: 1.05; }
-[data-estilo="4"] .btn, [data-estilo="4"] .prod, [data-estilo="4"] .cat, [data-estilo="4"] .opinion, [data-estilo="4"] .lamina, [data-estilo="4"] .pagos { border: 2px solid var(--tinta); box-shadow: 5px 5px 0 var(--tinta); }
-[data-estilo="4"] .btn.lleno { background: var(--acento); color: #fff; } [data-estilo="4"] .btn.wa { border-color: var(--tinta); }
-[data-estilo="4"] .lamina { background: var(--arena); transform: rotate(2deg); }
-[data-estilo="4"] .oscuro { background: var(--marca); }
-[data-estilo="4"] .oscuro .n { color: var(--crema); }
-[data-estilo="4"] .sobre { background: var(--tinta); color: #fff; display: inline-block; padding: 4px 12px; border-radius: 99px; }
-[data-estilo="4"] .garantias { background: var(--tinta); color: #fff; border: 0; } [data-estilo="4"] .garantias span { color: rgba(255,255,255,.7); }
+.mini .aviso-maqueta, .mini .barra-movil { display: none; }
+
+header { position: sticky; top: 0; background: var(--fondo); border-bottom: 1px solid var(--linea); z-index: 10; }
+header .ancho { display: flex; align-items: center; justify-content: space-between; gap: 8px 20px; min-height: 64px; flex-wrap: wrap; }
+.marca { font-family: var(--ft); font-weight: var(--pt, 400); font-size: 1.3rem; text-decoration: none; }
+header nav { display: flex; gap: 22px; font-size: .95rem; }
+header nav a { text-decoration: none; padding: 10px 0; }
+
+/* Colección: mismo marcado, cada estilo lo ordena distinto */
+.prod .foto { background: var(--sup); aspect-ratio: 4/3; overflow: hidden; }
+.prod h3 { margin-top: .7em; }
+.prod .ficha { color: var(--suave); font-size: .92rem; }
+.prod .precio { font-weight: 700; margin: .3em 0 0; }
+.prods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 24px; margin-top: 28px; }
+.filtros { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+.filtros .btn { min-height: 40px; padding: 6px 16px; font-size: .92rem; }
+.filtros .btn[aria-pressed="true"] { background: var(--tinta); color: var(--fondo); }
+
+.pasos { counter-reset: paso; display: grid; gap: 22px; max-width: 60ch; }
+.pasos li { counter-increment: paso; display: grid; grid-template-columns: 2.2em 1fr; }
+.pasos li::before { content: counter(paso) "."; font-weight: 700; color: var(--acento); }
+.pasos p { margin: 0; color: var(--suave); }
+
+.servicios li { display: flex; justify-content: space-between; gap: 18px; padding: 14px 0; border-top: 1px solid var(--linea); }
+.servicios li:last-child { border-bottom: 1px solid var(--linea); }
+.servicios span { color: var(--suave); text-align: right; }
+.dos { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+.pagos p { margin-bottom: 1.4em; }
+
+.opiniones { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 32px; margin-top: 26px; }
+.opinion p { margin: 0 0 .7em; }
+.opinion footer { all: unset; display: block; font-size: .9rem; color: var(--suave); }
+.opinion:first-child p { font-size: 1.25rem; line-height: 1.4; }
+
+.insta { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 22px; }
+.insta div { aspect-ratio: 1; overflow: hidden; border-radius: var(--r); }
+
+.local dl { margin: 0 0 1.6em; display: grid; grid-template-columns: 7em 1fr; gap: 10px 14px; }
+.local dt { color: var(--suave); } .local dd { margin: 0; font-weight: 600; }
+.mapa { background: var(--sup); border: 1px solid var(--linea); border-radius: var(--r); min-height: 280px; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; align-items: flex-start; }
+details { border-top: 1px solid var(--linea); padding: 4px 0; } details:last-of-type { border-bottom: 1px solid var(--linea); }
+summary { font-weight: 600; cursor: pointer; padding: 10px 0; } details p { margin: 0 0 .8em; color: var(--suave); max-width: 62ch; }
+
+.cierre h2 { max-width: 22ch; }
+body > footer { border-top: 1px solid var(--linea); padding: 32px 0 40px; font-size: .9rem; color: var(--suave); }
+body > footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+
+.barra-movil { display: none; }
 @media (max-width: 860px) {
-  header nav { display: none; }
-  .heroe .ancho, .dos { grid-template-columns: 1fr; }
-  .garantias .ancho, .cats { grid-template-columns: 1fr 1fr; }
-  .productos, .pasos, .opiniones { grid-template-columns: 1fr; }
+  body { padding-bottom: calc(66px + env(safe-area-inset-bottom)); } body.mini { padding-bottom: 0; }
+  main > section { scroll-margin-top: 112px; }
+  header .ancho { padding-top: 6px; } header .btn { display: none; }
+  header nav { order: 3; width: calc(100% + 44px); overflow-x: auto; gap: 20px; white-space: nowrap; scrollbar-width: none; margin: 0 -22px; padding: 0 22px; }
+  .dos, .opiniones { grid-template-columns: 1fr; }
+  .prods { grid-template-columns: 1fr 1fr; gap: 26px 14px; }
   .insta { grid-template-columns: repeat(3, 1fr); }
+  .barra-movil { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--fondo); border-top: 1px solid var(--linea); }
+  .barra-movil .btn { min-height: 48px; padding: 8px; }
 }
+
+/* ================= 1 · De barrio ================= */
+[data-estilo="1"] { --fondo:#fff; --tinta:#14323a; --suave:#4d6369; --sup:#e8eff0; --acento:#a8391b; --linea:#cfdadc; --ft:"Young Serif", Georgia, serif; --fc:"Hanken Grotesk", system-ui, sans-serif; --r:6px; --rb:6px; }
+[data-estilo="1"] h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); }
+[data-estilo="1"] h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+[data-estilo="1"] .heroe { padding: clamp(28px, 5vw, 60px) 0 0; }
+[data-estilo="1"] .heroe .ancho { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+[data-estilo="1"] .heroe .bajada { font-size: 1.12rem; color: var(--suave); max-width: 44ch; }
+[data-estilo="1"] .heroe .foto { aspect-ratio: 4/3; border-radius: var(--r); overflow: hidden; }
+[data-estilo="1"] .tarjeta-local { margin-top: clamp(28px, 5vw, 56px); background: var(--sup); }
+[data-estilo="1"] .tarjeta-local .ancho { display: grid; grid-template-columns: 1.2fr 1.4fr 1fr; gap: 6px 32px; padding-top: 20px; padding-bottom: 20px; }
+[data-estilo="1"] .tarjeta-local small { display: block; color: var(--suave); font-size: .85rem; }
+[data-estilo="1"] .tarjeta-local b { font-weight: 600; }
+[data-estilo="1"] .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 22px; }
+[data-estilo="1"] .cat { text-decoration: none; font-weight: 600; }
+[data-estilo="1"] .cat .foto { aspect-ratio: 1; border-radius: var(--r); overflow: hidden; margin-bottom: 10px; }
+[data-estilo="1"] .prod .foto { border-radius: var(--r); }
+[data-estilo="1"] #servicios { background: var(--sup); } [data-estilo="1"] #servicios .servicios li { border-color: #b9c8cb; }
+[data-estilo="1"] .cierre { background: var(--tinta); color: #fff; } [data-estilo="1"] .cierre .suave { color: #c5d6d9; }
+[data-estilo="1"] .cierre .btn:not(.wa) { border-color: #fff; color: #fff; }
+@media (max-width: 860px) { [data-estilo="1"] .heroe .ancho, [data-estilo="1"] .tarjeta-local .ancho { grid-template-columns: 1fr; } [data-estilo="1"] .tarjeta-local .ancho { gap: 14px; } [data-estilo="1"] .cats { grid-template-columns: 1fr 1fr; } }
+
+/* ================= 2 · Catálogo ================= */
+[data-estilo="2"] { --fondo:#fff; --tinta:#0e0e0e; --suave:#5c5c5c; --sup:#f1f1ef; --acento:#0e0e0e; --linea:#0e0e0e; --ft:"Familjen Grotesk", system-ui, sans-serif; --fc:"Familjen Grotesk", system-ui, sans-serif; --pt:600; --r:0px; --rb:0px; --ancho:1320px; }
+[data-estilo="2"] body, body[data-estilo="2"] { font-size: 16px; }
+[data-estilo="2"] h1 { font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: -.02em; margin: 0; max-width: 24ch; }
+[data-estilo="2"] h2 { font-size: 1.05rem; letter-spacing: 0; margin: 0; }
+[data-estilo="2"] main > section { padding: 0; border-top: 1px solid var(--linea); }
+[data-estilo="2"] main > section > .ancho { padding-top: 22px; padding-bottom: clamp(40px, 6vw, 72px); }
+[data-estilo="2"] .heroe .cab { display: flex; justify-content: space-between; align-items: end; gap: 20px; padding: 26px 22px 22px; flex-wrap: wrap; }
+[data-estilo="2"] .heroe .cab p { margin: 0; max-width: 40ch; color: var(--suave); }
+[data-estilo="2"] .heroe .foto { height: min(62vh, 620px); min-height: 260px; background: var(--sup); }
+[data-estilo="2"] .heroe .pie { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 22px; font-size: .9rem; border-top: 1px solid var(--linea); }
+[data-estilo="2"] .prods { grid-template-columns: repeat(4, 1fr); gap: 0; margin: 22px -22px 0; border-top: 1px solid var(--linea); }
+[data-estilo="2"] .prod { border-right: 1px solid var(--linea); border-bottom: 1px solid var(--linea); padding-bottom: 14px; }
+[data-estilo="2"] .prod .foto { aspect-ratio: 1; } [data-estilo="2"] .prod .foto img { filter: grayscale(1) contrast(1.05); transition: filter .25s; }
+@media (hover: hover) { [data-estilo="2"] .prod:hover .foto img { filter: none; } }
+[data-estilo="2"] .prod h3, [data-estilo="2"] .prod .ficha, [data-estilo="2"] .prod .precio { padding: 0 14px; }
+[data-estilo="2"] .prod h3 { font-weight: 600; font-size: 1rem; }
+[data-estilo="2"] .prod .precio { font-weight: 400; }
+[data-estilo="2"] .dos { grid-template-columns: 1fr 2fr; }
+[data-estilo="2"] .pasos { margin-top: 0; } [data-estilo="2"] .pasos li::before { color: var(--tinta); font-weight: 400; }
+[data-estilo="2"] .opiniones { grid-template-columns: 2fr 1fr 1fr; margin-top: 0; } [data-estilo="2"] .opinion:first-child p { font-size: clamp(1.3rem, 2.4vw, 1.9rem); line-height: 1.25; letter-spacing: -.01em; }
+[data-estilo="2"] .cierre h2 { font-size: clamp(1.6rem, 4vw, 2.8rem); letter-spacing: -.02em; margin-bottom: .4em; }
+[data-estilo="2"] .mapa { min-height: 220px; }
+@media (max-width: 860px) { [data-estilo="2"] .prods { grid-template-columns: 1fr 1fr; } [data-estilo="2"] .dos, [data-estilo="2"] .opiniones { grid-template-columns: 1fr; } [data-estilo="2"] .dos > h2 { margin-bottom: 14px; } [data-estilo="2"] .heroe .foto { height: 46vh; } }
+
+/* ================= 3 · Gabinete ================= */
+[data-estilo="3"] { --fondo:#eef0ea; --tinta:#1c2420; --suave:#56605a; --sup:#dfe3da; --acento:#6b1f2a; --linea:#bfc7bb; --ft:"Instrument Serif", Georgia, serif; --fc:"Hanken Grotesk", system-ui, sans-serif; --r:2px; --rb:2px; --ancho:820px; }
+[data-estilo="3"] h1 { font-size: clamp(2.6rem, 7.4vw, 4.6rem); line-height: 1.02; letter-spacing: -.01em; } [data-estilo="3"] h1 em { color: var(--acento); }
+[data-estilo="3"] h2 { font-size: clamp(1.9rem, 4.4vw, 2.7rem); }
+[data-estilo="3"] header .ancho { max-width: 1120px; } [data-estilo="3"] .marca { font-size: 1.6rem; }
+[data-estilo="3"] .heroe { padding: clamp(48px, 9vw, 110px) 0 0; text-align: center; }
+[data-estilo="3"] .heroe .bajada { max-width: 46ch; margin: 0 auto; color: var(--suave); font-size: 1.1rem; }
+[data-estilo="3"] .heroe .acciones { justify-content: center; }
+[data-estilo="3"] .heroe .foto { max-width: 1120px; margin: clamp(36px, 6vw, 64px) auto 0; aspect-ratio: 21/9; padding: 0 22px; } [data-estilo="3"] .heroe .foto img { border-radius: var(--r); }
+[data-estilo="3"] .btn { letter-spacing: .02em; } [data-estilo="3"] .btn.lleno { background: var(--acento); border-color: var(--acento); color: #fff; }
+@media (hover: hover) { [data-estilo="3"] .btn:hover { background: var(--tinta); border-color: var(--tinta); } }
+[data-estilo="3"] .receta { margin: 30px 0 0; border: 1px solid var(--tinta); background: #f8f9f5; padding: 18px 20px; max-width: 520px; }
+[data-estilo="3"] .receta table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+[data-estilo="3"] .receta th, [data-estilo="3"] .receta td { text-align: right; padding: 7px 4px; border-bottom: 1px solid var(--linea); font-weight: 400; }
+[data-estilo="3"] .receta th:first-child, [data-estilo="3"] .receta td:first-child { text-align: left; }
+[data-estilo="3"] .receta thead th { font-size: .82rem; color: var(--suave); }
+[data-estilo="3"] .receta figcaption { margin-top: 12px; font-size: .92rem; color: var(--suave); }
+[data-estilo="3"] .prods { grid-template-columns: 1fr; gap: 0; }
+[data-estilo="3"] .prod { display: grid; grid-template-columns: 120px 1fr auto; gap: 4px 20px; align-items: center; padding: 16px 0; border-top: 1px solid var(--linea); }
+[data-estilo="3"] .prod:last-child { border-bottom: 1px solid var(--linea); }
+[data-estilo="3"] .prod .foto { grid-row: span 2; aspect-ratio: 4/3; border-radius: var(--r); }
+[data-estilo="3"] .prod h3 { margin: 0; font-family: var(--ft); font-weight: 400; font-size: 1.45rem; align-self: end; }
+[data-estilo="3"] .prod .ficha { grid-column: 2; align-self: start; margin: 0; }
+[data-estilo="3"] .prod .precio { grid-column: 3; grid-row: 1 / span 2; margin: 0; font-weight: 400; font-size: 1.05rem; }
+[data-estilo="3"] .dos { grid-template-columns: 1fr; gap: 40px; }
+[data-estilo="3"] .opiniones { grid-template-columns: 1fr; gap: 28px; } [data-estilo="3"] .opinion p { font-family: var(--ft); font-size: 1.6rem; line-height: 1.25; } [data-estilo="3"] .opinion:first-child p { font-size: 2rem; font-style: italic; }
+[data-estilo="3"] .cierre { text-align: center; } [data-estilo="3"] .cierre h2, [data-estilo="3"] .cierre p { margin-inline: auto; } [data-estilo="3"] .cierre .acciones { justify-content: center; }
+@media (max-width: 560px) { [data-estilo="3"] .prod { grid-template-columns: 84px 1fr; } [data-estilo="3"] .prod .foto { grid-row: span 3; } [data-estilo="3"] .prod .precio { grid-column: 2; grid-row: auto; } [data-estilo="3"] .heroe .foto { aspect-ratio: 4/3; } }
+
+/* ================= 4 · Color ================= */
+[data-estilo="4"] { --fondo:#fff; --tinta:#18123a; --suave:#4a4666; --sup:#f1efff; --acento:#2f49e0; --linea:#18123a; --ft:"Bricolage Grotesque", system-ui, sans-serif; --fc:"Bricolage Grotesque", system-ui, sans-serif; --pt:800; --r:22px; --rb:999px; --amarillo:#ffd84d; --rosa:#ffc2d4; }
+[data-estilo="4"] ::selection, [data-estilo="4"]::selection { background: var(--amarillo); color: var(--tinta); }
+[data-estilo="4"] h1 { font-size: clamp(2.5rem, 7.5vw, 5.2rem); line-height: .98; letter-spacing: -.035em; }
+[data-estilo="4"] h2 { font-size: clamp(1.9rem, 4.6vw, 3.1rem); letter-spacing: -.03em; line-height: 1.02; }
+[data-estilo="4"] header { background: var(--amarillo); border-bottom: 0; } [data-estilo="4"] .marca { font-size: 1.4rem; letter-spacing: -.02em; }
+[data-estilo="4"] .heroe { background: var(--amarillo); padding: clamp(24px, 5vw, 56px) 0 clamp(40px, 7vw, 80px); }
+[data-estilo="4"] .heroe .ancho { display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; align-items: center; }
+[data-estilo="4"] .heroe .bajada { font-size: 1.15rem; max-width: 40ch; }
+[data-estilo="4"] .gafas { display: flex; align-items: center; justify-content: center; }
+[data-estilo="4"] .gafas .lente { flex: 1 1 0; max-width: 250px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 10px solid var(--tinta); background: var(--rosa); }
+[data-estilo="4"] .gafas .puente { flex: 0 0 9%; height: 26px; border-top: 10px solid var(--tinta); border-radius: 50% 50% 0 0 / 100% 100% 0 0; margin: 0 -3px; transform: translateY(-14px); }
+[data-estilo="4"] .btn { border-width: 2px; font-weight: 600; } [data-estilo="4"] .btn.lleno { background: var(--tinta); color: #fff; }
+[data-estilo="4"] .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 24px; }
+[data-estilo="4"] .cat { text-decoration: none; font-weight: 600; font-size: 1.1rem; border-radius: var(--r); padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+[data-estilo="4"] .cat:nth-child(1) { background: var(--rosa); } [data-estilo="4"] .cat:nth-child(2) { background: var(--amarillo); } [data-estilo="4"] .cat:nth-child(3) { background: #bfe6ff; } [data-estilo="4"] .cat:nth-child(4) { background: #c8f0cf; }
+[data-estilo="4"] .cat .foto { aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
+@media (hover: hover) { [data-estilo="4"] .cat .foto { transition: transform .25s cubic-bezier(.2,.8,.2,1); } [data-estilo="4"] .cat:hover .foto { transform: rotate(-4deg) scale(1.03); } }
+[data-estilo="4"] #coleccion { background: var(--acento); color: #fff; } [data-estilo="4"] #coleccion .suave, [data-estilo="4"] #coleccion .ficha { color: #dfe4ff; }
+[data-estilo="4"] .prods { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 22px 18px; margin: 26px -22px 0; scrollbar-color: #fff transparent; scrollbar-width: thin; }
+[data-estilo="4"] .prod { flex: 0 0 min(78%, 300px); scroll-snap-align: start; background: #fff; color: var(--tinta); border-radius: var(--r); padding: 10px 10px 18px; }
+[data-estilo="4"] .prod .foto { border-radius: 14px; } [data-estilo="4"] .prod h3, [data-estilo="4"] .prod p { padding: 0 8px; } [data-estilo="4"] #coleccion .prod .ficha { color: var(--suave); }
+[data-estilo="4"] .prod .precio { font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; }
+[data-estilo="4"] .promesas { background: var(--rosa); } [data-estilo="4"] .promesas ul { display: grid; gap: 6px; }
+[data-estilo="4"] .promesas li { font-family: var(--ft); font-weight: 800; font-size: clamp(1.6rem, 4.6vw, 3.1rem); letter-spacing: -.03em; line-height: 1.08; }
+[data-estilo="4"] .promesas li small { display: block; font-size: 1rem; font-weight: 400; letter-spacing: 0; margin: .3em 0 .9em; }
+[data-estilo="4"] .insta div { border-radius: 14px; }
+[data-estilo="4"] #visita { background: var(--sup); }
+[data-estilo="4"] .mapa { border: 0; }
+[data-estilo="4"] .cierre { background: var(--tinta); color: #fff; } [data-estilo="4"] .cierre .suave { color: #cfcbe6; } [data-estilo="4"] .cierre .btn:not(.wa) { border-color: #fff; color: #fff; }
+[data-estilo="4"] .servicios li, [data-estilo="4"] details { border-color: #cfcbe6; }
+@media (max-width: 860px) { [data-estilo="4"] .heroe .ancho { grid-template-columns: 1fr; } [data-estilo="4"] .cats { grid-template-columns: 1fr 1fr; } [data-estilo="4"] .gafas .lente { border-width: 8px; } [data-estilo="4"] .gafas .puente { border-top-width: 8px; } }
 </style>
 </head>
 <body>
@@ -139,131 +219,129 @@ footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-between; 
 
 <header><div class="ancho">
   <a class="marca" href="#" data-d="nombre">Óptica Ejemplo</a>
-  <nav aria-label="Principal"><a href="#coleccion">Colección</a><a href="#servicios">Servicios</a><a href="#pagos">Convenios y pagos</a><a href="#local">Dónde estamos</a></nav>
-  <a class="btn lleno" href="#agenda">Agenda tu hora</a>
+  <nav aria-label="Principal"><a href="#coleccion">Marcos</a><a href="#servicios">Servicios</a><a href="#pagos">Convenios y pagos</a><a href="#local">Cómo llegar</a></nav>
+  <a class="btn lleno" href="#agenda">Pedir hora</a>
 </div></header>
 
-<div class="heroe"><div class="ancho">
-  <div>
-    <p class="sobre">Óptica en <span data-d="comuna">Providencia</span></p>
-    <h1 id="titular">Lentes que te quedan bien. Atención sin apuro.</h1>
-    <p class="bajada">Evaluación visual, marcos para todos los estilos y cristales hechos a tu medida. Te explicamos cada opción y tú eliges.</p>
-    <div class="acciones"><a class="btn lleno" href="#agenda">Agenda tu hora</a><a class="btn" href="#coleccion">Ver marcos</a></div>
-  </div>
-  <div class="lamina" id="lamina-heroe"><div class="sello"><b>4,9 ★</b>en Google · ejemplo</div></div>
-</div></div>
+<main id="pagina"></main>
 
-<div class="garantias"><div class="ancho">
-  <div><b>Evaluación visual</b><span>Con profesional habilitado y hora agendada</span></div>
-  <div><b>Listos en 5 días hábiles</b><span>Te avisamos por WhatsApp</span></div>
-  <div><b>Hasta 6 cuotas sin interés</b><span>Con tarjetas de crédito</span></div>
-  <div><b>Ajustes gratis de por vida</b><span>Pasa cuando quieras</span></div>
-</div></div>
-
-<section><div class="ancho">
-  <p class="sobre">Qué buscas</p><h2>Encuentra los tuyos</h2>
-  <div class="cats" id="cats"></div>
-</div></section>
-
-<section id="coleccion" style="padding-top:0"><div class="ancho">
-  <p class="sobre">Colección</p><h2>Los más pedidos</h2>
-  <p class="suave">Precios con IVA incluido. El valor final depende de tus cristales.</p>
-  <div class="productos" id="productos"></div>
-</div></section>
-
-<section class="oscuro"><div class="ancho">
-  <p class="sobre">Cómo funciona</p><h2>Tus lentes en tres pasos</h2>
-  <div class="pasos">
-    <div><div class="n">1</div><h3>Agenda o trae tu receta</h3><p class="suave">Hacemos tu evaluación visual o trabajamos con la receta vigente de tu oftalmólogo o tecnólogo médico.</p></div>
-    <div><div class="n">2</div><h3>Elige marco y cristales</h3><p class="suave">Pruébate los que quieras. Te mostramos las opciones de cristales con su precio, sin sorpresas.</p></div>
-    <div><div class="n">3</div><h3>Retira y ajusta</h3><p class="suave">Te avisamos cuando estén listos y los ajustamos a tu cara en el momento.</p></div>
-  </div>
-</div></section>
-
-<section id="servicios"><div class="ancho dos">
-  <div><p class="sobre">Servicios</p><h2>Todo para tu vista, en un solo lugar</h2>
-    <ul class="lista-serv">
-      <li><b>Evaluación visual</b><span>30 minutos · con hora</span></li>
-      <li><b>Lentes ópticos y multifocales</b><span>Monofocales, bifocales, progresivos</span></li>
-      <li><b>Lentes de sol con y sin receta</b><span>Filtro UV400</span></li>
-      <li><b>Lentes de contacto</b><span>Adaptación y reposición</span></li>
-      <li><b>Reparaciones y repuestos</b><span>Plaquetas, tornillos, soldaduras</span></li>
-    </ul></div>
-  <div class="pagos" id="pagos"><h3>Convenios</h3><p class="suave">Entregamos boleta y detalle para tu reembolso.</p>
-    <div class="etiquetas"><span>Isapres</span><span>Seguros complementarios</span><span>Cajas de compensación</span><span>Empresas del sector</span></div>
-    <h3 style="margin-top:24px">Medios de pago</h3>
-    <div class="etiquetas"><span>Débito</span><span>Crédito en cuotas sin interés</span><span>Transferencia</span><span>Efectivo</span></div></div>
-</div></section>
-
-<section style="background:var(--crema)"><div class="ancho">
-  <p class="sobre">Opiniones</p><h2>Lo que dicen los vecinos</h2>
-  <div class="opiniones">
-    <div class="opinion"><div class="est">★★★★★</div><p>"Me explicaron la diferencia entre los cristales con mucha paciencia. Quedé feliz con mis multifocales."</p><b>Carolina M.</b></div>
-    <div class="opinion"><div class="est">★★★★★</div><p>"Llevé a mi hijo antes de entrar a clases. Buen trato con los niños y los lentes estuvieron listos en la semana."</p><b>Rodrigo P.</b></div>
-    <div class="opinion"><div class="est">★★★★★</div><p>"Se me soltó una patilla y me la arreglaron al tiro, sin cobrarme. Así da gusto volver."</p><b>Patricia S.</b></div>
-  </div>
-</div></section>
-
-<section><div class="ancho">
-  <div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px"><div><p class="sobre">Instagram</p><h2 style="margin:0">Síguenos en @<span data-d="usuario">optica.ejemplo</span></h2></div><a class="btn" href="#">Ver perfil</a></div>
-  <div class="insta" id="insta"></div>
-</div></section>
-
-<section id="local" style="padding-top:0"><div class="ancho dos">
-  <div><p class="sobre">Dónde estamos</p><h2>Pasa a vernos</h2>
-    <p><b data-d="direccion">Av. Ejemplo 1234, local 5</b><br><span data-d="comuna">Providencia</span>, <span data-d="ciudad">Santiago</span></p>
-    <p><b>Horario</b><br><span data-d="horario">Lun a vie 10:00–19:00 · Sáb 10:00–14:00</span></p>
-    <p><b>WhatsApp</b><br><span data-d="whatsapp">+56 9 0000 0000</span></p>
-    <h3 style="margin-top:28px">Preguntas frecuentes</h3>
-    <details><summary>¿Necesito hora para probarme marcos?</summary><p>No. Solo la evaluación visual es con hora agendada.</p></details>
-    <details><summary>¿Puedo usar mi marco actual?</summary><p>En la mayoría de los casos sí. Lo revisamos en el local para confirmar que resiste el cambio de cristales.</p></details>
-    <details><summary>¿Cuánto demoran los lentes?</summary><p>En general 5 días hábiles. Los multifocales y las graduaciones altas pueden tomar unos días más.</p></details>
-    <details><summary>¿Sirve mi receta de otro lugar?</summary><p>Sí, mientras esté vigente y sea de un oftalmólogo o tecnólogo médico con mención en oftalmología.</p></details></div>
-  <div class="mapa">Mapa de Google</div>
-</div></section>
-
-<section id="agenda" class="oscuro" style="text-align:center"><div class="ancho">
-  <h2>¿Hace cuánto no revisas tu vista?</h2>
-  <p class="suave" style="max-width:48ch;margin:0 auto 1.6em">Escríbenos y te reservamos una hora esta misma semana.</p>
-  <a class="btn wa" href="#">Agendar por WhatsApp</a>
-</div></section>
-
-<footer><div class="ancho"><div><b style="color:#fff" data-d="nombre">Óptica Ejemplo</b><br><span data-d="direccion">Av. Ejemplo 1234, local 5</span>, <span data-d="comuna">Providencia</span></div><div>Instagram · Facebook · WhatsApp<br>© 2027 · Maqueta de demostración</div></div></footer>
-<a class="btn wa flota" href="#agenda">WhatsApp</a>
+<footer><div class="ancho"><div><b data-d="nombre">Óptica Ejemplo</b> · <span data-d="direccion">Av. Ejemplo 1234, local 5</span>, <span data-d="comuna">Providencia</span></div><div>Maqueta de demostración: textos, precios y opiniones son ejemplos.</div></div></footer>
+<div class="barra-movil"><a class="btn wa" data-wa href="#">WhatsApp</a><a class="btn" href="#local">Cómo llegar</a></div>
 
 <script src="../js/config.js"></script>
 <script>
 /* Datos del negocio: los mismos que en el plan de redes (pestaña Ajustes) */
 let d = CONFIG;
 try { d = { ...CONFIG, ...(JSON.parse(localStorage.getItem("optica.ajustes")) || {}) }; } catch {}
-document.querySelectorAll("[data-d]").forEach(e => { e.textContent = d[e.dataset.d]; });
-document.title = d.nombre + " · Óptica en " + d.comuna + " (maqueta)";
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const D = Object.fromEntries(Object.entries(d).map(([k, v]) => [k, esc(v)]));
+const foto = (n, alt, lazy = true) => `<img src="fotos/${n}.jpg" alt="${alt}"${lazy ? ' loading="lazy"' : ""}>`;
+const peso = n => "$" + n.toLocaleString("es-CL");
 
-/* Marcos dibujados en SVG: se reemplazan por fotos reales del local */
-function marco(forma, color, sol) {
-  const lente = sol ? `fill="${color}" fill-opacity=".85"` : `fill="#fff" fill-opacity=".55"`;
-  const f = { redondo: x => `<circle cx="${x}" cy="60" r="34" ${lente} stroke="${color}" stroke-width="7"/>`,
-    cuadrado: x => `<rect x="${x - 40}" y="30" width="80" height="58" rx="12" ${lente} stroke="${color}" stroke-width="7"/>`,
-    gato: x => `<path d="M${x - 42} 42 q0 -14 16 -14 h44 q${x < 120 ? 22 : 26} -6 ${x < 120 ? 24 : 26} 10 q-2 50 -42 50 q-40 0 -42 -46z" transform="${x > 120 ? `translate(${2 * x},0) scale(-1,1)` : ""}" ${lente} stroke="${color}" stroke-width="7" stroke-linejoin="round"/>`,
-    aviador: x => `<path d="M${x - 38} 32 h76 q6 0 4 10 q-6 46 -42 46 q-36 0 -42 -46 q-2 -10 4 -10z" ${lente} stroke="${color}" stroke-width="5"/>` }[forma];
-  return `<svg viewBox="0 0 260 120" role="img" aria-label="Marco ${forma}"><path d="M${forma === "redondo" ? 104 : 110} 54 q20 -14 ${forma === "redondo" ? 52 : 40} 0" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round"/><path d="M${forma === "redondo" ? 36 : 30} 50 L6 40 M${forma === "redondo" ? 224 : 230} 50 L254 40" stroke="${color}" stroke-width="6" stroke-linecap="round"/>${f(70)}${f(190)}</svg>`;
-}
-const E = { 1: { n: "Clásica", t: "Lentes que te quedan bien. Atención sin apuro.", h: ["cuadrado", "#16263a"], cats: [["#0f5e63", "#e3f0ee"], ["#16263a", "#f6e6c8"], ["#d9603b", "#fbe6dd"], ["#7c3aed", "#ece6fb"]] },
-  2: { n: "Minimal", t: "Ver bien. Verse bien.", h: ["redondo", "#111"], cats: [["#111", "#fff"], ["#111", "#fff"], ["#111", "#fff"], ["#111", "#fff"]] },
-  3: { n: "Boutique", t: "El arte de ver bien, en " + d.comuna + ".", h: ["gato", "#c9a55a"], cats: [["#23402f", "#f1ebdf"], ["#1f2b24", "#e2d6c0"], ["#a8823a", "#f1ebdf"], ["#23402f", "#e2d6c0"]] },
-  4: { n: "Vibrante", t: "Lentes con estilo, precios sin sorpresas.", h: ["redondo", "#1a1a2e"], cats: [["#1a1a2e", "#ffe28a"], ["#1a1a2e", "#ffd3df"], ["#1a1a2e", "#bfe3ff"], ["#1a1a2e", "#c9f2d0"]] } };
-const q = new URLSearchParams(location.search), est = E[q.get("estilo")] ? q.get("estilo") : "1", e = E[est];
+const PRODUCTOS = [
+  ["Rectangular de acetato negro", "Acetato · 53□17-140", "optico", 45000],
+  ["Redondo negro, aro fino", "Acetato · 49□20-145", "optico", 52000],
+  ["Combinado de ceja marcada", "Acetato y metal · 51□21-145", "optico", 48500],
+  ["De sol, lente oscuro", "Filtro UV400 · 55□18-140", "sol", 39900],
+  ["Redondo carey", "Acetato · 48□21-140", "optico", 38000],
+  ["Cuadrado de acetato grueso", "Acetato · 52□18-140", "optico", 44000]
+];
+const CATS = [["Lentes ópticos", "cat-opticos", "Mujer con lentes ópticos redondos"], ["Lentes de sol", "cat-sol", "Mujer con lentes de sol"], ["Para leer y para pantallas", "cat-lectura", "Mujer con lentes trabajando en un computador"], ["Marcos de diseño", "cat-diseno", "Marco negro junto a una cámara y un reloj"]];
+const OPINIONES = [
+  ["Se me soltó una patilla y me la arreglaron al tiro, sin cobrarme. Así da gusto volver.", "Patricia S.", "5 de 5 · hace 2 semanas"],
+  ["Buenos lentes y buena atención. Se demoraron dos días más de lo que me dijeron, pero me avisaron antes.", "Rodrigo P.", "4 de 5 · hace 3 meses"],
+  ["Llevé a mi mamá por sus multifocales. Le explicaron todo dos veces, sin apurarla.", "Carolina M.", "5 de 5 · hace 5 meses"]
+];
+const ESTILOS = {
+  1: { n: "De barrio", orden: ["heroe", "busca", "servicios", "coleccion", "visita", "opiniones", "local", "insta", "cierre"] },
+  2: { n: "Catálogo", orden: ["heroe", "coleccion", "servicios", "visita", "opiniones", "local", "cierre"] },
+  3: { n: "Gabinete", orden: ["heroe", "visita", "coleccion", "servicios", "opiniones", "local", "cierre"] },
+  4: { n: "Color", orden: ["heroe", "busca", "coleccion", "promesas", "opiniones", "visita", "servicios", "insta", "local", "cierre"] }
+};
+const q = new URLSearchParams(location.search), est = ESTILOS[q.get("estilo")] ? q.get("estilo") : "1";
 document.body.dataset.estilo = est;
 if (q.get("vista") === "mini") document.body.classList.add("mini");
-document.getElementById("titular").textContent = e.t;
-document.getElementById("estilos").insertAdjacentHTML("beforeend", Object.entries(E).map(([k, v]) => `<a href="?estilo=${k}" class="${k === est ? "activo" : ""}">${k}. ${v.n}</a>`).join("") + `<a href="./">Comparar los 4</a><a href="../">Plan de redes</a>`);
-document.getElementById("lamina-heroe").insertAdjacentHTML("afterbegin", `<img src="fotos/heroe-${est}.jpg" alt="${["Mujer con lentes leyendo", "Marco negro sobre fondo blanco", "Lentes de metal sobre una mesa", "Lentes de sol amarillos sobre fondo de color"][est - 1]}">`);
-const foto = (n, alt) => `<img src="fotos/${n}.jpg" alt="${alt}" loading="lazy">`;
-document.getElementById("cats").innerHTML = [["Lentes ópticos", "cat-opticos", "Mujer con lentes ópticos redondos"], ["Lentes de sol", "cat-sol", "Mujer con lentes de sol"], ["Lectura y pantallas", "cat-lectura", "Mujer con lentes trabajando en un computador"], ["Marcos de diseño", "cat-diseno", "Marco negro junto a una cámara y un reloj"]]
-  .map(c => `<a class="cat" href="#coleccion">${foto(c[1], c[2])}<h3>${c[0]}</h3></a>`).join("");
-document.getElementById("productos").innerHTML = [["Modelo Lastarria", "Acetato · rectangular", "#1d2a3a", 49990], ["Modelo Italia", "Acetato · redondo", "#1b1b1b", 59990], ["Modelo Bellavista", "Combinado · estilo retro", "#222", 54990], ["Modelo Pacífico", "Sol · aviador UV400", "#c0532b", 44990], ["Modelo Ñuble", "Carey · redondo", "#8a5a2b", 39990], ["Modelo Atacama", "Acetato y madera", "#2a2a2a", 47990]]
-  .map((p, n) => `<article class="prod"><div class="foto">${foto("prod-" + (n + 1), p[0] + ": " + p[1])}</div><div class="info"><h3>${p[0]}</h3><small>${p[1]}</small><p class="precio" style="margin:.5em 0 0">Desde $${p[3].toLocaleString("es-CL")}</p><div class="colores"><i style="background:${p[2]}"></i><i style="background:#c9b79a"></i><i style="background:#6b7c8f"></i></div></div></article>`).join("");
-document.getElementById("insta").innerHTML = ["Lentes sobre un escritorio", "Lentes de sol redondos", "Clienta mostrando un marco", "Lentes en su estuche", "Lentes de sol junto a un teclado", "Lentes sobre un libro"].map((a, n) => `<div>${foto("insta-" + (n + 1), a)}</div>`).join("");
+
+const HEROE = {
+  1: () => `<div class="heroe"><div class="ancho"><div>
+      <h1>Te ayudamos a elegir tus lentes, con calma</h1>
+      <p class="bajada">Revisamos tu vista en el local y te mostramos qué cristales te convienen, con el precio de cada uno antes de que elijas.</p>
+      <div class="acciones"><a class="btn lleno" href="#agenda">Pedir hora</a><a class="btn" href="#coleccion">Ver marcos</a></div></div>
+      <div class="foto">${foto("heroe-1", "Mujer con lentes leyendo", false)}</div></div>
+    <div class="tarjeta-local"><div class="ancho">
+      <div><small>Estamos en</small><b>${D.direccion}, ${D.comuna}</b></div>
+      <div><small>Horario</small><b>${D.horario}</b></div>
+      <div><small>WhatsApp</small><b class="num">${D.whatsapp}</b></div></div></div></div>`,
+  2: () => `<div class="heroe"><div class="ancho cab"><h1>Lentes ópticos y de sol en ${D.comuna}</h1><p>${PRODUCTOS.length} marcos en esta página y varios más en el local. Todos con su medida y su precio.</p></div>
+      <div class="foto">${foto("heroe-2", "Marco negro sobre fondo blanco", false)}</div>
+      <div class="ancho pie"><span>${D.direccion}</span><span>${D.horario}</span><a href="#agenda">Pedir hora</a></div></div>`,
+  3: () => `<div class="heroe"><div class="ancho">
+      <h1>Marcos elegidos <em>uno por uno</em>. Atención con hora.</h1>
+      <p class="bajada">Una hora para ti: revisamos tu vista, te pruebas lo que quieras y te explicamos los cristales sin apuro. En ${D.comuna}.</p>
+      <div class="acciones"><a class="btn lleno" href="#agenda">Reservar una hora</a><a class="btn" href="#coleccion">Ver los marcos</a></div></div>
+      <div class="foto">${foto("heroe-3", "Lentes de metal sobre una mesa", false)}</div></div>`,
+  4: () => `<div class="heroe"><div class="ancho"><div>
+      <h1>Lentes desde ${peso(Math.min(...PRODUCTOS.map(p => p[3])))}, con el precio a la vista</h1>
+      <p class="bajada">Para grandes y para chicos. Te pruebas los que quieras y te decimos cuánto sale todo antes de que elijas.</p>
+      <div class="acciones"><a class="btn lleno" href="#coleccion">Ver marcos</a><a class="btn" href="#agenda">Pedir hora</a></div></div>
+      <div class="gafas" aria-hidden="true"><div class="lente">${foto("cat-sol", "", false)}</div><div class="puente"></div><div class="lente">${foto("heroe-4", "", false)}</div></div></div></div>`
+};
+
+const S = {
+  heroe: () => HEROE[est](),
+  busca: () => `<section id="busca"><div class="ancho"><h2>¿Qué andas buscando?</h2>
+    <div class="cats">${CATS.map(c => `<a class="cat" href="#coleccion"><div class="foto">${foto(c[1], c[2])}</div>${c[0]}</a>`).join("")}</div></div></section>`,
+  coleccion: () => `<section id="coleccion"><div class="ancho"><h2>${est === "2" ? "Marcos" : "Los que más se llevan"}</h2>
+    ${est === "2" ? `<div class="filtros" role="group" aria-label="Filtrar marcos">${[["todos", "Todos"], ["optico", "Ópticos"], ["sol", "De sol"]].map((f, n) => `<button class="btn" data-filtro="${f[0]}" aria-pressed="${n === 0}">${f[1]}</button>`).join("")}</div>` : `<p class="suave">Precio del marco, con IVA. Los cristales se cotizan según tu receta.</p>`}
+    <div class="prods">${PRODUCTOS.map((p, n) => `<article class="prod" data-tipo="${p[2]}"><div class="foto">${foto("prod-" + (n + 1), p[0])}</div><h3>${p[0]}</h3><p class="ficha num">${p[1]}</p><p class="precio num">${peso(p[3])}</p></article>`).join("")}</div></div></section>`,
+  visita: () => `<section id="visita"><div class="ancho ${est === "2" ? "dos" : ""}"><h2>Cómo es venir a la óptica</h2>
+    <div><ol class="pasos">
+      <li><div><h3>Vienes con tu receta o te revisamos acá</h3><p>Sirve la receta vigente de tu oftalmólogo o tecnólogo médico. Si no tienes, pide hora para la evaluación visual.</p></div></li>
+      <li><div><h3>Te pruebas los marcos que quieras</h3><p>Te decimos cuánto sale cada cristal antes de que elijas.</p></div></li>
+      <li><div><h3>Te avisamos por WhatsApp</h3><p>En general a los 5 días hábiles. Al retirarlos te los dejamos ajustados.</p></div></li></ol>
+    ${est === "3" ? `<figure class="receta"><table><thead><tr><th></th><th>Esfera</th><th>Cilindro</th><th>Eje</th></tr></thead><tbody><tr><td>Ojo derecho (OD)</td><td>−1,25</td><td>−0,50</td><td>180°</td></tr><tr><td>Ojo izquierdo (OI)</td><td>−1,00</td><td>−0,75</td><td>175°</td></tr></tbody></table><figcaption>Así viene una receta. Si no entiendes la tuya, tráela y te la explicamos.</figcaption></figure>` : ""}</div></div></section>`,
+  servicios: () => `<section id="servicios"><div class="ancho dos"><div><h2>Lo que hacemos en el local</h2>
+    <ul class="servicios">
+      <li><b>Evaluación visual</b><span>30 minutos, con hora</span></li>
+      <li><b>Lentes ópticos y multifocales</b><span>Monofocales, bifocales, progresivos</span></li>
+      <li><b>Lentes de sol, con o sin receta</b><span>Filtro UV400</span></li>
+      <li><b>Lentes de contacto</b><span>Adaptación y reposición</span></li>
+      <li><b>Reparaciones</b><span>Plaquetas, tornillos, soldaduras</span></li></ul></div>
+    <div class="pagos" id="pagos"><h3>Convenios</h3><p class="suave">Isapres, seguros complementarios y cajas de compensación. Te entregamos la boleta y el detalle para tu reembolso.</p>
+      <h3>Medios de pago</h3><p class="suave">Débito, transferencia, efectivo y crédito hasta en 6 cuotas sin interés.</p>
+      <h3>Ajustes</h3><p class="suave">Gratis, las veces que haga falta. Pasa sin hora.</p></div></div></section>`,
+  promesas: () => `<section class="promesas"><div class="ancho"><ul>
+      <li>Hasta 6 cuotas sin interés<small>Con tarjeta de crédito.</small></li>
+      <li>Listos en 5 días hábiles<small>Te avisamos por WhatsApp.</small></li>
+      <li>Ajustes gratis<small>Las veces que haga falta, sin hora.</small></li></ul></div></section>`,
+  opiniones: () => `<section id="opiniones"><div class="ancho"><h2>${est === "2" ? "Opiniones en Google" : "Lo que dicen en Google"}</h2>
+    <div class="opiniones">${OPINIONES.map(o => `<blockquote class="opinion" style="margin:0"><p>${o[0]}</p><footer>${o[1]} · ${o[2]}</footer></blockquote>`).join("")}</div></div></section>`,
+  insta: () => `<section id="instagram"><div class="ancho"><h2>En Instagram: <a href="#">@${D.usuario}</a></h2>
+    <div class="insta">${["Lentes sobre un escritorio", "Lentes de sol redondos", "Clienta mostrando un marco", "Lentes en su estuche", "Lentes de sol junto a un teclado", "Lentes sobre un libro"].map((a, n) => `<div>${foto("insta-" + (n + 1), a)}</div>`).join("")}</div></div></section>`,
+  local: () => `<section id="local" class="local"><div class="ancho dos"><div><h2>Cómo llegar</h2>
+    <dl><dt>Dirección</dt><dd>${D.direccion}<br>${D.comuna}, ${D.ciudad}</dd><dt>Horario</dt><dd>${D.horario}</dd><dt>WhatsApp</dt><dd class="num">${D.whatsapp}</dd></dl>
+    <details><summary>¿Necesito hora para probarme marcos?</summary><p>No. Solo la evaluación visual es con hora.</p></details>
+    <details><summary>¿Puedo usar mi marco actual?</summary><p>Casi siempre. Lo revisamos en el local para confirmar que resiste el cambio de cristales.</p></details>
+    <details><summary>¿Cuánto demoran los lentes?</summary><p>En general 5 días hábiles. Los multifocales y las graduaciones altas pueden tomar unos días más.</p></details>
+    <details><summary>¿Sirve mi receta de otro lugar?</summary><p>Sí, mientras esté vigente y sea de un oftalmólogo o de un tecnólogo médico con mención en oftalmología.</p></details></div>
+    <div class="mapa"><span class="suave">Aquí va el mapa de Google</span><b>${D.direccion}, ${D.comuna}</b><a class="btn" data-mapa href="#">Abrir en Google Maps</a></div></div></section>`,
+  cierre: () => `<section id="agenda" class="cierre"><div class="ancho"><h2>¿Necesitas hora?</h2>
+    <p class="suave" style="max-width:46ch">Escríbenos por WhatsApp y vemos qué día te acomoda. Respondemos en horario de atención.</p>
+    <div class="acciones"><a class="btn wa" data-wa href="#">Escribir por WhatsApp</a><a class="btn" href="#local">Ver cómo llegar</a></div></div></section>`
+};
+
+document.getElementById("pagina").innerHTML = ESTILOS[est].orden.map(k => S[k]()).join("");
+document.querySelectorAll("[data-d]").forEach(e => { e.textContent = d[e.dataset.d]; });
+document.title = d.nombre + " · Óptica en " + d.comuna + " (maqueta)";
+document.getElementById("estilos").insertAdjacentHTML("beforeend", Object.entries(ESTILOS).map(([k, v]) => `<a href="?estilo=${k}" class="${k === est ? "activo" : ""}"${k === est ? ' aria-current="page"' : ""}>${k}. ${v.n}</a>`).join("") + `<a href="./">Comparar los 4</a><a href="../">Plan de redes</a>`);
+const wa = "https://wa.me/" + String(d.whatsapp).replace(/\D/g, "");
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa; });
+document.querySelectorAll("[data-mapa]").forEach(a => { a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(d.direccion + ", " + d.comuna + ", " + d.ciudad); a.target = "_blank"; a.rel = "noopener"; });
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-filtro]"); if (!b) return;
+  document.querySelectorAll("[data-filtro]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll(".prod").forEach(p => { p.hidden = b.dataset.filtro !== "todos" && p.dataset.tipo !== b.dataset.filtro; });
+});
 </script>
 </body>
 </html>
