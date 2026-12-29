@@ -136,7 +136,13 @@ body > footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-be
 .caras button img { object-position: 50% 30%; }
 .caras button[aria-pressed="true"] { opacity: 1; outline: 2px solid var(--tinta); outline-offset: 2px; }
 .caras button:active { transform: scale(.94); }
-.nota-dep { margin: 14px 0 0; min-height: 52px; display: flex; align-items: center; } .nota-dep[hidden] { display: none; }
+.tipos { margin-bottom: 18px; } .tipos .num { opacity: .6; margin-left: 4px; font-weight: 500; } .caras button[hidden] { display: none; }
+.genero { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-top: 14px; min-height: 52px; } .genero[hidden] { display: none; }
+.genero button { min-height: 44px; padding: 0 20px; border: 1px solid var(--tinta); border-radius: var(--rb, 999px); background: none; color: var(--tinta); font: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; transition: background-color .15s, color .15s, transform .12s; }
+.genero button[aria-pressed="true"] { background: var(--tinta); color: var(--fondo); }
+.genero button:disabled { opacity: .45; border-style: dashed; cursor: not-allowed; }
+.genero button:not(:disabled):active { transform: scale(.96); }
+.genero span { font-size: .9rem; } .genero span:empty { display: none; }
 .caras { flex-wrap: wrap; } .caras .selfie { width: auto; height: auto; min-height: 44px; padding: 0 16px; border-radius: var(--rb, 999px); border: 1px solid var(--tinta); opacity: 1; overflow: visible; }
 #selfie { width: min(440px, calc(100% - 32px)); } .sf-in { padding: 22px; position: relative; } .sf-in .suave { margin: 0 0 14px; min-height: 3.2em; }
 .sf-zona { position: relative; aspect-ratio: 4/5; max-height: 52dvh; margin: 0 auto; background: #1d1418; border-radius: var(--r); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
@@ -476,17 +482,17 @@ const MARCOS = [
   { f: "pb-mujer-17", ref: "M-17", n: "Mariposa carey oscuro", r: .3633, rm: .3867, o: [.247, .513, .761, .463], h: [0, .24, 1, .162], c: "#15110f" },
   { f: "pb-mujer-21", ref: "M-21", n: "Burdeo degradado", r: .3633, rm: .4033, o: [.232, .47, .756, .509], h: [0, .151, 1, .168], c: "#3a1014" },
   { f: "pb-hombre-07", ref: "H-07", n: "Doble puente azul noche", r: .3833, rm: .4078, o: [.236, .462, .766, .505], h: [0, .245, 1, .321], c: "#1a1d28" },
-  { f: "pb-deporte-16", ref: "D-16", n: "Deportivo blanco, espejo dorado", r: .5489, rm: .5489, o: [.27, .45, .73, .45], h: [0, .2, 1, .2], c: "#e9e9e6", d: "dep-16" },
-  { f: "pb-deporte-08", ref: "D-08", n: "Deportivo negro, espejo naranjo", r: .5356, rm: .5356, o: [.27, .45, .73, .45], h: [0, .2, 1, .2], c: "#17171a", d: "dep-08" },
-  { f: "pb-deporte-20", ref: "D-20", n: "Deportivo amarillo flúor, espejo rojo", r: .5144, rm: .5144, o: [.27, .45, .73, .45], h: [0, .2, 1, .2], c: "#c9d62e", d: "dep-20" },
-  { f: "pb-deporte-06", ref: "D-06", n: "Deportivo azul petróleo, espejo turquesa", r: .5100, rm: .5100, o: [.27, .45, .73, .45], h: [0, .2, 1, .2], c: "#2f5f86", d: "dep-06" },
-  { f: "pb-deporte-14", ref: "D-14", n: "Deportivo violeta transparente", r: .5500, rm: .5500, o: [.27, .45, .73, .45], h: [0, .2, 1, .2], c: "#8a6fd0", d: "dep-14" }
+  { f: "pb-deporte-16", ref: "D-16", n: "Deportivo blanco, espejo dorado", r: .5489, rm: .5489, o: [.27, .45, .73, .45], h: [0, .2, 1, .2], c: "#e9e9e6", d: "dep-16", dh: "dep-16", dm: "dep-16-m" },
+  { f: "pb-deporte-08", ref: "D-08", n: "Deportivo negro, espejo naranjo", r: .5356, rm: .5356, o: [.27, .45, .73, .45], h: [0, .2, 1, .2], c: "#17171a", d: "dep-08", dh: "dep-08" },
+  { f: "pb-deporte-20", ref: "D-20", n: "Deportivo amarillo flúor, espejo rojo", r: .5144, rm: .5144, o: [.27, .45, .73, .45], h: [0, .2, 1, .2], c: "#c9d62e", d: "dep-20", dm: "dep-20" },
+  { f: "pb-deporte-06", ref: "D-06", n: "Deportivo azul petróleo, espejo turquesa", r: .5100, rm: .5100, o: [.27, .45, .73, .45], h: [0, .2, 1, .2], c: "#2f5f86", d: "dep-06", dm: "dep-06", dh: "dep-06-h" },
+  { f: "pb-deporte-14", ref: "D-14", n: "Deportivo violeta transparente", r: .5500, rm: .5500, o: [.27, .45, .73, .45], h: [0, .2, 1, .2], c: "#8a6fd0", d: "dep-14", dh: "dep-14", dm: "dep-14-m" }
 ];
 /* Retratos de frente. od/oi: ojos; sien: bordes de la cara a la altura de los ojos; oreja: donde la patilla se pierde */
 const CARAS = [
-  { f: "fotos/cara-6.jpg", k: "c6", od: [.4102, .3698], oi: [.5907, .3657], sien: [.284, .717], oreja: [[.282, .357], [.719, .353]] },
-  { f: "fotos/cara-7.jpg", k: "c7", od: [.4005, .2788], oi: [.5803, .2737], sien: [.275, .706], oreja: [[.273, .266], [.708, .261]] },
-  { f: "fotos/cara-8.jpg", k: "c8", od: [.4048, .3402], oi: [.5638, .3367], sien: [.294, .675], oreja: [[.292, .327], [.677, .324]] }
+  { f: "fotos/cara-6.jpg", k: "c6", g: "m", od: [.4102, .3698], oi: [.5907, .3657], sien: [.284, .717], oreja: [[.282, .357], [.719, .353]] },
+  { f: "fotos/cara-7.jpg", k: "c7", g: "m", od: [.4005, .2788], oi: [.5803, .2737], sien: [.275, .706], oreja: [[.273, .266], [.708, .261]] },
+  { f: "fotos/cara-8.jpg", k: "c8", g: "h", od: [.4048, .3402], oi: [.5638, .3367], sien: [.294, .675], oreja: [[.292, .327], [.677, .324]] }
 ];
 /* La foto propia se encuadra con la misma guía, así que los ojos y la cara quedan en un lugar conocido */
 const GUIA = { od: [.38, .42], oi: [.62, .42], sien: [.22, .78], oreja: [[.217, .41], [.783, .41]] };
@@ -540,6 +546,7 @@ const S = {
     <div class="acciones"><a class="btn lleno" href="#probador">Probármelos con mi foto</a></div></div></section>`,
   probador: () => `<section id="probador"><div class="ancho"><h2>${{ 1: "Míralos de cerca y puestos", 2: "Probador", 3: "Cada marco, de cerca", 4: "Míralos, pruébatelos, elige" }[est]}</h2>
     <p class="suave">Son fotos de nuestros marcos, no dibujos. Inclínalos, míralos puestos y suma a tu lista los que te gusten.</p>
+    <div class="filtros tipos" id="pb-tipos" role="group" aria-label="Tipo de lentes">${[["m", "Mujer"], ["h", "Hombre"], ["d", "Deportivos"]].map((t, k) => `<button class="btn" type="button" data-tipo="${t[0]}" aria-pressed="${!k}">${t[1]} <span class="num">${MARCOS.filter(m => (m.d ? "d" : m.f.includes("hombre") ? "h" : "m") === t[0]).length}</span></button>`).join("")}</div>
     <div class="probador"><div class="escenario">
       <div class="escena" id="pb-escena" data-modo="marco">
         <div class="cara"><img id="pb-cara" src="fotos/cara-6.jpg" alt="" loading="lazy"><img id="pb-hecha" alt=""></div>
@@ -551,7 +558,7 @@ const S = {
         <h3 id="pb-nombre" aria-live="polite"></h3><p class="ficha num" id="pb-medidas"></p><p class="precio num" id="pb-precio"></p></div>
       <div><div class="filtros" role="group" aria-label="Cómo verlo"><button class="btn" type="button" data-modo="marco" aria-pressed="true">Solo el marco</button><button class="btn" type="button" data-modo="puesto" aria-pressed="false">Puesto</button></div>
         <div class="caras" id="pb-caras" role="group" aria-label="Elegir el retrato" hidden></div>
-        <p class="suave nota-dep" id="pb-nota" hidden>Los deportivos se muestran con su propio retrato de ejemplo.</p>
+        <div class="genero" id="pb-genero" role="group" aria-label="Ver el deportivo puesto en" hidden><button type="button" data-gen="m">Mujer</button><button type="button" data-gen="h">Hombre</button><span class="suave" id="pb-nota"></span></div>
         <div class="acciones"><button class="btn lleno" type="button" id="pb-sumar"></button><a class="btn wa" id="pb-cotiza" href="#" target="_blank" rel="noopener">Cotizar este</a></div></div></div>
     </div></div></section>`,
   coleccion: () => `<section id="coleccion"><div class="ancho"><h2>${est === "2" ? "Modelos" : "Todos los modelos"}</h2>
@@ -717,8 +724,11 @@ document.addEventListener("click", ev => {
     marco();
     const u = URL.createObjectURL(await new Promise(ok => cn.toBlob(ok, "image/jpeg", .9))); lienzos.set(id, u); return u;
   };
+  let gen = "m"; const dep = m => m["d" + gen] || m.d;
+  /* El probador se ordena por tipo: mujer, hombre y deportivos. Las flechas recorren solo el tipo elegido */
+  let tipo = "m"; const grupo = m => m.d ? "d" : m.f.includes("hombre") ? "h" : "m", lista = () => MARCOS.map((m, k) => k).filter(k => grupo(MARCOS[k]) === tipo);
   const hecha = $("hecha"), quien = () => { const c = CARAS[cara]; return MARCOS[i].d ? "dep" : c.k || (c.mia ? c.f : ""); };
-  const horno = () => { const c = CARAS[cara], d = MARCOS[i].d; return escena.dataset.modo !== "puesto" ? "" : d ? `fotos/pu/${d}.jpg` : c.k ? `fotos/pu/${c.k}-${MARCOS[i].f.slice(3)}.jpg?v=5` : c.mia ? c.f + "|" + i : ""; };
+  const horno = () => { const c = CARAS[cara], d = MARCOS[i].d; return escena.dataset.modo !== "puesto" ? "" : d ? `fotos/pu/${dep(MARCOS[i])}.jpg` : c.k ? `fotos/pu/${c.k}-${MARCOS[i].f.slice(3)}.jpg?v=5` : c.mia ? c.f + "|" + i : ""; };
   const hornea = () => {
     const u = horno(), c = CARAS[cara]; escena.classList.toggle("horno", !!u);
     if (!u) { escena.classList.remove("hecha"); return; }
@@ -727,7 +737,7 @@ document.addEventListener("click", ev => {
     const pon = src => { if (horno() !== u) return; hecha.src = src; hecha.dataset.u = u; hecha.dataset.q = quien(); escena.classList.add("hecha"); };
     if (c.mia && !MARCOS[i].d) { compone(c, i).then(pon, () => { if (horno() === u) escena.classList.remove("horno", "hecha"); }); return; }
     const im = new Image(), k = c.k;
-    im.onload = () => { pon(u); MARCOS.forEach(m => { new Image().src = m.d ? `fotos/pu/${m.d}.jpg` : k ? `fotos/pu/${k}-${m.f.slice(3)}.jpg?v=5` : mini(0); }); };
+    im.onload = () => { pon(u); MARCOS.forEach(m => { new Image().src = m.d ? `fotos/pu/${dep(m)}.jpg` : k ? `fotos/pu/${k}-${m.f.slice(3)}.jpg?v=5` : mini(0); }); };
     im.src = u;
   };
   const coloca = suave => {
@@ -762,12 +772,15 @@ document.addEventListener("click", ev => {
     hornea();
   };
   /* Con un deportivo puesto no hay retrato que elegir: se avisa en vez de mostrar los botones */
-  const retratos = () => { const pu = escena.dataset.modo === "puesto", d = !!MARCOS[i].d; $("caras").hidden = !pu || d; $("nota").hidden = !pu || !d; $("cara").alt = pu && !d ? "Retrato de ejemplo" : ""; hecha.alt = pu && d ? "Deportista con el modelo " + MARCOS[i].ref + " puesto" : ""; };
+  const retratos = () => { const pu = escena.dataset.modo === "puesto", d = !!MARCOS[i].d; $("caras").hidden = !pu || d; $("genero").hidden = !pu || !d;
+    if (d) { const m = MARCOS[i], hay = !!m["d" + gen]; $("genero").querySelectorAll("button").forEach(b => { const g = b.dataset.gen; b.disabled = !m["d" + g]; b.setAttribute("aria-pressed", String(!!m["d" + g] && (g === gen || !hay))); }); $("nota").textContent = hay ? "" : `El retrato de ${gen === "m" ? "mujer" : "hombre"} de este modelo viene pronto.`; }
+    $("cara").alt = pu && !d ? "Retrato de ejemplo" : ""; hecha.alt = pu && d ? "Deportista con el modelo " + MARCOS[i].ref + " puesto" : ""; };
+  $("genero").addEventListener("click", e => { const b = e.target.closest("[data-gen]"); if (!b || b.disabled || b.dataset.gen === gen) return; gen = b.dataset.gen; retratos(); hornea(); });
   const pinta = () => {
-    const m = MARCOS[i], a = (i + n - 1) % n, s = (i + 1) % n;
+    const m = MARCOS[i], L = lista(), p = L.indexOf(i), a = L[(p + L.length - 1) % L.length], s = L[(p + 1) % L.length];
     $("nombre").textContent = m.n; $("medidas").textContent = "Modelo " + m.ref + " · " + modelo(m.ref).l; $("precio").textContent = precioTxt(modelo(m.ref));
     $("cotiza").href = waTxt(`Hola, quiero cotizar el modelo ${m.ref} (${m.n}). Les mando mi receta.`);
-    $("cuenta").textContent = (i + 1) + " de " + n;
+    $("cuenta").textContent = (p + 1) + " de " + L.length; $("ant").style.visibility = $("sig").style.visibility = L.length < 2 ? "hidden" : "";
     $("ant").firstChild.src = mini(a); $("ant").setAttribute("aria-label", "Ver " + MARCOS[a].n);
     $("sig").firstChild.src = mini(s); $("sig").setAttribute("aria-label", "Ver " + MARCOS[s].n);
     ft.src = vista(); ft.alt = m.n;
@@ -775,7 +788,7 @@ document.addEventListener("click", ev => {
   };
   const aparece = () => { if (!quieto && !escena.classList.contains("horno")) ft.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" }); };
   const cambia = dir => {
-    const paso = () => { i = (((i + dir + pend) % n) + n) % n; pend = 0; pinta(); };
+    const paso = () => { const L = lista(), q = L.length; i = L[(((L.indexOf(i) + dir + pend) % q) + q) % q]; pend = 0; pinta(); };
     if (saliendo) { pend += dir; return; }
     if (escena.dataset.modo === "puesto") { paso(); aparece(); return; }
     if (quieto) { paso(); return; }
@@ -835,7 +848,7 @@ document.addEventListener("click", ev => {
     else if (b.id === "pb-selfie") abreSelfie();
     else if (b.id === "pb-sumar") { const esta = enLista(MARCOS[i].ref); alterna(MARCOS[i].ref); if (!esta && !quieto) vuela(); }
   });
-  const pintaCaras = () => { $("caras").innerHTML = CARAS.map((c, k) => `<button type="button" data-cara="${k}" aria-pressed="${k === cara}" aria-label="${c.mia ? "Mi foto" : "Retrato " + (k + 1)}"><img src="${c.f}" alt=""></button>`).join("") + `<button type="button" class="btn selfie" id="pb-selfie">${CARAS.some(c => c.mia) ? "Cambiar mi foto" : "Probar con mi foto"}</button>`; };
+  const pintaCaras = () => { $("caras").innerHTML = CARAS.map((c, k) => `<button type="button" data-cara="${k}"${c.g && c.g !== tipo ? " hidden" : ""} aria-pressed="${k === cara}" aria-label="${c.mia ? "Mi foto" : "Retrato " + (k + 1)}"><img src="${c.f}" alt=""></button>`).join("") + `<button type="button" class="btn selfie" id="pb-selfie">${CARAS.some(c => c.mia) ? "Cambiar mi foto" : "Probar con mi foto"}</button>`; };
   const ponCara = k => { cara = k; const im = $("cara"); if (CARAS[k].luz) escena.style.setProperty("--luz", CARAS[k].luz); else escena.style.removeProperty("--luz"); im.src = CARAS[k].f; (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => { if (k === cara) { coloca(false); aparece(); } }); pintaCaras(); };
   /* Foto propia: cámara o archivo, encuadrada con un óvalo y dos marcas para los ojos. No sale del teléfono */
   const dlg = document.getElementById("selfie"), zona = document.getElementById("sf-zona"), vid = zona.querySelector("video"), fo = zona.querySelector("img"), aviso = document.getElementById("sf-aviso");
@@ -919,6 +932,15 @@ document.addEventListener("click", ev => {
     }, "image/jpeg", .9);
   });
   if ("ResizeObserver" in window) new ResizeObserver(() => coloca(false)).observe(escena);
+  const ponTipo = t => {
+    if (t === tipo || saliendo) return;
+    tipo = t; i = lista()[0];
+    $("tipos").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.tipo === t));
+    const c = CARAS[cara];
+    if (t !== "d" && c.g && c.g !== t) ponCara(CARAS.findIndex(x => x.g === t)); else pintaCaras();
+    pinta(); aparece();
+  };
+  $("tipos").addEventListener("click", e => { const b = e.target.closest("[data-tipo]"); if (b) ponTipo(b.dataset.tipo); });
   pintaCaras(); pinta(); anda();
 })();
 </script>

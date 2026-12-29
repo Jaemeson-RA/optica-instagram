@@ -21,7 +21,10 @@ pu/dep-08.jpg — retrato de Pexels (Licencia Pexels), foto 38675975 — https:/
 pu/dep-20.jpg — retrato de Pexels (Licencia Pexels), foto 20085705 — https://www.pexels.com/photo/20085705/
 pu/dep-06.jpg — retrato de Pexels (Licencia Pexels), foto 15942846 — https://www.pexels.com/photo/15942846/
 pu/dep-14.jpg — retrato de Pexels (Licencia Pexels), foto 37926376 — https://www.pexels.com/photo/37926376/
-(En los cinco pu/dep-*.jpg el lente deportivo de la tienda se agregó mediante retoque con IA y se quitaron los logos de la ropa. Son montajes de muestra.)
+pu/dep-14-m.jpg — mismo retrato de Pexels que pu/dep-20.jpg (foto 20085705), con otro lente
+pu/dep-06-h.jpg — mismo retrato de Pexels que pu/dep-14.jpg (foto 37926376), con otro lente
+pu/dep-16-m.jpg — retrato de Pexels (Licencia Pexels), identificador por anotar
+(Vale también para estos tres.) (En los cinco pu/dep-*.jpg el lente deportivo de la tienda se agregó mediante retoque con IA y se quitaron los logos de la ropa. Son montajes de muestra.)
 pb-deporte-*.webp — fotos propias de la tienda, sin fondo.
 (En reserva, ya no se usan en la maqueta:)
 cara-2.jpg — Luis Becerra Fotógrafo (Pexels, Licencia Pexels) — https://www.pexels.com/photo/a-man-in-a-v-neck-shirt-5931195/
@@ -35,3 +38,4 @@ pb-mujer-16-p.webp, pb-mujer-17-p.webp, pb-mujer-20-p.webp, pb-mujer-21-p.webp, 
 Las fotos cara-2, cara-4 y cara-5 fueron recortadas al rostro para el probador de marcos.
 
 Retoque del 29/12/2026: en las fichas deportivas (cat/deporte-03, 04, 06, 08, 09, 12, 14 a 21 y pb-deporte-*.webp) se borraron el texto impreso en el lente y los adhesivos. Los originales se conservan fuera del repositorio.
+En cat/deporte-02, 10, 13 y 19 se borró además la marca impresa en la patilla.
