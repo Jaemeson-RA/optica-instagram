@@ -16,6 +16,13 @@ cara-6.jpg — Marlon Alves (Pexels, Licencia Pexels) — https://www.pexels.com
 cara-7.jpg — Israel Torres (Pexels, Licencia Pexels) — https://www.pexels.com/photo/a-woman-in-a-white-shirt-and-black-belt-28386407/
 cara-8.jpg — Eduardo Barrientos (Pexels, Licencia Pexels) — https://www.pexels.com/photo/smiling-man-in-t-shirt-15836963/ (polera retocada: sin estampado)
 pu/c6-*.jpg, pu/c7-*.jpg, pu/c8-*.jpg — los mismos tres retratos, con los marcos de la tienda agregados mediante retoque con IA (ChatGPT). Son montajes de muestra, no fotos reales de la persona con el marco.
+pu/dep-16.jpg — retrato de Pexels (Licencia Pexels), foto 17982968 — https://www.pexels.com/photo/17982968/
+pu/dep-08.jpg — retrato de Pexels (Licencia Pexels), foto 38675975 — https://www.pexels.com/photo/38675975/
+pu/dep-20.jpg — retrato de Pexels (Licencia Pexels), foto 20085705 — https://www.pexels.com/photo/20085705/
+pu/dep-06.jpg — retrato de Pexels (Licencia Pexels), foto 15942846 — https://www.pexels.com/photo/15942846/
+pu/dep-14.jpg — retrato de Pexels (Licencia Pexels), foto 37926376 — https://www.pexels.com/photo/37926376/
+(En los cinco pu/dep-*.jpg el lente deportivo de la tienda se agregó mediante retoque con IA y se quitaron los logos de la ropa. Son montajes de muestra.)
+pb-deporte-*.webp — fotos propias de la tienda, sin fondo.
 (En reserva, ya no se usan en la maqueta:)
 cara-2.jpg — Luis Becerra Fotógrafo (Pexels, Licencia Pexels) — https://www.pexels.com/photo/a-man-in-a-v-neck-shirt-5931195/
 cara-5.jpg — @throughtocaptures (Pexels, Licencia Pexels) — https://www.pexels.com/photo/a-woman-in-white-top-smiling-3863523/
