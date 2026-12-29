@@ -33,3 +33,5 @@ pb-mujer-16.webp, pb-mujer-17.webp, pb-mujer-20.webp, pb-mujer-21.webp, pb-hombr
 pb-mujer-16-p.webp, pb-mujer-17-p.webp, pb-mujer-20-p.webp, pb-mujer-21-p.webp, pb-hombre-07-p.webp — las mismas, sin las patillas plegadas, para verlas puestas sobre un retrato (las patillas abiertas se dibujan en la página).
 
 Las fotos cara-2, cara-4 y cara-5 fueron recortadas al rostro para el probador de marcos.
+
+Retoque del 29/12/2026: en las fichas deportivas (cat/deporte-03, 04, 06, 08, 09, 12, 14 a 21 y pb-deporte-*.webp) se borraron el texto impreso en el lente y los adhesivos. Los originales se conservan fuera del repositorio.
