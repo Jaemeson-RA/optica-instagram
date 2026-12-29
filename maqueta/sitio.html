@@ -404,7 +404,7 @@ const MARCOS = [
 /* Retratos de frente. od/oi: ojos; sien: bordes de la cara a la altura de los ojos; oreja: donde la patilla se pierde */
 const CARAS = [
   { f: "fotos/cara-2.jpg", od: [.3825, .4193], oi: [.6175, .4207], sien: [.215, .78], oreja: [[.212, .405], [.785, .405]] },
-  { f: "fotos/cara-3.jpg", od: [.3829, .428], oi: [.6171, .412], sien: [.285, .73], oreja: [[.283, .415], [.732, .4]] },
+  { f: "fotos/cara-5.jpg", od: [.3825, .42], oi: [.6175, .42], sien: [.272, .725], oreja: [[.268, .415], [.728, .412]] },
   { f: "fotos/cara-4.jpg", od: [.3825, .3584], oi: [.6175, .3608], sien: [.215, .76], oreja: [[.213, .35], [.762, .352]] }
 ];
 /* La foto propia se encuadra con la misma guía, así que los ojos y la cara quedan en un lugar conocido */
@@ -576,7 +576,7 @@ document.addEventListener("click", ev => {
   const sec = document.getElementById("probador"); if (!sec) return;
   const $ = id => document.getElementById("pb-" + id), n = MARCOS.length, escena = $("escena"), cv = $("visor"), ft = $("foto");
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches, fino = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const mini = k => `fotos/${MARCOS[k].f}.webp`, puesta = k => `fotos/${MARCOS[k].f}-p.webp`;
+  const mini = k => `fotos/${MARCOS[k].f}.webp`, puesta = k => `fotos/${MARCOS[k].f}-p.webp?v=3`;
   /* Puesto se usa la versión sin patillas: en la foto de mesa van plegadas detrás de los cristales */
   const vista = () => escena.dataset.modo === "puesto" ? puesta(i) : mini(i);
   let i = 0, cara = 0, saliendo = false, pend = 0, anims = [];
@@ -601,9 +601,11 @@ document.addEventListener("click", ev => {
       const g1 = s * w * .042, g2 = g1 * .62;
       [0, 1].forEach(l => {
         const lx = (m.h[l * 2] + (l ? -.012 : .012)) * w - pvx, ly = m.h[l * 2 + 1] * h - pvy;
-        const hx = cx + s * (lx * co - ly * si), hy = cy + s * (lx * si + ly * co), ox = bx + c.oreja[l][0] * B.width, oy = by + c.oreja[l][1] * B.height;
+        const hx = cx + s * (lx * co - ly * si), hy = cy + s * (lx * si + ly * co); let ox = bx + c.oreja[l][0] * B.width, oy = by + c.oreja[l][1] * B.height;
+        /* En la foto propia la pata sigue el eje del marco (la cabeza puede venir inclinada) y sube apenas hacia la oreja */
+        if (c.mia) { const tp = (ox - hx) * co + (oy - hy) * si, ab = Math.abs(tp); ox = hx + co * tp + si * ab * .1; oy = hy + si * tp - co * ab * .1; }
         const vx = ox - hx, vy = oy - hy, d = Math.hypot(vx, vy), fuera = l ? vx > 0 : vx < 0;
-        if (!fuera || d < g1 * .5) { trazos[l].setAttribute("d", ""); trazos[l + 2].setAttribute("d", ""); return; }
+        if (!fuera || d < g1 * (c.mia ? 1.2 : .5)) { trazos[l].setAttribute("d", ""); trazos[l + 2].setAttribute("d", ""); return; }
         const nx = -vy / d, ny = vx / d, f = v => v.toFixed(1);
         const camino = (k, b) => `M${f(hx + nx * g1 / 2)} ${f(hy + ny * g1 / 2 + b)}L${f(ox + nx * g2 / 2 * k)} ${f(oy + ny * g2 / 2 * k + b)}L${f(ox - nx * g2 / 2 * k)} ${f(oy - ny * g2 / 2 * k + b)}L${f(hx - nx * g1 / 2)} ${f(hy - ny * g1 / 2 + b)}Z`;
         trazos[l].setAttribute("d", camino(1.3, g1 * .45)); trazos[l + 2].setAttribute("d", camino(1, 0)); trazos[l + 2].setAttribute("fill", `url(#pb-g${l})`);
