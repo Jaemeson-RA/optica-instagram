@@ -12,6 +12,11 @@ insta-3.jpg — Designecologist (StockSnap, CC0 1.0) — https://stocksnap.io/ph
 insta-4.jpg — Richard Revel (StockSnap, CC0 1.0) — https://stocksnap.io/photo/silhouette-eyeglass-NWLLGNPHL9
 insta-5.jpg — Ramiro Mendes (StockSnap, CC0 1.0) — https://stocksnap.io/photo/sunglasses-mouse-3Z6YLOEHFW
 insta-6.jpg — Skitter Photo (StockSnap, CC0 1.0) — https://stocksnap.io/photo/eyeglasses-book-OU5DSWRBTQ
+cara-6.jpg — Marlon Alves (Pexels, Licencia Pexels) — https://www.pexels.com/photo/a-woman-standing-near-the-metal-fence-7044416/
+cara-7.jpg — Israel Torres (Pexels, Licencia Pexels) — https://www.pexels.com/photo/a-woman-in-a-white-shirt-and-black-belt-28386407/
+cara-8.jpg — Eduardo Barrientos (Pexels, Licencia Pexels) — https://www.pexels.com/photo/smiling-man-in-t-shirt-15836963/ (polera retocada: sin estampado)
+pu/c6-*.jpg, pu/c7-*.jpg, pu/c8-*.jpg — los mismos tres retratos, con los marcos de la tienda agregados mediante retoque con IA (ChatGPT). Son montajes de muestra, no fotos reales de la persona con el marco.
+(En reserva, ya no se usan en la maqueta:)
 cara-2.jpg — Luis Becerra Fotógrafo (Pexels, Licencia Pexels) — https://www.pexels.com/photo/a-man-in-a-v-neck-shirt-5931195/
 cara-5.jpg — @throughtocaptures (Pexels, Licencia Pexels) — https://www.pexels.com/photo/a-woman-in-white-top-smiling-3863523/
 cara-4.jpg — Salvador Olague (Pexels, Licencia Pexels) — https://www.pexels.com/photo/portrait-of-smiling-man-in-shirt-18032391/
