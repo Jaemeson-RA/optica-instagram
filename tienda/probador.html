@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Probador de lentes · Óptica Ejemplo</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffd84d">
+<link rel="icon" href="../icons/glasses.svg">
+<link rel="preload" href="../fonts/bricolage-grotesque-v10-latin_latin-ext-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tienda.css?v=1">
+</head>
+<body data-pagina="probador">
+<a class="salta" href="#pagina">Saltar al contenido</a>
+<header id="cab"></header>
+<main id="pagina"></main>
+<footer id="pie"></footer>
+<dialog id="selfie" aria-labelledby="sf-t" data-paso="camara"><div class="sf-in">
+  <h3 id="sf-t">Pruébatelos con tu foto</h3>
+  <p class="suave" id="sf-texto"></p>
+  <div class="sf-zona" id="sf-zona"><video playsinline muted></video><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" draggable="false">
+    <svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path fill="rgba(20,10,16,.55)" fill-rule="evenodd" d="M0 0H400V500H0ZM200 48C262 48 310 96 312 190C313 250 305 300 282 340C262 372 232 388 200 388C168 388 138 372 118 340C95 300 87 250 88 190C90 96 138 48 200 48Z"/><path fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="9 7" d="M200 48C262 48 310 96 312 190C313 250 305 300 282 340C262 372 232 388 200 388C168 388 138 372 118 340C95 300 87 250 88 190C90 96 138 48 200 48Z"/><g fill="none" stroke="#fff" stroke-width="2"><circle cx="152" cy="210" r="13"/><circle cx="248" cy="210" r="13"/><path d="M135 210h-14M279 210h-14" stroke-linecap="round"/></g></svg><button type="button" class="sf-p borde" data-p="sd" aria-label="Borde izquierdo de la cara"></button><button type="button" class="sf-p borde" data-p="si" aria-label="Borde derecho de la cara"></button><button type="button" class="sf-p ojo" data-p="od" aria-label="Ojo de la izquierda"></button><button type="button" class="sf-p ojo" data-p="oi" aria-label="Ojo de la derecha"></button></div>
+  <p class="sf-aviso" id="sf-aviso" role="status"></p>
+  <div class="acciones"><button class="btn lleno sf-camara" type="button" id="sf-toma">Tomar la foto</button><button class="btn lleno sf-ajuste" type="button" id="sf-usar">Usar esta foto</button><button class="btn sf-ajuste" type="button" id="sf-otra">Tomar otra</button><label class="btn sf-sube">Subir una foto<input type="file" id="sf-archivo" accept="image/*" hidden></label></div>
+  <p class="sf-nota">La foto se queda en tu teléfono: no se sube a ninguna parte ni se guarda.</p>
+  <button class="cerrar" type="button" data-cierra aria-label="Cerrar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div></dialog>
+<script src="../js/config.js"></script>
+<script src="js/base.js?v=1"></script>
+<script src="js/backend.js?v=1"></script>
+<script src="js/paginas.js?v=1"></script>
+<script src="js/probador.js?v=1"></script>
+</body>
+</html>
