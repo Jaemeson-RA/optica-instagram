@@ -92,19 +92,15 @@ summary { font-weight: 600; cursor: pointer; padding: 10px 0; } details p { marg
 body > footer { border-top: 1px solid var(--linea); padding: 32px 0 40px; font-size: .9rem; color: var(--suave); }
 body > footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
 
-/* Probador: el marco en 3D, solo o puesto */
+/* Probador: la foto de cada marco, sola o puesta sobre un retrato */
 .probador { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(22px, 4vw, 56px); align-items: start; margin-top: 26px; }
 .escenario { position: relative; min-width: 0; }
-.escena { position: relative; aspect-ratio: 5/4; background: var(--escena, var(--sup)); border-radius: var(--r); overflow: hidden; }
-.escena canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-#pb-visor { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; transition: transform .52s cubic-bezier(.3,.7,.15,1), opacity .12s; }
-#pb-visor:active { cursor: grabbing; }
-#pb-visor:focus-visible { outline-offset: -5px; }
+.escena { position: relative; aspect-ratio: 5/4; background: var(--escena, var(--sup)); border-radius: var(--r); overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+#pb-visor { position: absolute; left: 0; top: 0; width: 66%; transform-origin: 0 0; pointer-events: none; filter: drop-shadow(0 18px 14px rgba(20,10,5,.17)); transition: transform .52s cubic-bezier(.3,.7,.15,1), filter .4s; }
+#pb-foto { height: auto; object-fit: contain; will-change: transform; -webkit-user-drag: none; -webkit-touch-callout: none; }
 .cara { position: absolute; top: 0; bottom: 0; left: 50%; aspect-ratio: 4/5; transform: translateX(-50%); opacity: 0; transition: opacity .3s; pointer-events: none; }
-.cara canvas { opacity: 0; transition: opacity .08s; filter: drop-shadow(0 4px 5px rgba(20,10,5,.3)); }
 [data-modo="puesto"] .cara { opacity: 1; }
-[data-modo="puesto"] .cara canvas { opacity: 1; transition: opacity .14s .38s; }
-[data-modo="puesto"] #pb-visor { transform: translate(var(--tx), var(--ty)) rotate(var(--tr)) scale(var(--ts)); opacity: 0; pointer-events: none; transition: transform .52s cubic-bezier(.3,.7,.15,1), opacity .12s .4s; }
+[data-modo="puesto"] #pb-visor { filter: drop-shadow(0 3px 3px rgba(20,10,5,.3)); }
 .pista { position: absolute; left: 0; right: 0; bottom: 12px; margin: 0; text-align: center; font-size: .85rem; color: var(--suave); pointer-events: none; transition: opacity .3s; }
 [data-modo="puesto"] .pista, .pista.fuera { opacity: 0; }
 .lado { position: absolute; bottom: 8px; width: 15%; min-width: 64px; aspect-ratio: 42/26; padding: 0; border: 0; background: none; cursor: pointer; opacity: .5; touch-action: manipulation; transition: opacity .15s, transform .2s cubic-bezier(.2,.8,.2,1); }
@@ -117,15 +113,6 @@ body > footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-be
 .panel h3 { font-family: var(--ft); font-weight: var(--pt, 400); font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.15; margin-bottom: .3em; }
 .panel .ficha { color: var(--suave); margin: 0; }
 .panel .precio { font-size: 1.25rem; font-weight: 700; margin: .5em 0 1.1em; }
-.colores { border: 0; padding: 0; margin: 0 0 1.2em; min-width: 0; }
-.colores legend { padding: 0; font-size: .95rem; color: var(--suave); } .colores legend b { color: var(--tinta); font-weight: 600; }
-.colores div { display: flex; gap: 2px; margin-left: -8px; }
-.colores label { touch-action: manipulation; position: relative; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; }
-.colores input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.colores span { width: 28px; height: 28px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.28); transition: transform .15s; }
-.colores label:active span { transform: scale(.9); }
-.colores input:checked + span { outline: 2px solid var(--tinta); outline-offset: 3px; }
-.colores input:focus-visible + span { outline: 2px solid var(--acento); outline-offset: 5px; }
 .panel .filtros { margin-top: 0; }
 .caras { display: flex; gap: 12px; margin-top: 14px; align-items: center; } .caras[hidden], .lista[hidden] { display: none; }
 .caras button { width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; overflow: hidden; cursor: pointer; opacity: .55; transition: opacity .15s, transform .12s; touch-action: manipulation; }
@@ -140,7 +127,7 @@ body > footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-be
 .lista li button { touch-action: manipulation; font: inherit; font-size: .9rem; background: none; border: 0; text-decoration: underline; text-underline-offset: .18em; color: inherit; cursor: pointer; min-height: 44px; padding: 0 4px; }
 .lista .btn { margin-top: 10px; }
 .vuelo { position: fixed; z-index: 30; pointer-events: none; object-fit: contain; height: auto; }
-@media (prefers-reduced-motion: reduce) { #pb-visor, [data-modo="puesto"] #pb-visor, .cara, .cara canvas, [data-modo="puesto"] .cara canvas { transition: none; } }
+@media (prefers-reduced-motion: reduce) { #pb-visor, .cara { transition: none; } }
 
 .barra-movil { display: none; }
 @media (max-width: 860px) {
@@ -153,7 +140,7 @@ body > footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-be
   .insta { grid-template-columns: repeat(3, 1fr); }
   .probador { grid-template-columns: 1fr; }
   .escenario { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; row-gap: 4px; }
-  .escena { grid-column: 1 / -1; aspect-ratio: 1; }
+  .escena { grid-column: 1 / -1; aspect-ratio: 1; } #pb-visor { width: 82%; }
   .lado { position: static; margin: 0; width: 88px; opacity: .85; } .lado.sig { justify-self: end; }
   .cuenta { position: static; }
   .barra-movil { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--fondo); border-top: 1px solid var(--linea); }
@@ -293,7 +280,6 @@ body > footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-be
 <div class="barra-movil"><a class="btn wa" data-wa href="#">WhatsApp</a><a class="btn" href="#local">Cómo llegar</a></div>
 
 <script src="../js/config.js"></script>
-<script src="gafas3d.js"></script>
 <script>
 /* Datos del negocio: los mismos que en el plan de redes (pestaña Ajustes) */
 let d = CONFIG;
@@ -318,15 +304,14 @@ const OPINIONES = [
   ["Llevé a mi mamá por sus multifocales. Le explicaron todo dos veces, sin apurarla.", "Carolina M.", "5 de 5 · hace 5 meses"]
 ];
 
-/* Marcos del probador: medidas en mm (a y b son medio ancho y medio alto del lente), en el mismo orden que PRODUCTOS */
-const CAREY = { c0: "#2b1709", c2: "#a2601f", carey: 1 }, NEGRO = { c0: "#161616" };
+/* Marcos del probador: foto recortada (f), alto dividido por ancho (r) y centro de cada lente dentro de la foto (o: x1, y1, x2, y2 de 0 a 1) */
 const MARCOS = [
-  { g: { a: 26.5, b: 18, n: 3.9, puente: 17, t: 4.4, d: 4.2 }, col: [["Negro", NEGRO], ["Carey", CAREY], ["Azul noche", { c0: "#1a2948" }]] },
-  { g: { a: 24.5, b: 22.5, n: 2.15, puente: 20, t: 2.5, d: 3.4 }, col: [["Negro", NEGRO], ["Vino", { c0: "#5a1822" }], ["Verde botella", { c0: "#1d3a2b" }]] },
-  { g: { a: 25.5, b: 20.5, n: 2.9, puente: 21, t: 5.6, d: 4.4, t2: 1.3, d2: 1.4, ceja: 1 }, col: [["Negro y dorado", { c0: "#161616", c1: "#c9a24e" }], ["Carey y dorado", { ...CAREY, c1: "#c9a24e" }], ["Negro y plateado", { c0: "#161616", c1: "#c5cace" }]] },
-  { g: { a: 27.5, b: 21.5, n: 3, taper: .1, puente: 18, t: 4.6, d: 4.8 }, col: [["Negro, lente gris", { c0: "#141414", lente: "#16191a", la: .9 }], ["Carey, lente café", { ...CAREY, lente: "#4a2c14", la: .86 }], ["Negro, lente verde", { c0: "#141414", lente: "#2a3b30", la: .88 }]] },
-  { g: { a: 24, b: 22, n: 2.3, puente: 21, t: 3.8, d: 4 }, col: [["Carey", CAREY], ["Miel", { c0: "#a8672a", c2: "#e0b062", carey: 1 }], ["Negro", NEGRO]] },
-  { g: { a: 26, b: 21.5, n: 3.7, puente: 18, t: 5.4, d: 5.2 }, col: [["Negro", NEGRO], ["Azul noche", { c0: "#1a2948" }], ["Vino", { c0: "#5a1822" }]] }
+  { f: "marco-1", n: "Cuadrado de acetato negro", d: "Acetato · Negro brillante · 52□18-140", p: 45000, r: .372, o: [.265, .5, .775, .55] },
+  { f: "marco-2", n: "Negro degradado a cristal", d: "Acetato · Negro y transparente · 50□19-145", p: 52000, r: .3562, o: [.26, .5, .74, .5] },
+  { f: "marco-3", n: "Ovalado negro y violeta", d: "Acetato · Negro con interior violeta · 51□17-140", p: 48500, r: .455, o: [.2, .36, .74, .7] },
+  { f: "marco-4", n: "De sol, lente azul degradado", d: "Filtro UV400 · Azul · 56□17-140", p: 39900, r: .419, o: [.24, .5, .76, .5] },
+  { f: "marco-5", n: "De sol redondo, lente rosado", d: "Metal · Filtro UV400 · 50□21-145", p: 42000, r: .388, o: [.25, .5, .75, .5] },
+  { f: "marco-6", n: "De sol redondo, lente espejo", d: "Metal dorado · Filtro UV400 · 51□20-140", p: 44000, r: .395, o: [.24, .5, .76, .5] }
 ];
 /* Retratos del probador: posición de los ojos y la nariz dentro de la foto (0 a 1) */
 const CARAS = [
@@ -334,7 +319,6 @@ const CARAS = [
   { od: [.3807, .41], oi: [.6193, .43], nariz: [.4906, .5265] },
   { od: [.3479, .3779], oi: [.6521, .3536], nariz: [.4985, .507] }
 ];
-const muestra = c => c.carey ? `radial-gradient(circle at 32% 30%, ${c.c2} 0 20%, transparent 23%), radial-gradient(circle at 68% 66%, ${c.c2} 0 17%, transparent 20%), ${c.c0}` : c.c1 ? `linear-gradient(${c.c0} 52%, ${c.c1} 52%)` : c.c0;
 const ESTILOS = {
   1: { n: "De barrio", orden: ["heroe", "busca", "probador", "servicios", "coleccion", "visita", "opiniones", "local", "insta", "cierre"] },
   2: { n: "Catálogo", orden: ["heroe", "probador", "coleccion", "servicios", "visita", "opiniones", "local", "cierre"] },
@@ -374,17 +358,16 @@ const S = {
   heroe: () => HEROE[est](),
   busca: () => `<section id="busca"><div class="ancho"><h2>¿Qué andas buscando?</h2>
     <div class="cats">${CATS.map(c => `<a class="cat" href="#coleccion"><div class="foto">${foto(c[1], c[2])}</div>${c[0]}</a>`).join("")}</div></div></section>`,
-  probador: () => `<section id="probador"><div class="ancho"><h2>${{ 1: "Míralos de cerca antes de venir", 2: "Probador", 3: "Cada marco, de cerca", 4: "Gíralos, pruébatelos, elige" }[est]}</h2>
-    <p class="suave">Arrastra el marco para girarlo y míralo puesto. Después te lo pruebas de verdad en el local.</p>
+  probador: () => `<section id="probador"><div class="ancho"><h2>${{ 1: "Míralos de cerca antes de venir", 2: "Probador", 3: "Cada marco, de cerca", 4: "Míralos, pruébatelos, elige" }[est]}</h2>
+    <p class="suave">Son fotos de los marcos, no dibujos: míralos de cerca y míralos puestos. Después te los pruebas de verdad en el local.</p>
     <div class="probador"><div class="escenario">
       <div class="escena" id="pb-escena" data-modo="marco">
-        <div class="cara"><img id="pb-cara" src="fotos/cara-1.jpg" alt="" loading="lazy"><canvas id="pb-puesto"></canvas></div>
-        <canvas id="pb-visor" tabindex="0" role="application" aria-roledescription="visor 3D" aria-label="Marco en 3D. Se gira arrastrando o con las flechas izquierda y derecha."></canvas>
-        <p class="pista" id="pb-pista">Arrastra para girarlo</p></div>
+        <div class="cara"><img id="pb-cara" src="fotos/cara-1.jpg" alt="" loading="lazy"></div>
+        <div id="pb-visor"><img id="pb-foto" alt="" draggable="false"></div>
+        <p class="pista" id="pb-pista"></p></div>
       <button class="lado ant" id="pb-ant" type="button"><img alt=""></button><p class="cuenta num" id="pb-cuenta"></p><button class="lado sig" id="pb-sig" type="button"><img alt=""></button></div>
     <div class="panel"><div>
-        <h3 id="pb-nombre" aria-live="polite"></h3><p class="ficha num" id="pb-medidas"></p><p class="precio num" id="pb-precio"></p>
-        <fieldset class="colores"><legend>Color: <b id="pb-color"></b></legend><div id="pb-colores"></div></fieldset></div>
+        <h3 id="pb-nombre" aria-live="polite"></h3><p class="ficha num" id="pb-medidas"></p><p class="precio num" id="pb-precio"></p></div>
       <div><div class="filtros" role="group" aria-label="Cómo verlo"><button class="btn" type="button" data-modo="marco" aria-pressed="true">Solo el marco</button><button class="btn" type="button" data-modo="puesto" aria-pressed="false">Puesto</button></div>
         <div class="caras" id="pb-caras" role="group" aria-label="Elegir el retrato" hidden>${CARAS.map((c, n) => `<button type="button" data-cara="${n}" aria-pressed="${n === 0}" aria-label="Retrato ${n + 1}"><img src="fotos/cara-${n + 1}.jpg" alt="" loading="lazy"></button>`).join("")}</div>
         <div class="acciones"><button class="btn lleno" type="button" id="pb-sumar"></button></div>
@@ -436,69 +419,95 @@ document.getElementById("estilos").insertAdjacentHTML("beforeend", Object.entrie
 const wa = "https://wa.me/" + String(d.whatsapp).replace(/\D/g, "");
 document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa; });
 document.querySelectorAll("[data-mapa]").forEach(a => { a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(d.direccion + ", " + d.comuna + ", " + d.ciudad); a.target = "_blank"; a.rel = "noopener"; });
-/* Probador: un marco 3D que se gira, cambia de color, se pone sobre un retrato y se suma a una lista */
+/* Probador: la foto real de cada marco, que se inclina, se pone sobre un retrato y se suma a una lista */
 (function () {
   const sec = document.getElementById("probador"); if (!sec) return;
-  const $ = id => document.getElementById("pb-" + id), n = MARCOS.length, escena = $("escena"), cv = $("visor");
-  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const v = window.Gafas3D && Gafas3D.visor(cv, { quieto, alGirar: () => $("pista").classList.add("fuera") });
-  const p = v && Gafas3D.puesto($("puesto"));
-  if (!p) { sec.remove(); document.querySelector('nav a[href="#probador"]').remove(); return; }
-  const ci = MARCOS.map(() => 0), fotos = {};
-  /* Foto del marco k en el color que tiene elegido; se saca una vez y se guarda */
-  const mini = k => fotos[k + ":" + ci[k]] || (fotos[k + ":" + ci[k]] = v.foto(MARCOS[k].g, MARCOS[k].col[ci[k]][1], 420, 260));
+  const $ = id => document.getElementById("pb-" + id), n = MARCOS.length, escena = $("escena"), cv = $("visor"), ft = $("foto");
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches, fino = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const mini = k => `fotos/${MARCOS[k].f}.webp`;
   let i = 0, cara = 0, lista = [], saliendo = false, pend = 0, anims = [];
-  const medidas = f => { const m = f.match(/(\d+)□(\d+)-(\d+)/); return f.split(" · ")[0] + (m ? ` · lente ${m[1]} mm, puente ${m[2]} mm, patilla ${m[3]} mm` : ""); };
+  const medidas = f => { const m = f.match(/(\d+)□(\d+)-(\d+)/); return f.split(" · ").slice(0, -1).join(" · ") + (m ? ` · lente ${m[1]} mm, puente ${m[2]} mm, patilla ${m[3]} mm` : ""); };
+  if (quieto) $("pista").hidden = true; else $("pista").textContent = fino ? "Mueve el cursor para inclinarlo" : "Desliza para inclinarlo";
 
   const pintaLista = () => {
     $("sumar").textContent = lista.includes(i) ? "Quitar de mi lista" : "Quiero probármelo";
     $("lista").hidden = !lista.length;
-    $("lista").querySelector("ul").innerHTML = lista.map(k => `<li><img src="${mini(k)}" alt=""><span>${PRODUCTOS[k][0]}<small>${MARCOS[k].col[ci[k]][0]}</small></span><button type="button" data-quita="${k}" aria-label="Quitar ${PRODUCTOS[k][0]}">Quitar</button></li>`).join("");
-    $("wa").href = wa + "?text=" + encodeURIComponent("Hola, quiero probarme estos marcos: " + lista.map(k => PRODUCTOS[k][0] + " (" + MARCOS[k].col[ci[k]][0].toLowerCase() + ")").join("; ") + ". ¿Cuándo puedo pasar?");
+    $("lista").querySelector("ul").innerHTML = lista.map(k => `<li><img src="${mini(k)}" alt=""><span>${MARCOS[k].n}<small class="num">${peso(MARCOS[k].p)}</small></span><button type="button" data-quita="${k}" aria-label="Quitar ${MARCOS[k].n}">Quitar</button></li>`).join("");
+    $("wa").href = wa + "?text=" + encodeURIComponent("Hola, quiero probarme estos marcos: " + lista.map(k => MARCOS[k].n).join("; ") + ". ¿Cuándo puedo pasar?");
   };
-  const pinta = entrada => {
-    const m = MARCOS[i], pr = PRODUCTOS[i], a = (i + n - 1) % n, s = (i + 1) % n;
-    $("nombre").textContent = pr[0]; $("medidas").textContent = medidas(pr[1]); $("precio").textContent = peso(pr[3]); $("color").textContent = m.col[ci[i]][0];
+  /* Deja la foto centrada en la escena o, si va puesta, con el centro de cada lente sobre un ojo del retrato */
+  const coloca = suave => {
+    const m = MARCOS[i], E = escena.getBoundingClientRect(), w = cv.offsetWidth, h = w * m.r;
+    let t = `translate(${(E.width / 2).toFixed(1)}px, ${(E.height / 2).toFixed(1)}px) rotate(0rad) scale(1) translate(${(-w / 2).toFixed(1)}px, ${(-h / 2).toFixed(1)}px)`;
+    if (escena.dataset.modo === "puesto") {
+      const c = CARAS[cara], B = escena.querySelector(".cara").getBoundingClientRect(), o = m.o;
+      const dx = (c.oi[0] - c.od[0]) * B.width, dy = (c.oi[1] - c.od[1]) * B.height;
+      t = `translate(${(B.left - E.left + (c.od[0] + c.oi[0]) / 2 * B.width).toFixed(1)}px, ${(B.top - E.top + (c.od[1] + c.oi[1]) / 2 * B.height).toFixed(1)}px) rotate(${Math.atan2(dy, dx).toFixed(4)}rad) scale(${(Math.hypot(dx, dy) * (m.k || 1.08) / ((o[2] - o[0]) * w)).toFixed(4)}) translate(${(-(o[0] + o[2]) / 2 * w).toFixed(1)}px, ${(-(o[1] + o[3]) / 2 * h).toFixed(1)}px)`;
+    }
+    if (!suave) cv.style.transition = "none";
+    cv.style.transform = t;
+    if (!suave) { cv.offsetWidth; cv.style.transition = ""; }
+  };
+  const pinta = () => {
+    const m = MARCOS[i], a = (i + n - 1) % n, s = (i + 1) % n;
+    $("nombre").textContent = m.n; $("medidas").textContent = medidas(m.d); $("precio").textContent = peso(m.p);
     $("cuenta").textContent = (i + 1) + " de " + n;
-    $("ant").firstChild.src = mini(a); $("ant").setAttribute("aria-label", "Ver " + PRODUCTOS[a][0]);
-    $("sig").firstChild.src = mini(s); $("sig").setAttribute("aria-label", "Ver " + PRODUCTOS[s][0]);
-    $("colores").innerHTML = m.col.map((c, k) => `<label title="${c[0]}"><input type="radio" name="pb-color" value="${k}" aria-label="${c[0]}"${k === ci[i] ? " checked" : ""}><span style="--c:${muestra(c[1])}"></span></label>`).join("");
-    pintaLista();
-    v.modelo(m.g, m.col[ci[i]][1], entrada); p.modelo(m.g, m.col[ci[i]][1]);
+    $("ant").firstChild.src = mini(a); $("ant").setAttribute("aria-label", "Ver " + MARCOS[a].n);
+    $("sig").firstChild.src = mini(s); $("sig").setAttribute("aria-label", "Ver " + MARCOS[s].n);
+    ft.src = mini(i); ft.alt = m.n;
+    pintaLista(); coloca(false);
   };
+  const aparece = () => { if (!quieto) ft.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" }); };
   const cambia = dir => {
-    const paso = () => { i = (((i + dir + pend) % n) + n) % n; pend = 0; pinta(true); };
+    const paso = () => { i = (((i + dir + pend) % n) + n) % n; pend = 0; pinta(); };
     if (saliendo) { pend += dir; return; }
-    if (escena.dataset.modo === "puesto") { paso(); if (!quieto) $("puesto").animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" }); return; }
+    if (escena.dataset.modo === "puesto") { paso(); aparece(); return; }
     if (quieto) { paso(); return; }
     /* El marco sale hacia un lado con desenfoque y el siguiente entra desde el otro */
-    const lejos = s => ({ transform: `translateX(${s * 24}%) scale(.7)`, opacity: 0, filter: "blur(4px)" }), aqui = { transform: "none", opacity: 1, filter: "blur(0px)" };
+    const lejos = s => ({ translate: `${s * 24}% 0`, scale: .7, opacity: 0, filter: "blur(4px)" }), aqui = { translate: "0 0", scale: 1, opacity: 1, filter: "blur(0px)" };
     saliendo = true;
     anims.forEach(a => a.cancel());
-    const sale = cv.animate([aqui, lejos(-dir)], { duration: 120, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" }); anims = [sale];
+    const sale = ft.animate([aqui, lejos(-dir)], { duration: 120, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" }); anims = [sale];
     setTimeout(() => { saliendo = false; paso(); if (escena.dataset.modo === "puesto") { sale.cancel(); return; }
-      anims = [cv.animate([lejos(dir), aqui], { duration: 340, easing: "cubic-bezier(.16,1,.3,1)" })]; sale.cancel(); }, 120);
+      anims = [ft.animate([lejos(dir), aqui], { duration: 340, easing: "cubic-bezier(.16,1,.3,1)" })]; sale.cancel(); }, 120);
   };
-  /* Calcula adónde tiene que volar el marco para quedar sobre los ojos del retrato */
-  const coloca = () => {
-    const c = CARAS[cara], E = escena.getBoundingClientRect(), B = escena.querySelector(".cara").getBoundingClientRect();
-    const dx = (c.oi[0] - c.od[0]) * B.width, dy = (c.oi[1] - c.od[1]) * B.height, e = escena.style;
-    e.setProperty("--ts", (Math.hypot(dx, dy) / 63 / Math.min(E.width / Gafas3D.ANCHO, E.height / Gafas3D.ALTO)).toFixed(3));
-    e.setProperty("--tr", Math.atan2(dy, dx).toFixed(3) + "rad");
-    e.setProperty("--tx", (B.left - E.left + (c.od[0] + c.oi[0]) / 2 * B.width - E.width / 2).toFixed(1) + "px");
-    e.setProperty("--ty", (B.top - E.top + (c.od[1] + c.oi[1]) / 2 * B.height - E.height / 2).toFixed(1) + "px");
+
+  /* Inclinación: sigue al cursor o al dedo y, si nadie la toca, se mece sola. Solo corre con el probador a la vista */
+  let rx = 0, ry = 0, fy = 0, mx = 0, my = 0, libre = true, raf = 0, antes = 0, px = null, cargadas = false, visible = !("IntersectionObserver" in window);
+  const tick = t => {
+    raf = 0; const dt = Math.min(Math.max(t - antes, 1), 50); antes = t;
+    const pu = escena.dataset.modo === "puesto", k = 1 - Math.exp(-dt / 120);
+    let ox = 0, oy = 0, of = 0;
+    if (!pu) { if (libre) { ox = Math.sin(t / 2300) * 2.5; oy = Math.sin(t / 1700) * 8; of = Math.sin(t / 1400) * 5; } else { ox = mx; oy = my; } }
+    rx += (ox - rx) * k; ry += (oy - ry) * k; fy += (of - fy) * k;
+    const quieta = pu && Math.abs(rx) + Math.abs(ry) + Math.abs(fy) < .03;
+    ft.style.transform = quieta ? "" : `perspective(1100px) translateY(${fy.toFixed(2)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    if (visible && !quieta) raf = requestAnimationFrame(tick);
   };
+  const anda = () => { if (!raf && visible && !quieto) { antes = performance.now(); raf = requestAnimationFrame(tick); } };
+  escena.addEventListener("pointerdown", ev => { if (ev.pointerType !== "mouse") px = ev.clientX; });
+  escena.addEventListener("pointermove", ev => {
+    if (escena.dataset.modo === "puesto") return;
+    const E = escena.getBoundingClientRect();
+    if (ev.pointerType === "mouse") { my = ((ev.clientX - E.left) / E.width - .5) * 30; mx = ((ev.clientY - E.top) / E.height - .5) * -14; }
+    else if (px !== null) { my = Math.max(-24, Math.min(24, (ev.clientX - px) / E.width * 70)); mx = 0; }
+    else return;
+    libre = false; $("pista").classList.add("fuera");
+  });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(e => escena.addEventListener(e, () => { px = null; libre = true; }));
+  const precarga = () => { if (cargadas) return; cargadas = true; MARCOS.forEach((m, k) => { new Image().src = mini(k); }); };
+  if (visible) precarga(); else new IntersectionObserver(e => { visible = e[0].isIntersecting; if (visible) { precarga(); anda(); } }, { rootMargin: "200px" }).observe(escena);
+
   const modo = m => {
     anims.forEach(a => a.cancel()); anims = [];
-    cv.tabIndex = m === "puesto" ? -1 : 0; cv.setAttribute("aria-hidden", m === "puesto");
-    if (m === "puesto") { coloca(); v.mira([0, .1]); } else v.mira(null);
-    escena.dataset.modo = m; $("caras").hidden = m !== "puesto";
-    $("cara").alt = m === "puesto" ? "Retrato de ejemplo con el marco puesto" : "";
+    escena.dataset.modo = m; coloca(!quieto); anda();
+    $("caras").hidden = m !== "puesto";
+    $("cara").alt = m === "puesto" ? "Retrato de ejemplo" : "";
     sec.querySelectorAll("[data-modo].btn").forEach(b => b.setAttribute("aria-pressed", b.dataset.modo === m));
   };
   const vuela = () => {
     const a = escena.getBoundingClientRect(), b = $("lista").querySelector("li:last-child img").getBoundingClientRect(), f = new Image(), w = Math.min(a.width * .6, 320);
-    f.src = mini(i); f.className = "vuelo"; f.alt = ""; f.style.cssText = `left:${a.left + a.width / 2 - w / 2}px;top:${a.top + a.height / 2 - w * .31}px;width:${w}px`;
+    f.src = mini(i); f.className = "vuelo"; f.alt = ""; f.style.cssText = `left:${a.left + a.width / 2 - w / 2}px;top:${a.top + a.height / 2 - w * MARCOS[i].r / 2}px;width:${w}px`;
     document.body.append(f);
     f.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${b.left + b.width / 2 - (a.left + a.width / 2)}px, ${b.top + b.height / 2 - (a.top + a.height / 2)}px) scale(${(b.width / w).toFixed(3)})`, opacity: .3 }], { duration: 520, easing: "cubic-bezier(.5,0,.2,1)" }).finished.then(() => f.remove());
   };
@@ -506,13 +515,12 @@ document.querySelectorAll("[data-mapa]").forEach(a => { a.href = "https://www.go
     const b = ev.target.closest("button"); if (!b) return;
     if (b.id === "pb-ant") cambia(-1); else if (b.id === "pb-sig") cambia(1);
     else if (b.dataset.modo) modo(b.dataset.modo);
-    else if (b.dataset.cara) { cara = +b.dataset.cara; const im = $("cara"), k = cara; im.src = `fotos/cara-${k + 1}.jpg`; (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => { if (k === cara) { p.cara(CARAS[k]); coloca(); } }); sec.querySelectorAll("[data-cara]").forEach(x => x.setAttribute("aria-pressed", x === b)); }
+    else if (b.dataset.cara) { cara = +b.dataset.cara; const im = $("cara"), k = cara; im.src = `fotos/cara-${k + 1}.jpg`; (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => { if (k === cara) { coloca(false); aparece(); } }); sec.querySelectorAll("[data-cara]").forEach(x => x.setAttribute("aria-pressed", x === b)); }
     else if (b.dataset.quita) { lista = lista.filter(k => k !== +b.dataset.quita); pintaLista(); ($("lista").querySelector("[data-quita]") || $("sumar")).focus(); }
     else if (b.id === "pb-sumar") { const esta = lista.includes(i); lista = esta ? lista.filter(k => k !== i) : [...lista, i]; pintaLista(); if (!esta && !quieto) vuela(); }
   });
-  sec.addEventListener("change", ev => { if (ev.target.name !== "pb-color") return; ci[i] = +ev.target.value; const c = MARCOS[i].col[ci[i]]; const pu = escena.dataset.modo === "puesto"; v.color(c[1]); p.color(c[1], pu && !quieto ? 320 : 0); $("color").textContent = c[0]; pintaLista(); });
-  if ("ResizeObserver" in window) new ResizeObserver(() => { if (escena.dataset.modo === "puesto") coloca(); }).observe(escena);
-  p.cara(CARAS[0]); pinta(false);
+  if ("ResizeObserver" in window) new ResizeObserver(() => coloca(false)).observe(escena);
+  pinta(); anda();
 })();
 document.addEventListener("click", ev => {
   const b = ev.target.closest("[data-filtro]"); if (!b) return;

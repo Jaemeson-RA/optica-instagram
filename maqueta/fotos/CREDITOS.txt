@@ -1,4 +1,4 @@
-Fotos de la maqueta. Todas con licencia CC0 1.0 (dominio público): uso comercial libre, sin atribución obligatoria.
+Fotos de la maqueta. Las de StockSnap tienen licencia CC0 1.0 (dominio público). Las de Pexels tienen la Licencia Pexels (https://www.pexels.com/license/): uso comercial y modificación permitidos, sin atribución obligatoria; no es CC0.
 Son fotos de banco de imágenes para mostrar el diseño; se reemplazan por fotos reales de la óptica.
 
 heroe-1.jpg — Pete Johnson (StockSnap, CC0 1.0) — https://stocksnap.io/photo/woman-glasses-QQ8PXA4DPH
@@ -24,6 +24,13 @@ insta-6.jpg — Skitter Photo (StockSnap, CC0 1.0) — https://stocksnap.io/phot
 cara-1.jpg — Matt Moloney (StockSnap, CC0 1.0) — https://stocksnap.io/photo/smiling-woman-W6GFOSFAXA
 cara-2.jpg — Matt Moloney (StockSnap, CC0 1.0) — https://stocksnap.io/photo/confident-business-4Q1S53WMQ6
 cara-3.jpg — Matt Moloney (StockSnap, CC0 1.0) — https://stocksnap.io/photo/confident-business-ZMIFYSYFK8
+marco-1.webp — Alistair Freeman (Pexels, Licencia Pexels) — https://www.pexels.com/photo/stylish-black-eyeglasses-on-white-background-33129356/
+marco-2.webp — Mark Solarski (StockSnap, CC0 1.0) — https://stocksnap.io/photo/eyeglasses-frame-6BW3NG180T
+marco-3.webp — Evgeniy Alekseyev (Pexels, Licencia Pexels) — https://www.pexels.com/photo/a-close-up-shot-of-an-eyeglasses-on-white-surface-7357976/
+marco-4.webp — Christopher Welsch Leveroni (Pexels, Licencia Pexels) — https://www.pexels.com/photo/stylish-blue-gradient-sunglasses-isolated-38321611/
+marco-5.webp — Fitnoz Eyewear (Pexels, Licencia Pexels) — https://www.pexels.com/photo/close-up-of-stylish-round-sunglasses-on-white-40474279/
+marco-6.webp — Felipe Ferreira (Pexels, Licencia Pexels) — https://www.pexels.com/photo/black-framed-hippie-sunglasses-701877/
 
 Nota: prod-1.jpg fue recortada y en prod-1.jpg y prod-2.jpg se borró el logo de marca visible. Los originales no llevan retoque.
 Las fotos cara-1 a cara-3 fueron recortadas al rostro para el probador de marcos.
+Las fotos marco-1 a marco-6 son los marcos del probador: se les quitó el fondo; en marco-1 y marco-3 se quitaron además las patillas y en marco-4 se borró el logo de marca visible.
