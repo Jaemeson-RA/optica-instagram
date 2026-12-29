@@ -221,7 +221,11 @@ dialog h3 { font-family: var(--ft); font-weight: var(--pt, 400); font-size: 1.6r
 [data-estilo="2"] main > section > .ancho { padding-top: 22px; padding-bottom: clamp(40px, 6vw, 72px); }
 [data-estilo="2"] .heroe .cab { display: flex; justify-content: space-between; align-items: end; gap: 20px; padding: 26px 22px 22px; flex-wrap: wrap; }
 [data-estilo="2"] .heroe .cab p { margin: 0; max-width: 40ch; color: var(--suave); }
-[data-estilo="2"] .heroe .foto { height: min(62vh, 620px); min-height: 260px; background: var(--sup); }
+[data-estilo="2"] .heroe .muro { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(10px, 2.4vw, 40px); padding: clamp(30px, 5vw, 70px) clamp(16px, 5vw, 90px) clamp(48px, 7.5vw, 110px); background: var(--sup); }
+[data-estilo="2"] .heroe .muro img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: contain; filter: drop-shadow(0 10px 9px rgb(20 20 20 / .18)); }
+[data-estilo="2"] .heroe .muro img:nth-child(even) { translate: 0 22%; }
+@media (max-width: 860px) { [data-estilo="2"] .heroe .muro { grid-template-columns: repeat(3, 1fr); } [data-estilo="2"] .heroe .muro img:nth-child(n+4) { display: none; } }
+@media (max-width: 560px) { [data-estilo="2"] .heroe .muro { grid-template-columns: 1fr 1fr; padding: 22px 18px 26px; gap: 6px 14px; } [data-estilo="2"] .heroe .muro img:nth-child(even) { translate: none; } [data-estilo="2"] .heroe .muro img:nth-child(4) { display: block; } }
 [data-estilo="2"] .heroe .pie a { display: inline-flex; align-items: center; min-height: 44px; }
 .pie { display: flex; justify-content: space-between; align-items: center; gap: 4px 12px; flex-wrap: wrap; padding: 6px 22px; font-size: .9rem; border-top: 1px solid var(--linea); }
 [data-estilo="2"] .prods { grid-template-columns: repeat(4, 1fr); gap: 0; margin: 22px -22px 0; border-top: 1px solid var(--linea); }
@@ -239,7 +243,7 @@ dialog h3 { font-family: var(--ft); font-weight: var(--pt, 400); font-size: 1.6r
 [data-estilo="2"] .probador { gap: 0; margin: 22px -22px 0; border-top: 1px solid var(--linea); align-items: stretch; }
 [data-estilo="2"] .panel { padding: 26px 22px; border-left: 1px solid var(--linea); } [data-estilo="2"] .escenario { border-right: 1px solid var(--linea); margin-right: -1px; background: var(--sup); }
 [data-estilo="2"] .panel h3 { letter-spacing: -.02em; } [data-estilo="2"] .panel .precio { font-weight: 400; }
-@media (max-width: 860px) { [data-estilo="2"] .panel { border-left: 0; border-top: 1px solid var(--linea); } [data-estilo="2"] .escenario { border-right: 0; margin-right: 0; padding-bottom: 6px; } [data-estilo="2"] .lado.ant { margin-left: 12px; } [data-estilo="2"] .lado.sig { margin-right: 12px; } [data-estilo="2"] .prods { grid-template-columns: 1fr 1fr; } [data-estilo="2"] .dos, [data-estilo="2"] .opiniones { grid-template-columns: 1fr; } [data-estilo="2"] .dos > h2 { margin-bottom: 14px; } [data-estilo="2"] .heroe .foto { height: 46vh; } }
+@media (max-width: 860px) { [data-estilo="2"] .panel { border-left: 0; border-top: 1px solid var(--linea); } [data-estilo="2"] .escenario { border-right: 0; margin-right: 0; padding-bottom: 6px; } [data-estilo="2"] .lado.ant { margin-left: 12px; } [data-estilo="2"] .lado.sig { margin-right: 12px; } [data-estilo="2"] .prods { grid-template-columns: 1fr 1fr; } [data-estilo="2"] .dos, [data-estilo="2"] .opiniones { grid-template-columns: 1fr; } [data-estilo="2"] .dos > h2 { margin-bottom: 14px; }  }
 
 /* ================= 3 · Gabinete ================= */
 [data-estilo="3"] { --fondo:#eef0ea; --tinta:#1c2420; --suave:#56605a; --sup:#dfe3da; --acento:#6b1f2a; --linea:#bfc7bb; --ft:"Instrument Serif", Georgia, serif; --fc:"Hanken Grotesk", system-ui, sans-serif; --r:2px; --rb:2px; --ancho:820px; }
@@ -418,7 +422,7 @@ const HEROE = {
       <div><small>Horario</small><b>${D.horario}</b></div>
       <div><small>Envíos</small><b>A todo Chile, o retiro en el local</b></div></div></div></div>`,
   2: () => `<div class="heroe"><div class="ancho cab"><h1>Marcos ópticos, clip on y deportivos</h1><p>${MODELOS.length} modelos en esta página, con fotos tomadas en el local. Con cristales formulados desde ${peso(DESDE)}.</p></div>
-      <div class="foto">${foto("heroe-2", "Marco negro sobre fondo blanco", false)}</div>
+      <div class="foto muro">${["mujer-10", "mujer-34", "mujer-20", "mujer-46", "hombre-07"].map(f => `<img src="fotos/cat/${f}.webp" alt="" width="800" height="600">`).join("")}</div>
       <div class="ancho pie"><span>${D.direccion}, ${D.comuna}</span><span>Envíos a todo Chile</span><a data-wa href="#">Cotizar por WhatsApp</a></div></div>`,
   3: () => `<div class="heroe"><div class="ancho">
       <h1>Marcos elegidos <em>uno por uno</em>. Cotiza con tu receta.</h1>
