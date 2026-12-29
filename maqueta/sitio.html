@@ -89,7 +89,8 @@ header nav a { text-decoration: none; padding: 10px 0; }
 .opinion:first-child p { font-size: 1.25rem; line-height: 1.4; }
 
 .insta { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 22px; }
-.insta div { aspect-ratio: 1; overflow: hidden; border-radius: var(--r); }
+.insta div { aspect-ratio: 1; overflow: hidden; border-radius: var(--r); background: var(--sup); display: grid; place-items: center; }
+.insta div img { width: 86%; height: auto; object-fit: contain; filter: drop-shadow(0 6px 6px rgba(20,10,5,.16)); }
 
 .local dl { margin: 0 0 1.6em; display: grid; grid-template-columns: 7em 1fr; gap: 10px 14px; }
 .local dt { color: var(--suave); } .local dd { margin: 0; font-weight: 600; }
@@ -316,7 +317,7 @@ dialog h3 { font-family: var(--ft); font-weight: var(--pt, 400); font-size: 1.6r
 [data-estilo="4"] .promesas { background: var(--rosa); } [data-estilo="4"] .promesas ul { display: grid; gap: 6px; }
 [data-estilo="4"] .promesas li { font-family: var(--ft); font-weight: 800; font-size: clamp(1.6rem, 4.6vw, 3.1rem); letter-spacing: -.03em; line-height: 1.08; }
 [data-estilo="4"] .promesas li small { display: block; font-size: 1rem; font-weight: 400; letter-spacing: 0; margin: .3em 0 .9em; }
-[data-estilo="4"] .insta div { border-radius: 14px; }
+[data-estilo="4"] .insta div { border-radius: 14px; } [data-estilo="4"] .insta div:nth-child(3n+1) { background: var(--amarillo); } [data-estilo="4"] .insta div:nth-child(3n+2) { background: var(--rosa); }
 [data-estilo="4"] .escena { --escena: var(--rosa); } [data-estilo="4"] .panel h3 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); letter-spacing: -.03em; line-height: 1.02; } [data-estilo="4"] .panel .precio { font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; }
 [data-estilo="4"] #visita { background: var(--sup); }
 [data-estilo="4"] .mapa { border: 0; }
@@ -340,7 +341,7 @@ dialog h3 { font-family: var(--ft); font-weight: var(--pt, 400); font-size: 1.6r
 <div class="barra-movil"><a class="btn wa" data-wa href="#">WhatsApp</a><button class="btn ver-lista" type="button">Mi lista</button></div>
 
 <dialog id="ficha" aria-labelledby="ficha-t"><div class="ficha-in">
-  <div class="foto"><img src="fotos/amb-1.webp" alt="" width="640" height="640"></div>
+  <div class="foto"><img src="fotos/cat/mujer-10.webp" alt="" width="800" height="600"></div>
   <div class="txt"><h3 id="ficha-t"></h3><p class="ficha"></p><p class="precio num"></p>
     <p class="suave">Mándanos tu receta y te cotizamos este modelo con el cristal que necesites.</p>
     <div class="acciones"><a class="btn wa" id="ficha-wa" href="#" target="_blank" rel="noopener">Cotizar por WhatsApp</a><button class="btn" type="button" id="ficha-sumar"></button></div></div>
@@ -501,7 +502,7 @@ const S = {
   opiniones: () => `<section id="opiniones"><div class="ancho"><h2>${est === "2" ? "Opiniones en Google" : "Lo que dicen en Google"}</h2>
     <div class="opiniones">${OPINIONES.map(o => `<blockquote class="opinion" style="margin:0"><p>${o[0]}</p><footer>${o[1]} · ${o[2]}</footer></blockquote>`).join("")}</div></div></section>`,
   insta: () => `<section id="instagram"><div class="ancho"><h2>En Instagram: <a href="#">@${D.usuario}</a></h2>
-    <div class="insta">${[2, 3, 4, 5, 6, 7].map(f => `<div><img src="fotos/amb-${f}.webp" alt="" loading="lazy" width="640" height="640"></div>`).join("")}</div></div></section>`,
+    <div class="insta">${["mujer-10", "hombre-07", "mujer-34", "deporte-15", "mujer-46", "mujer-18"].map(f => `<div><img src="fotos/cat/${f}.webp" alt="" loading="lazy" width="800" height="600"></div>`).join("")}</div></div></section>`,
   local: () => `<section id="local" class="local"><div class="ancho dos"><div><h2>Cómo llegar</h2>
     <dl><dt>Dirección</dt><dd>${D.direccion}<br>${D.comuna}, ${D.ciudad}</dd><dt>Horario</dt><dd>${D.horario}</dd><dt>WhatsApp</dt><dd class="num">${D.whatsapp}</dd></dl>
     <details><summary>¿Hacen envíos a regiones?</summary><p>Sí, a todo Chile. El valor y el plazo del envío te los confirmamos al cotizar.</p></details>

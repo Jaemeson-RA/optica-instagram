@@ -16,7 +16,7 @@ cara-2.jpg — Luis Becerra Fotógrafo (Pexels, Licencia Pexels) — https://www
 cara-5.jpg — @throughtocaptures (Pexels, Licencia Pexels) — https://www.pexels.com/photo/a-woman-in-white-top-smiling-3863523/
 cara-4.jpg — Salvador Olague (Pexels, Licencia Pexels) — https://www.pexels.com/photo/portrait-of-smiling-man-in-shirt-18032391/
 cat/*.webp — fotos propias de la tienda (202 modelos), sin fondo, centradas en un lienzo transparente de 800 x 600.
-amb-1.webp a amb-7.webp — fotos propias de la tienda, tal como se tomaron, para la portada y el bloque de Instagram.
+(Las fotos amb-1 a amb-7, tomadas sobre el mesón, se retiraron: el bloque de Instagram usa los marcos recortados de fotos/cat/.)
 pb-mujer-16.webp, pb-mujer-17.webp, pb-mujer-20.webp, pb-mujer-21.webp, pb-hombre-07.webp — fotos propias de la tienda, sin fondo.
 pb-mujer-16-p.webp, pb-mujer-17-p.webp, pb-mujer-20-p.webp, pb-mujer-21-p.webp, pb-hombre-07-p.webp — las mismas, sin las patillas plegadas, para verlas puestas sobre un retrato (las patillas abiertas se dibujan en la página).
 
