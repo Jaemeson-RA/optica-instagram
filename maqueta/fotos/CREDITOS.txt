@@ -1,5 +1,5 @@
 Fotos de la maqueta. Las de StockSnap tienen licencia CC0 1.0 (dominio público). Las de Pexels tienen la Licencia Pexels (https://www.pexels.com/license/): uso comercial y modificación permitidos, sin atribución obligatoria; no es CC0.
-Son fotos de banco de imágenes para mostrar el diseño; se reemplazan por fotos reales de la óptica.
+Las fotos de ambiente y los retratos son de banco de imágenes y se reemplazan por fotos propias de la óptica. Las fotos de los modelos (carpeta cat/ y marcos del probador) son fotos propias de la tienda.
 
 heroe-1.jpg — Pete Johnson (StockSnap, CC0 1.0) — https://stocksnap.io/photo/woman-glasses-QQ8PXA4DPH
 heroe-2.jpg — Mark Solarski (StockSnap, CC0 1.0) — https://stocksnap.io/photo/eyeglasses-frame-6BW3NG180T
@@ -9,28 +9,18 @@ cat-opticos.jpg — Christian Mackie (StockSnap, CC0 1.0) — https://stocksnap.
 cat-sol.jpg — Garon Piceli (StockSnap, CC0 1.0) — https://stocksnap.io/photo/woman-sunglasses-FRHAMZCZ2X
 cat-lectura.jpg — LinkedIn Sales Navigator (StockSnap, CC0 1.0) — https://stocksnap.io/photo/business-woman-CZSB4NOMYB
 cat-diseno.jpg — Dmitry Ratushny (StockSnap, CC0 1.0) — https://stocksnap.io/photo/eyeglasses-camera-AEXSP7J89L
-prod-1.jpg — Patryk Dziejma (StockSnap, CC0 1.0) — https://stocksnap.io/photo/eyeglasses-frames-AZ0PLK4N8J
-prod-2.jpg — Dayne Topkin (StockSnap, CC0 1.0) — https://stocksnap.io/photo/eyeglasses-pen-FRMYNQBRB2
-prod-3.jpg — Stephen Niemeier (StockSnap, CC0 1.0) — https://stocksnap.io/photo/eyeglasses-blackandwhite-1W2R2CXCOW
-prod-4.jpg — Nitin Dhumal (StockSnap, CC0 1.0) — https://stocksnap.io/photo/sunglasses-sand-96YLE8L499
-prod-5.jpg — Keilidh Ewan (StockSnap, CC0 1.0) — https://stocksnap.io/photo/eyeglasses-frame-9HS4URMGHI
-prod-6.jpg — Donald Tong (StockSnap, CC0 1.0) — https://stocksnap.io/photo/eyeglasses-objects-CV8I9UJPNW
 insta-1.jpg — Jess Watters (StockSnap, CC0 1.0) — https://stocksnap.io/photo/magazine-glasses-3J1K5IJO3O
 insta-2.jpg — asim alnamat (StockSnap, CC0 1.0) — https://stocksnap.io/photo/sunglasses-reflection-22UWR3T1S6
 insta-3.jpg — Designecologist (StockSnap, CC0 1.0) — https://stocksnap.io/photo/woman-glasses-Q0GB4ZMGNZ
 insta-4.jpg — Richard Revel (StockSnap, CC0 1.0) — https://stocksnap.io/photo/silhouette-eyeglass-NWLLGNPHL9
 insta-5.jpg — Ramiro Mendes (StockSnap, CC0 1.0) — https://stocksnap.io/photo/sunglasses-mouse-3Z6YLOEHFW
 insta-6.jpg — Skitter Photo (StockSnap, CC0 1.0) — https://stocksnap.io/photo/eyeglasses-book-OU5DSWRBTQ
-cara-1.jpg — Matt Moloney (StockSnap, CC0 1.0) — https://stocksnap.io/photo/smiling-woman-W6GFOSFAXA
-cara-2.jpg — Matt Moloney (StockSnap, CC0 1.0) — https://stocksnap.io/photo/confident-business-4Q1S53WMQ6
-cara-3.jpg — Matt Moloney (StockSnap, CC0 1.0) — https://stocksnap.io/photo/confident-business-ZMIFYSYFK8
-marco-1.webp — Alistair Freeman (Pexels, Licencia Pexels) — https://www.pexels.com/photo/stylish-black-eyeglasses-on-white-background-33129356/
-marco-2.webp — Mark Solarski (StockSnap, CC0 1.0) — https://stocksnap.io/photo/eyeglasses-frame-6BW3NG180T
-marco-3.webp — Evgeniy Alekseyev (Pexels, Licencia Pexels) — https://www.pexels.com/photo/a-close-up-shot-of-an-eyeglasses-on-white-surface-7357976/
-marco-4.webp — Christopher Welsch Leveroni (Pexels, Licencia Pexels) — https://www.pexels.com/photo/stylish-blue-gradient-sunglasses-isolated-38321611/
-marco-5.webp — Fitnoz Eyewear (Pexels, Licencia Pexels) — https://www.pexels.com/photo/close-up-of-stylish-round-sunglasses-on-white-40474279/
-marco-6.webp — Felipe Ferreira (Pexels, Licencia Pexels) — https://www.pexels.com/photo/black-framed-hippie-sunglasses-701877/
+cara-2.jpg — Luis Becerra Fotógrafo (Pexels, Licencia Pexels) — https://www.pexels.com/photo/a-man-in-a-v-neck-shirt-5931195/
+cara-3.jpg — Jean Leal (Pexels, Licencia Pexels) — https://www.pexels.com/photo/portrait-of-a-young-woman-in-belem-brazil-30713489/
+cara-4.jpg — Salvador Olague (Pexels, Licencia Pexels) — https://www.pexels.com/photo/portrait-of-smiling-man-in-shirt-18032391/
+cat/*.webp — fotos propias de la tienda (202 modelos), sin fondo, centradas en un lienzo transparente de 800 x 600.
+amb-1.webp a amb-7.webp — fotos propias de la tienda, tal como se tomaron, para la portada y el bloque de Instagram.
+pb-mujer-16.webp, pb-mujer-17.webp, pb-mujer-20.webp, pb-mujer-21.webp, pb-hombre-07.webp — fotos propias de la tienda, sin fondo.
+pb-mujer-16-p.webp, pb-mujer-17-p.webp, pb-mujer-20-p.webp, pb-mujer-21-p.webp, pb-hombre-07-p.webp — las mismas, sin las patillas plegadas, para verlas puestas sobre un retrato (las patillas abiertas se dibujan en la página).
 
-Nota: prod-1.jpg fue recortada y en prod-1.jpg y prod-2.jpg se borró el logo de marca visible. Los originales no llevan retoque.
-Las fotos cara-1 a cara-3 fueron recortadas al rostro para el probador de marcos.
-Las fotos marco-1 a marco-6 son los marcos del probador: se les quitó el fondo; en marco-1 y marco-3 se quitaron además las patillas y en marco-4 se borró el logo de marca visible.
+Las fotos cara-2 a cara-4 fueron recortadas al rostro para el probador de marcos.

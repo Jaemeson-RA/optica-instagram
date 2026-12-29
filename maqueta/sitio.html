@@ -54,13 +54,22 @@ header nav { display: flex; gap: 22px; font-size: .95rem; }
 header nav a { text-decoration: none; padding: 10px 0; }
 
 /* Colección: mismo marcado, cada estilo lo ordena distinto */
+.prod { position: relative; }
 .prod .foto { background: var(--sup); aspect-ratio: 4/3; overflow: hidden; }
+.prod .foto img, .ficha-in .foto img, .cat .foto img { object-fit: contain; filter: drop-shadow(0 7px 6px rgb(40 20 28 / .16)); }
+.cat .foto { background: var(--sup); }
+.prod .abre { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: var(--r); touch-action: manipulation; }
+.prod .foto img { transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.prod:active .foto img { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .prod:hover .foto img { transform: scale(1.05); } }
+.cuantos { margin: 14px 0 0; font-size: .92rem; }
+.mas { display: flex; justify-content: center; margin-top: 30px; } .mas [hidden] { display: none; }
 .prod h3 { margin-top: .7em; }
 .prod .ficha { color: var(--suave); font-size: .92rem; }
 .prod .precio { font-weight: 700; margin: .3em 0 0; }
 .prods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 24px; margin-top: 28px; }
 .filtros { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
-.filtros .btn { min-height: 40px; padding: 6px 16px; font-size: .92rem; }
+.filtros .btn { min-height: 44px; padding: 6px 16px; font-size: .92rem; flex: none; }
 .filtros .btn[aria-pressed="true"] { background: var(--tinta); color: var(--fondo); }
 
 .pasos { counter-reset: paso; display: grid; gap: 22px; max-width: 60ch; }
@@ -100,6 +109,9 @@ body > footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-be
 #pb-foto { height: auto; object-fit: contain; will-change: transform; -webkit-user-drag: none; -webkit-touch-callout: none; }
 .cara { position: absolute; top: 0; bottom: 0; left: 50%; aspect-ratio: 4/5; transform: translateX(-50%); opacity: 0; transition: opacity .3s; pointer-events: none; }
 [data-modo="puesto"] .cara { opacity: 1; }
+#pb-patas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity .12s; }
+#pb-patas .som { fill: rgba(20,10,5,.32); filter: url(#pb-som); }
+[data-modo="puesto"] #pb-patas { opacity: 1; transition: opacity .28s .4s; }
 [data-modo="puesto"] #pb-visor { filter: drop-shadow(0 3px 3px rgba(20,10,5,.3)); }
 .pista { position: absolute; left: 0; right: 0; bottom: 12px; margin: 0; text-align: center; font-size: .85rem; color: var(--suave); pointer-events: none; transition: opacity .3s; }
 [data-modo="puesto"] .pista, .pista.fuera { opacity: 0; }
@@ -119,13 +131,37 @@ body > footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-be
 .caras button img { object-position: 50% 30%; }
 .caras button[aria-pressed="true"] { opacity: 1; outline: 2px solid var(--tinta); outline-offset: 2px; }
 .caras button:active { transform: scale(.94); }
-.lista { margin-top: 1.6em; border-top: 1px solid var(--linea); padding-top: 1em; }
-.lista h4 { margin: 0 0 .3em; font-size: 1rem; }
-.lista li { display: grid; grid-template-columns: 62px 1fr auto; gap: 12px; align-items: center; }
-.lista li img { height: 38px; }
+.caras { flex-wrap: wrap; } .caras .selfie { width: auto; height: auto; min-height: 44px; padding: 0 16px; border-radius: var(--rb, 999px); border: 1px solid var(--tinta); opacity: 1; overflow: visible; }
+#selfie { width: min(440px, calc(100% - 32px)); } .sf-in { padding: 22px; position: relative; } .sf-in .suave { margin: 0 0 14px; min-height: 3.2em; }
+.sf-zona { position: relative; aspect-ratio: 4/5; max-height: 52dvh; margin: 0 auto; background: #1d1418; border-radius: var(--r); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.sf-zona video, .sf-zona img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .sf-zona video { transform: scaleX(-1); } .sf-zona img { cursor: grab; -webkit-user-drag: none; }
+.sf-zona svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sf-zoom { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-size: .95rem; } .sf-zoom input { flex: 1; min-height: 44px; accent-color: var(--acento, var(--tinta)); }
+.sf-aviso { margin: 10px 0 0; font-size: .95rem; } .sf-aviso:empty { display: none; } .sf-nota { margin: 14px 0 0; font-size: .85rem; color: var(--suave); }
+.sf-in .acciones { margin-top: 14px; } .sf-in label.btn { cursor: pointer; }
+[data-paso="camara"] .sf-zona img, [data-paso="camara"] .sf-ajuste, [data-paso="camara"] .sf-zoom, [data-paso="ajuste"] video, [data-paso="ajuste"] .sf-camara, [data-paso="sin"] video, [data-paso="sin"] .sf-zona img, [data-paso="sin"] .sf-ajuste, [data-paso="sin"] .sf-camara, [data-paso="sin"] .sf-zoom { display: none; }
+.packs li { align-items: center; } .packs small { display: block; color: var(--suave); }
+.packs strong { font-size: 1.25rem; white-space: nowrap; } .nota-pack { margin: 1.2em 0 0; max-width: 56ch; }
+dialog { border: 0; padding: 0; color: var(--tinta); background: var(--fondo); width: min(780px, calc(100% - 32px)); max-height: min(88dvh, 720px); border-radius: max(var(--r), 4px); overflow: auto; overscroll-behavior: contain; }
+dialog::backdrop { background: rgba(24, 12, 18, .55); }
+dialog .cerrar { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--linea); background: var(--fondo); color: var(--tinta); cursor: pointer; touch-action: manipulation; }
+dialog h3 { font-family: var(--ft); font-weight: var(--pt, 400); font-size: 1.6rem; line-height: 1.15; margin: 0 44px .2em 0; }
+.ficha-in { display: grid; grid-template-columns: 1fr 1fr; }
+.ficha-in .foto { aspect-ratio: 4/3; align-self: center; background: var(--sup); }
+.ficha-in .txt { padding: 30px 26px 26px; }
+.ficha-in .ficha { color: var(--suave); margin: 0; } .ficha-in .precio { font-size: 1.2rem; font-weight: 700; margin: .5em 0 1em; }
+.lista { padding: 26px; }
+.lista ul { margin-top: .8em; }
+.lista li { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; padding: 8px 0; border-top: 1px solid var(--linea); }
+.lista li img { width: 64px; height: 64px; border-radius: var(--r); }
+.lista [hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  dialog { transition: opacity .22s ease-out, transform .28s cubic-bezier(.2,.8,.2,1), overlay .28s allow-discrete, display .28s allow-discrete; opacity: 0; transform: translateY(18px); }
+  dialog[open] { opacity: 1; transform: none; }
+  @starting-style { dialog[open] { opacity: 0; transform: translateY(18px); } }
+}
 .lista li small { display: block; color: var(--suave); font-size: .88rem; }
 .lista li button { touch-action: manipulation; font: inherit; font-size: .9rem; background: none; border: 0; text-decoration: underline; text-underline-offset: .18em; color: inherit; cursor: pointer; min-height: 44px; padding: 0 4px; }
-.lista .btn { margin-top: 10px; }
 .vuelo { position: fixed; z-index: 30; pointer-events: none; object-fit: contain; height: auto; }
 @media (prefers-reduced-motion: reduce) { #pb-visor, .cara { transition: none; } }
 
@@ -136,7 +172,14 @@ body > footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-be
   header .ancho { padding-top: 6px; } header .btn { display: none; }
   header nav { order: 3; width: calc(100% + 44px); overflow-x: auto; gap: 20px; white-space: nowrap; scrollbar-width: none; margin: 0 -22px; padding: 0 22px; }
   .dos, .opiniones { grid-template-columns: 1fr; }
-  .prods { grid-template-columns: 1fr 1fr; gap: 26px 14px; }
+  .prods { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
+  .prod h3 { font-size: 1rem; } .prod .ficha, .prod .precio { font-size: .88rem; }
+  .filtros { flex-wrap: nowrap; overflow-x: auto; margin-inline: -22px; padding: 2px 22px; scrollbar-width: none; scroll-snap-type: x proximity; } .filtros .btn { scroll-snap-align: center; }
+  .panel .filtros { margin-inline: 0; padding-inline: 0; }
+  dialog { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 18px 18px 0 0; max-height: 92dvh; padding-bottom: env(safe-area-inset-bottom); }
+  .ficha-in { grid-template-columns: 1fr; } .ficha-in .foto { aspect-ratio: 4/3; } .ficha-in .txt { padding: 20px 22px 22px; }
+  .lista { padding: 22px; } dialog .acciones .btn { flex: 1 1 100%; }
+  .servicios li { flex-direction: column; gap: 2px; } .servicios span { text-align: left; } .packs li { flex-direction: row; gap: 14px; }
   .insta { grid-template-columns: repeat(3, 1fr); }
   .probador { grid-template-columns: 1fr; }
   .escenario { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; row-gap: 4px; }
@@ -147,8 +190,8 @@ body > footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-be
   .barra-movil .btn { min-height: 48px; padding: 8px; }
 }
 
-/* ================= 1 · De barrio ================= */
-[data-estilo="1"] { --fondo:#fff; --tinta:#14323a; --suave:#4d6369; --sup:#e8eff0; --acento:#a8391b; --linea:#cfdadc; --ft:"Young Serif", Georgia, serif; --fc:"Hanken Grotesk", system-ui, sans-serif; --r:6px; --rb:6px; }
+/* ================= 1 · Rosa ================= */
+[data-estilo="1"] { --fondo:#fff; --tinta:#2b1722; --suave:#6a5560; --sup:#fbe6ec; --acento:#a81f55; --linea:#efcdd7; --ft:"Young Serif", Georgia, serif; --fc:"Hanken Grotesk", system-ui, sans-serif; --r:6px; --rb:6px; }
 [data-estilo="1"] h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); }
 [data-estilo="1"] h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
 [data-estilo="1"] .heroe { padding: clamp(28px, 5vw, 60px) 0 0; }
@@ -159,15 +202,15 @@ body > footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-be
 [data-estilo="1"] .tarjeta-local .ancho { display: grid; grid-template-columns: 1.2fr 1.4fr 1fr; gap: 6px 32px; padding-top: 20px; padding-bottom: 20px; }
 [data-estilo="1"] .tarjeta-local small { display: block; color: var(--suave); font-size: .85rem; }
 [data-estilo="1"] .tarjeta-local b { font-weight: 600; }
-[data-estilo="1"] .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 22px; }
+[data-estilo="1"] .cats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 22px; }
 [data-estilo="1"] .cat { text-decoration: none; font-weight: 600; }
 [data-estilo="1"] .cat .foto { aspect-ratio: 1; border-radius: var(--r); overflow: hidden; margin-bottom: 10px; }
 [data-estilo="1"] .prod .foto { border-radius: var(--r); }
-[data-estilo="1"] #servicios { background: var(--sup); } [data-estilo="1"] #servicios .servicios li { border-color: #b9c8cb; }
-[data-estilo="1"] .cierre { background: var(--tinta); color: #fff; } [data-estilo="1"] .cierre .suave { color: #c5d6d9; }
+[data-estilo="1"] #servicios { background: var(--sup); } [data-estilo="1"] #servicios .servicios li { border-color: #e6b3c2; } [data-estilo="1"] .btn.lleno { background: var(--acento); border-color: var(--acento); color: #fff; } [data-estilo="1"] .prod .precio { color: var(--acento); }
+[data-estilo="1"] .cierre { background: var(--tinta); color: #fff; } [data-estilo="1"] .cierre .suave { color: #f1d6de; }
 [data-estilo="1"] .cierre .btn:not(.wa) { border-color: #fff; color: #fff; }
 [data-estilo="1"] .panel .precio { color: var(--acento); }
-@media (max-width: 860px) { [data-estilo="1"] .heroe .ancho, [data-estilo="1"] .tarjeta-local .ancho { grid-template-columns: 1fr; } [data-estilo="1"] .tarjeta-local .ancho { gap: 14px; } [data-estilo="1"] .cats { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 860px) { [data-estilo="1"] .heroe .ancho, [data-estilo="1"] .tarjeta-local .ancho { grid-template-columns: 1fr; } [data-estilo="1"] .tarjeta-local .ancho { gap: 14px; } [data-estilo="1"] .cats { grid-template-columns: repeat(3, 1fr); gap: 14px 10px; font-size: .92rem; } }
 
 /* ================= 2 · Catálogo ================= */
 [data-estilo="2"] { --fondo:#fff; --tinta:#0e0e0e; --suave:#5c5c5c; --sup:#f1f1ef; --acento:#0e0e0e; --linea:#0e0e0e; --ft:"Familjen Grotesk", system-ui, sans-serif; --fc:"Familjen Grotesk", system-ui, sans-serif; --pt:600; --r:0px; --rb:0px; --ancho:1320px; }
@@ -179,11 +222,11 @@ body > footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-be
 [data-estilo="2"] .heroe .cab { display: flex; justify-content: space-between; align-items: end; gap: 20px; padding: 26px 22px 22px; flex-wrap: wrap; }
 [data-estilo="2"] .heroe .cab p { margin: 0; max-width: 40ch; color: var(--suave); }
 [data-estilo="2"] .heroe .foto { height: min(62vh, 620px); min-height: 260px; background: var(--sup); }
-[data-estilo="2"] .heroe .pie { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 22px; font-size: .9rem; border-top: 1px solid var(--linea); }
+[data-estilo="2"] .heroe .pie a { display: inline-flex; align-items: center; min-height: 44px; }
+.pie { display: flex; justify-content: space-between; align-items: center; gap: 4px 12px; flex-wrap: wrap; padding: 6px 22px; font-size: .9rem; border-top: 1px solid var(--linea); }
 [data-estilo="2"] .prods { grid-template-columns: repeat(4, 1fr); gap: 0; margin: 22px -22px 0; border-top: 1px solid var(--linea); }
 [data-estilo="2"] .prod { border-right: 1px solid var(--linea); border-bottom: 1px solid var(--linea); padding-bottom: 14px; }
-[data-estilo="2"] .prod .foto { aspect-ratio: 1; } [data-estilo="2"] .prod .foto img { filter: grayscale(1) contrast(1.05); transition: filter .25s; }
-@media (hover: hover) { [data-estilo="2"] .prod:hover .foto img { filter: none; } }
+[data-estilo="2"] .mas { margin: 0 -22px; padding: 22px; border-bottom: 0; } [data-estilo="2"] #coleccion > .ancho { padding-bottom: 0; } [data-estilo="2"] #coleccion .suave { margin: .3em 0 0; }
 [data-estilo="2"] .prod h3, [data-estilo="2"] .prod .ficha, [data-estilo="2"] .prod .precio { padding: 0 14px; }
 [data-estilo="2"] .prod h3 { font-weight: 600; font-size: 1rem; }
 [data-estilo="2"] .prod .precio { font-weight: 400; }
@@ -221,14 +264,14 @@ body > footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-be
 [data-estilo="3"] .prod .foto { grid-row: span 2; aspect-ratio: 4/3; border-radius: var(--r); }
 [data-estilo="3"] .prod h3 { margin: 0; font-family: var(--ft); font-weight: 400; font-size: 1.45rem; align-self: end; }
 [data-estilo="3"] .prod .ficha { grid-column: 2; align-self: start; margin: 0; }
-[data-estilo="3"] .prod .precio { grid-column: 3; grid-row: 1 / span 2; margin: 0; font-weight: 400; font-size: 1.05rem; }
+[data-estilo="3"] .prod .precio { grid-column: 3; grid-row: 1 / span 2; margin: 0; font-weight: 400; font-size: 1rem; max-width: 15ch; text-align: right; }
 [data-estilo="3"] .dos { grid-template-columns: 1fr; gap: 40px; }
 [data-estilo="3"] .opiniones { grid-template-columns: 1fr; gap: 28px; } [data-estilo="3"] .opinion p { font-family: var(--ft); font-size: 1.6rem; line-height: 1.25; } [data-estilo="3"] .opinion:first-child p { font-size: 2rem; font-style: italic; }
 [data-estilo="3"] .cierre { text-align: center; } [data-estilo="3"] .cierre h2, [data-estilo="3"] .cierre p { margin-inline: auto; } [data-estilo="3"] .cierre .acciones { justify-content: center; }
 [data-estilo="3"] .probador { grid-template-columns: 1fr; gap: 26px; } [data-estilo="3"] .escena { aspect-ratio: 16/10; --escena: #f8f9f5; border: 1px solid var(--tinta); }
 [data-estilo="3"] .panel { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 44px; align-items: start; } [data-estilo="3"] .panel h3 { font-size: 2rem; } [data-estilo="3"] .panel .precio { font-weight: 400; }
 @media (max-width: 860px) { [data-estilo="3"] .escena { aspect-ratio: 1; } [data-estilo="3"] .panel { grid-template-columns: 1fr; } }
-@media (max-width: 560px) { [data-estilo="3"] .prod { grid-template-columns: 84px 1fr; } [data-estilo="3"] .prod .foto { grid-row: span 3; } [data-estilo="3"] .prod .precio { grid-column: 2; grid-row: auto; } [data-estilo="3"] .heroe .foto { aspect-ratio: 4/3; } }
+@media (max-width: 560px) { [data-estilo="3"] .prod { grid-template-columns: 84px 1fr; } [data-estilo="3"] .prod .foto { grid-row: span 3; } [data-estilo="3"] .prod .precio { grid-column: 2; grid-row: auto; max-width: none; text-align: left; } [data-estilo="3"] .heroe .foto { aspect-ratio: 4/3; } }
 
 /* ================= 4 · Color ================= */
 [data-estilo="4"] { --fondo:#fff; --tinta:#18123a; --suave:#4a4666; --sup:#f1efff; --acento:#2f49e0; --linea:#18123a; --ft:"Bricolage Grotesque", system-ui, sans-serif; --fc:"Bricolage Grotesque", system-ui, sans-serif; --pt:800; --r:22px; --rb:999px; --amarillo:#ffd84d; --rosa:#ffc2d4; }
@@ -243,16 +286,16 @@ body > footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-be
 [data-estilo="4"] .gafas .lente { flex: 1 1 0; max-width: 250px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 10px solid var(--tinta); background: var(--rosa); }
 [data-estilo="4"] .gafas .puente { flex: 0 0 9%; height: 26px; border-top: 10px solid var(--tinta); border-radius: 50% 50% 0 0 / 100% 100% 0 0; margin: 0 -3px; transform: translateY(-14px); }
 [data-estilo="4"] .btn { border-width: 2px; font-weight: 600; } [data-estilo="4"] .btn.lleno { background: var(--tinta); color: #fff; }
-[data-estilo="4"] .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 24px; }
+[data-estilo="4"] .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
 [data-estilo="4"] .cat { text-decoration: none; font-weight: 600; font-size: 1.1rem; border-radius: var(--r); padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 14px; }
-[data-estilo="4"] .cat:nth-child(1) { background: var(--rosa); } [data-estilo="4"] .cat:nth-child(2) { background: var(--amarillo); } [data-estilo="4"] .cat:nth-child(3) { background: #bfe6ff; } [data-estilo="4"] .cat:nth-child(4) { background: #c8f0cf; }
+[data-estilo="4"] .cat:nth-child(1) { background: var(--rosa); } [data-estilo="4"] .cat:nth-child(2) { background: var(--amarillo); } [data-estilo="4"] .cat:nth-child(3) { background: #bfe6ff; } [data-estilo="4"] .cat:nth-child(4) { background: #c8f0cf; } [data-estilo="4"] .cat:nth-child(5) { background: #ffe0c2; } [data-estilo="4"] .cat:nth-child(6) { background: #e2d8ff; }
 [data-estilo="4"] .cat .foto { aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
 @media (hover: hover) { [data-estilo="4"] .cat .foto { transition: transform .25s cubic-bezier(.2,.8,.2,1); } [data-estilo="4"] .cat:hover .foto { transform: rotate(-4deg) scale(1.03); } }
 [data-estilo="4"] #coleccion { background: var(--acento); color: #fff; } [data-estilo="4"] #coleccion .suave, [data-estilo="4"] #coleccion .ficha { color: #dfe4ff; }
 [data-estilo="4"] .prods { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 22px 18px; margin: 26px -22px 0; scrollbar-color: #fff transparent; scrollbar-width: thin; }
-[data-estilo="4"] .prod { flex: 0 0 min(78%, 300px); scroll-snap-align: start; background: #fff; color: var(--tinta); border-radius: var(--r); padding: 10px 10px 18px; }
+[data-estilo="4"] .prod { flex: 0 0 min(64%, 260px); scroll-snap-align: start; background: #fff; color: var(--tinta); border-radius: var(--r); padding: 10px 10px 18px; }
 [data-estilo="4"] .prod .foto { border-radius: 14px; } [data-estilo="4"] .prod h3, [data-estilo="4"] .prod p { padding: 0 8px; } [data-estilo="4"] #coleccion .prod .ficha { color: var(--suave); }
-[data-estilo="4"] .prod .precio { font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; }
+[data-estilo="4"] .prod .precio { font-size: 1.05rem; font-weight: 800; letter-spacing: -.01em; } [data-estilo="4"] .prod .abre { border-radius: var(--r); } [data-estilo="4"] #coleccion .btn { border-color: #fff; color: #fff; } [data-estilo="4"] #coleccion .btn[aria-pressed="true"] { background: #fff; color: var(--tinta); } [data-estilo="4"] #packs { background: var(--amarillo); } [data-estilo="4"] #packs .servicios li { border-color: var(--tinta); } [data-estilo="4"] .packs strong { font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; }
 [data-estilo="4"] .promesas { background: var(--rosa); } [data-estilo="4"] .promesas ul { display: grid; gap: 6px; }
 [data-estilo="4"] .promesas li { font-family: var(--ft); font-weight: 800; font-size: clamp(1.6rem, 4.6vw, 3.1rem); letter-spacing: -.03em; line-height: 1.08; }
 [data-estilo="4"] .promesas li small { display: block; font-size: 1rem; font-weight: 400; letter-spacing: 0; margin: .3em 0 .9em; }
@@ -266,18 +309,44 @@ body > footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-be
 </style>
 </head>
 <body>
-<div class="aviso-maqueta" id="estilos"><span>Maqueta con datos de ejemplo · Estilo:</span></div>
+<div class="aviso-maqueta" id="estilos"><span>Maqueta · precios de referencia, por confirmar · Estilo:</span></div>
 
 <header><div class="ancho">
   <a class="marca" href="#" data-d="nombre">Óptica Ejemplo</a>
-  <nav aria-label="Principal"><a href="#coleccion">Marcos</a><a href="#probador">Probador</a><a href="#servicios">Servicios</a><a href="#pagos">Convenios y pagos</a><a href="#local">Cómo llegar</a></nav>
-  <a class="btn lleno" href="#agenda">Pedir hora</a>
+  <nav aria-label="Principal"><a href="#coleccion">Modelos</a><a href="#probador">Probador</a><a href="#visita">Cómo comprar</a><a href="#packs">Packs</a><a href="#servicios">Cristales</a><a href="#local">Cómo llegar</a></nav>
+  <button class="btn lleno ver-lista" type="button">Mi lista</button>
 </div></header>
 
 <main id="pagina"></main>
 
-<footer><div class="ancho"><div><b data-d="nombre">Óptica Ejemplo</b> · <span data-d="direccion">Av. Ejemplo 1234, local 5</span>, <span data-d="comuna">Providencia</span></div><div>Maqueta de demostración: textos, precios y opiniones son ejemplos.</div></div></footer>
-<div class="barra-movil"><a class="btn wa" data-wa href="#">WhatsApp</a><a class="btn" href="#local">Cómo llegar</a></div>
+<footer><div class="ancho"><div><b data-d="nombre">Óptica Ejemplo</b> · <span data-d="direccion">Av. Ejemplo 1234, local 5</span>, <span data-d="comuna">Providencia</span></div><div>Maqueta de demostración: las fotos de los marcos son reales; los textos y las opiniones son ejemplos y los precios están por confirmar.</div></div></footer>
+<div class="barra-movil"><a class="btn wa" data-wa href="#">WhatsApp</a><button class="btn ver-lista" type="button">Mi lista</button></div>
+
+<dialog id="ficha" aria-labelledby="ficha-t"><div class="ficha-in">
+  <div class="foto"><img src="fotos/amb-1.webp" alt="" width="640" height="640"></div>
+  <div class="txt"><h3 id="ficha-t"></h3><p class="ficha"></p><p class="precio num"></p>
+    <p class="suave">Mándanos tu receta y te cotizamos este modelo con el cristal que necesites.</p>
+    <div class="acciones"><a class="btn wa" id="ficha-wa" href="#" target="_blank" rel="noopener">Cotizar por WhatsApp</a><button class="btn" type="button" id="ficha-sumar"></button></div></div>
+  <button class="cerrar" type="button" data-cierra aria-label="Cerrar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div></dialog>
+<dialog id="selfie" aria-labelledby="sf-t" data-paso="camara"><div class="sf-in">
+  <h3 id="sf-t">Pruébatelos con tu foto</h3>
+  <p class="suave" id="sf-texto"></p>
+  <div class="sf-zona" id="sf-zona"><video playsinline muted></video><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" draggable="false">
+    <svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path fill="rgba(20,10,16,.55)" fill-rule="evenodd" d="M0 0H400V500H0ZM200 60C262 60 312 122 312 215S262 372 200 372 88 308 88 215 138 60 200 60Z"/><path fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="9 7" d="M200 60C262 60 312 122 312 215S262 372 200 372 88 308 88 215 138 60 200 60Z"/><g fill="none" stroke="#fff" stroke-width="2"><circle cx="152" cy="210" r="13"/><circle cx="248" cy="210" r="13"/><path d="M135 210h-14M279 210h-14" stroke-linecap="round"/></g></svg></div>
+  <p class="sf-aviso" id="sf-aviso" role="status"></p>
+  <label class="sf-zoom">Zoom <input type="range" id="sf-zoom" min="1" max="3" step="0.01" value="1"></label>
+  <div class="acciones"><button class="btn lleno sf-camara" type="button" id="sf-toma">Tomar la foto</button><button class="btn lleno sf-ajuste" type="button" id="sf-usar">Usar esta foto</button><button class="btn sf-ajuste" type="button" id="sf-otra">Tomar otra</button><label class="btn sf-sube">Subir una foto<input type="file" id="sf-archivo" accept="image/*" hidden></label></div>
+  <p class="sf-nota">La foto se queda en tu teléfono: no se sube a ninguna parte ni se guarda.</p>
+  <button class="cerrar" type="button" data-cierra aria-label="Cerrar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div></dialog>
+<dialog id="lista-dlg" aria-labelledby="lista-t"><div class="lista">
+  <h3 id="lista-t">Mi lista para cotizar</h3>
+  <p class="suave vacia">Todavía no sumas ningún modelo. Toca uno en el catálogo y elige «Sumar a mi lista».</p>
+  <ul></ul>
+  <div class="acciones"><a class="btn wa" id="lista-wa" href="#" target="_blank" rel="noopener">Enviar la lista por WhatsApp</a><button class="btn" type="button" data-cierra>Seguir mirando</button></div>
+  <button class="cerrar" type="button" data-cierra aria-label="Cerrar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div></dialog>
 
 <script src="../js/config.js"></script>
 <script>
@@ -289,41 +358,50 @@ const D = Object.fromEntries(Object.entries(d).map(([k, v]) => [k, esc(v)]));
 const foto = (n, alt, lazy = true) => `<img src="fotos/${n}.jpg" alt="${alt}"${lazy ? ' loading="lazy"' : ""}>`;
 const peso = n => "$" + n.toLocaleString("es-CL");
 
-const PRODUCTOS = [
-  ["Rectangular de acetato negro", "Acetato · 53□17-140", "optico", 45000],
-  ["Redondo negro, aro fino", "Acetato · 49□20-145", "optico", 52000],
-  ["Combinado de ceja marcada", "Acetato y metal · 51□21-145", "optico", 48500],
-  ["De sol, lente oscuro", "Filtro UV400 · 55□18-140", "sol", 39900],
-  ["Redondo carey", "Acetato · 48□21-140", "optico", 38000],
-  ["Cuadrado de acetato grueso", "Acetato · 52□18-140", "optico", 44000]
+/* Catálogo: fotos reales de los marcos, en fotos/cat/<clave>-NN.webp. c = cuántas hay de cada categoría */
+const DESDE = 29990;
+const CATS = [
+  { k: "mujer", n: "Mujer", l: "Óptico mujer", pre: "M", c: 53, precio: DESDE },
+  { k: "hombre", n: "Caballeros", l: "Óptico caballero", pre: "H", c: 43, precio: DESDE },
+  { k: "clip-m", n: "Clip on mujer", l: "Clip on de 1 mica, mujer", pre: "CM", c: 41 },
+  { k: "clip-h", n: "Clip on caballeros", l: "Clip on de 1 mica, caballero", pre: "CH", c: 24 },
+  { k: "clip-5", n: "Clip on 5 micas", l: "Clip on con 5 micas", pre: "C5", c: 20 },
+  { k: "deporte", n: "Deportivos", l: "Deportivo con lente espejado", pre: "D", c: 21 }
 ];
-const CATS = [["Lentes ópticos", "cat-opticos", "Mujer con lentes ópticos redondos"], ["Lentes de sol", "cat-sol", "Mujer con lentes de sol"], ["Para leer y para pantallas", "cat-lectura", "Mujer con lentes trabajando en un computador"], ["Marcos de diseño", "cat-diseno", "Marco negro junto a una cámara y un reloj"]];
+const dos = n => String(n).padStart(2, "0");
+const POR_CAT = CATS.map(c => Array.from({ length: c.c }, (_, n) => ({ id: c.pre + "-" + dos(n + 1), k: c.k, l: c.l, f: `fotos/cat/${c.k}-${dos(n + 1)}.webp`, precio: c.precio })));
+/* En "Todos" se mezclan las categorías para que la primera pantalla muestre de todo */
+const MODELOS = Array.from({ length: Math.max(...CATS.map(c => c.c)) }, (_, n) => POR_CAT.map(l => l[n]).filter(Boolean)).flat();
+const modelo = id => MODELOS.find(m => m.id === id);
+const precioTxt = m => m.precio ? `Desde ${peso(m.precio)} con cristales` : "Cotiza con tu receta";
+const PACKS = [["2 lentes clásicos", "Con antirreflejo y filtro UV", 54990], ["2 lentes clip on", "Con antirreflejo y filtro UV", 74990], ["1 lente clásico y 1 clip on", "Con antirreflejo y filtro UV", 69990]];
 const OPINIONES = [
-  ["Se me soltó una patilla y me la arreglaron al tiro, sin cobrarme. Así da gusto volver.", "Patricia S.", "5 de 5 · hace 2 semanas"],
-  ["Buenos lentes y buena atención. Se demoraron dos días más de lo que me dijeron, pero me avisaron antes.", "Rodrigo P.", "4 de 5 · hace 3 meses"],
-  ["Llevé a mi mamá por sus multifocales. Le explicaron todo dos veces, sin apurarla.", "Carolina M.", "5 de 5 · hace 5 meses"]
+  ["Mandé la receta por WhatsApp un lunes y me cotizaron al tiro. Llegaron bien embalados a Temuco.", "Patricia S.", "5 de 5 · hace 2 semanas"],
+  ["Buenos lentes y buena atención. El envío se demoró un día más de lo que me dijeron, pero me avisaron antes.", "Rodrigo P.", "4 de 5 · hace 3 meses"],
+  ["Compré los clip on para manejar. Me dieron la boleta y la Isapre me reembolsó sin problema.", "Carolina M.", "5 de 5 · hace 5 meses"]
 ];
 
-/* Marcos del probador: foto recortada (f), alto dividido por ancho (r) y centro de cada lente dentro de la foto (o: x1, y1, x2, y2 de 0 a 1) */
+/* Marcos del probador: foto recortada (f), referencia en el catálogo (ref), alto dividido por ancho (r) y centro de cada lente dentro de la foto (o: x1, y1, x2, y2 de 0 a 1) */
 const MARCOS = [
-  { f: "marco-1", n: "Cuadrado de acetato negro", d: "Acetato · Negro brillante · 52□18-140", p: 45000, r: .372, o: [.265, .5, .775, .55] },
-  { f: "marco-2", n: "Negro degradado a cristal", d: "Acetato · Negro y transparente · 50□19-145", p: 52000, r: .3562, o: [.26, .5, .74, .5] },
-  { f: "marco-3", n: "Ovalado negro y violeta", d: "Acetato · Negro con interior violeta · 51□17-140", p: 48500, r: .455, o: [.2, .36, .74, .7] },
-  { f: "marco-4", n: "De sol, lente azul degradado", d: "Filtro UV400 · Azul · 56□17-140", p: 39900, r: .419, o: [.24, .5, .76, .5] },
-  { f: "marco-5", n: "De sol redondo, lente rosado", d: "Metal · Filtro UV400 · 50□21-145", p: 42000, r: .388, o: [.25, .5, .75, .5] },
-  { f: "marco-6", n: "De sol redondo, lente espejo", d: "Metal dorado · Filtro UV400 · 51□20-140", p: 44000, r: .395, o: [.24, .5, .76, .5] }
+  { f: "pb-mujer-20", ref: "M-20", n: "Redondo verde transparente", r: .3867, rm: .3911, o: [.244, .462, .738, .516], h: [0, .134, 1, .237], c: "#728956" },
+  { f: "pb-mujer-16", ref: "M-16", n: "Redondo negro, puente dorado", r: .3744, rm: .4178, o: [.239, .513, .766, .483], h: [0, .266, 1, .22], c: "#141414" },
+  { f: "pb-mujer-17", ref: "M-17", n: "Mariposa carey oscuro", r: .3633, rm: .3867, o: [.247, .513, .761, .463], h: [0, .24, 1, .162], c: "#15110f" },
+  { f: "pb-mujer-21", ref: "M-21", n: "Burdeo degradado", r: .3633, rm: .4033, o: [.232, .47, .756, .509], h: [0, .151, 1, .168], c: "#3a1014" },
+  { f: "pb-hombre-07", ref: "H-07", n: "Doble puente azul noche", r: .3833, rm: .4078, o: [.236, .462, .766, .505], h: [0, .245, 1, .321], c: "#1a1d28" }
 ];
-/* Retratos del probador: posición de los ojos y la nariz dentro de la foto (0 a 1) */
+/* Retratos de frente. od/oi: ojos; sien: bordes de la cara a la altura de los ojos; oreja: donde la patilla se pierde */
 const CARAS = [
-  { od: [.3436, .3556], oi: [.6564, .3389], nariz: [.4751, .4917] },
-  { od: [.3807, .41], oi: [.6193, .43], nariz: [.4906, .5265] },
-  { od: [.3479, .3779], oi: [.6521, .3536], nariz: [.4985, .507] }
+  { f: "fotos/cara-2.jpg", od: [.3825, .4193], oi: [.6175, .4207], sien: [.215, .78], oreja: [[.212, .405], [.785, .405]] },
+  { f: "fotos/cara-3.jpg", od: [.3829, .428], oi: [.6171, .412], sien: [.285, .73], oreja: [[.283, .415], [.732, .4]] },
+  { f: "fotos/cara-4.jpg", od: [.3825, .3584], oi: [.6175, .3608], sien: [.215, .76], oreja: [[.213, .35], [.762, .352]] }
 ];
+/* La foto propia se encuadra con la misma guía, así que los ojos y la cara quedan en un lugar conocido */
+const GUIA = { od: [.38, .42], oi: [.62, .42], sien: [.22, .78], oreja: [[.217, .41], [.783, .41]] };
 const ESTILOS = {
-  1: { n: "De barrio", orden: ["heroe", "busca", "probador", "servicios", "coleccion", "visita", "opiniones", "local", "insta", "cierre"] },
-  2: { n: "Catálogo", orden: ["heroe", "probador", "coleccion", "servicios", "visita", "opiniones", "local", "cierre"] },
-  3: { n: "Gabinete", orden: ["heroe", "visita", "probador", "coleccion", "servicios", "opiniones", "local", "cierre"] },
-  4: { n: "Color", orden: ["heroe", "probador", "busca", "coleccion", "promesas", "opiniones", "visita", "servicios", "insta", "local", "cierre"] }
+  1: { n: "Rosa", orden: ["heroe", "busca", "coleccion", "probador", "visita", "packs", "servicios", "opiniones", "insta", "local", "cierre"] },
+  2: { n: "Catálogo", orden: ["heroe", "coleccion", "probador", "packs", "visita", "servicios", "opiniones", "local", "cierre"] },
+  3: { n: "Gabinete", orden: ["heroe", "visita", "probador", "coleccion", "packs", "servicios", "opiniones", "local", "cierre"] },
+  4: { n: "Color", orden: ["heroe", "busca", "coleccion", "probador", "packs", "promesas", "visita", "servicios", "opiniones", "insta", "local", "cierre"] }
 };
 const q = new URLSearchParams(location.search), est = ESTILOS[q.get("estilo")] ? q.get("estilo") : "1";
 document.body.dataset.estilo = est;
@@ -331,85 +409,94 @@ if (q.get("vista") === "mini") document.body.classList.add("mini");
 
 const HEROE = {
   1: () => `<div class="heroe"><div class="ancho"><div>
-      <h1>Te ayudamos a elegir tus lentes, con calma</h1>
-      <p class="bajada">Revisamos tu vista en el local y te mostramos qué cristales te convienen, con el precio de cada uno antes de que elijas.</p>
-      <div class="acciones"><a class="btn lleno" href="#agenda">Pedir hora</a><a class="btn" href="#coleccion">Ver marcos</a></div></div>
+      <h1>Tus lentes con receta, en el local o a tu casa</h1>
+      <p class="bajada">Elige tu marco, mándanos la receta por WhatsApp y te cotizamos. Los retiras en ${D.comuna} o te los enviamos a cualquier parte de Chile.</p>
+      <div class="acciones"><a class="btn lleno" href="#coleccion">Ver los ${MODELOS.length} modelos</a><a class="btn wa" data-wa href="#">Cotizar por WhatsApp</a></div></div>
       <div class="foto">${foto("heroe-1", "Mujer con lentes leyendo", false)}</div></div>
     <div class="tarjeta-local"><div class="ancho">
       <div><small>Estamos en</small><b>${D.direccion}, ${D.comuna}</b></div>
       <div><small>Horario</small><b>${D.horario}</b></div>
-      <div><small>WhatsApp</small><b class="num">${D.whatsapp}</b></div></div></div></div>`,
-  2: () => `<div class="heroe"><div class="ancho cab"><h1>Lentes ópticos y de sol en ${D.comuna}</h1><p>${PRODUCTOS.length} marcos en esta página y varios más en el local. Todos con su medida y su precio.</p></div>
+      <div><small>Envíos</small><b>A todo Chile, o retiro en el local</b></div></div></div></div>`,
+  2: () => `<div class="heroe"><div class="ancho cab"><h1>Marcos ópticos, clip on y deportivos</h1><p>${MODELOS.length} modelos en esta página, con fotos tomadas en el local. Con cristales formulados desde ${peso(DESDE)}.</p></div>
       <div class="foto">${foto("heroe-2", "Marco negro sobre fondo blanco", false)}</div>
-      <div class="ancho pie"><span>${D.direccion}</span><span>${D.horario}</span><a href="#agenda">Pedir hora</a></div></div>`,
+      <div class="ancho pie"><span>${D.direccion}, ${D.comuna}</span><span>Envíos a todo Chile</span><a data-wa href="#">Cotizar por WhatsApp</a></div></div>`,
   3: () => `<div class="heroe"><div class="ancho">
-      <h1>Marcos elegidos <em>uno por uno</em>. Atención con hora.</h1>
-      <p class="bajada">Una hora para ti: revisamos tu vista, te pruebas lo que quieras y te explicamos los cristales sin apuro. En ${D.comuna}.</p>
-      <div class="acciones"><a class="btn lleno" href="#agenda">Reservar una hora</a><a class="btn" href="#coleccion">Ver los marcos</a></div></div>
+      <h1>Marcos elegidos <em>uno por uno</em>. Cotiza con tu receta.</h1>
+      <p class="bajada">Nos mandas la receta, eliges el marco y te decimos cuánto sale con cada cristal. Retiro en ${D.comuna} o envío a todo Chile.</p>
+      <div class="acciones"><a class="btn lleno" data-wa href="#">Enviar mi receta</a><a class="btn" href="#coleccion">Ver los marcos</a></div></div>
       <div class="foto">${foto("heroe-3", "Lentes de metal sobre una mesa", false)}</div></div>`,
   4: () => `<div class="heroe"><div class="ancho"><div>
-      <h1>Lentes desde ${peso(Math.min(...PRODUCTOS.map(p => p[3])))}, con el precio a la vista</h1>
-      <p class="bajada">Para grandes y para chicos. Te pruebas los que quieras y te decimos cuánto sale todo antes de que elijas.</p>
-      <div class="acciones"><a class="btn lleno" href="#coleccion">Ver marcos</a><a class="btn" href="#agenda">Pedir hora</a></div></div>
+      <h1>Lentes con cristales desde ${peso(DESDE)}</h1>
+      <p class="bajada">Ópticos, clip on y deportivos. Elige el tuyo, manda tu receta y te llega a la casa.</p>
+      <div class="acciones"><a class="btn lleno" href="#coleccion">Ver modelos</a><a class="btn" href="#packs">Ver packs</a></div></div>
       <div class="gafas" aria-hidden="true"><div class="lente">${foto("cat-sol", "", false)}</div><div class="puente"></div><div class="lente">${foto("heroe-4", "", false)}</div></div></div></div>`
 };
 
 const S = {
   heroe: () => HEROE[est](),
   busca: () => `<section id="busca"><div class="ancho"><h2>¿Qué andas buscando?</h2>
-    <div class="cats">${CATS.map(c => `<a class="cat" href="#coleccion"><div class="foto">${foto(c[1], c[2])}</div>${c[0]}</a>`).join("")}</div></div></section>`,
-  probador: () => `<section id="probador"><div class="ancho"><h2>${{ 1: "Míralos de cerca antes de venir", 2: "Probador", 3: "Cada marco, de cerca", 4: "Míralos, pruébatelos, elige" }[est]}</h2>
-    <p class="suave">Son fotos de los marcos, no dibujos: míralos de cerca y míralos puestos. Después te los pruebas de verdad en el local.</p>
+    <div class="cats">${CATS.map((c, n) => `<a class="cat" href="#coleccion" data-ir="${c.k}"><div class="foto"><img src="fotos/cat/${c.k}-${["02", "06", "05", "06", "03", "05"][n]}.webp" alt="" loading="lazy" width="800" height="600"></div>${c.n}</a>`).join("")}</div></div></section>`,
+  probador: () => `<section id="probador"><div class="ancho"><h2>${{ 1: "Míralos de cerca y puestos", 2: "Probador", 3: "Cada marco, de cerca", 4: "Míralos, pruébatelos, elige" }[est]}</h2>
+    <p class="suave">Son fotos de nuestros marcos, no dibujos. Inclínalos, míralos puestos y suma a tu lista los que te gusten.</p>
     <div class="probador"><div class="escenario">
       <div class="escena" id="pb-escena" data-modo="marco">
-        <div class="cara"><img id="pb-cara" src="fotos/cara-1.jpg" alt="" loading="lazy"></div>
+        <div class="cara"><img id="pb-cara" src="fotos/cara-2.jpg" alt="" loading="lazy"></div>
+        <svg id="pb-patas" aria-hidden="true"><defs><linearGradient id="pb-g0" gradientUnits="userSpaceOnUse"></linearGradient><linearGradient id="pb-g1" gradientUnits="userSpaceOnUse"></linearGradient><filter id="pb-som" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="2.2"/></filter></defs><path class="som"/><path class="som"/><path/><path/></svg>
         <div id="pb-visor"><img id="pb-foto" alt="" draggable="false"></div>
         <p class="pista" id="pb-pista"></p></div>
       <button class="lado ant" id="pb-ant" type="button"><img alt=""></button><p class="cuenta num" id="pb-cuenta"></p><button class="lado sig" id="pb-sig" type="button"><img alt=""></button></div>
     <div class="panel"><div>
         <h3 id="pb-nombre" aria-live="polite"></h3><p class="ficha num" id="pb-medidas"></p><p class="precio num" id="pb-precio"></p></div>
       <div><div class="filtros" role="group" aria-label="Cómo verlo"><button class="btn" type="button" data-modo="marco" aria-pressed="true">Solo el marco</button><button class="btn" type="button" data-modo="puesto" aria-pressed="false">Puesto</button></div>
-        <div class="caras" id="pb-caras" role="group" aria-label="Elegir el retrato" hidden>${CARAS.map((c, n) => `<button type="button" data-cara="${n}" aria-pressed="${n === 0}" aria-label="Retrato ${n + 1}"><img src="fotos/cara-${n + 1}.jpg" alt="" loading="lazy"></button>`).join("")}</div>
-        <div class="acciones"><button class="btn lleno" type="button" id="pb-sumar"></button></div>
-        <div class="lista" id="pb-lista" hidden><h4>Para probarme en el local</h4><ul></ul><a class="btn wa" id="pb-wa" href="#" target="_blank" rel="noopener">Enviar la lista por WhatsApp</a></div></div></div>
+        <div class="caras" id="pb-caras" role="group" aria-label="Elegir el retrato" hidden></div>
+        <div class="acciones"><button class="btn lleno" type="button" id="pb-sumar"></button><a class="btn wa" id="pb-cotiza" href="#" target="_blank" rel="noopener">Cotizar este</a></div></div></div>
     </div></div></section>`,
-  coleccion: () => `<section id="coleccion"><div class="ancho"><h2>${est === "2" ? "Marcos" : "Los que más se llevan"}</h2>
-    ${est === "2" ? `<div class="filtros" role="group" aria-label="Filtrar marcos">${[["todos", "Todos"], ["optico", "Ópticos"], ["sol", "De sol"]].map((f, n) => `<button class="btn" data-filtro="${f[0]}" aria-pressed="${n === 0}">${f[1]}</button>`).join("")}</div>` : `<p class="suave">Precio del marco, con IVA. Los cristales se cotizan según tu receta.</p>`}
-    <div class="prods">${PRODUCTOS.map((p, n) => `<article class="prod" data-tipo="${p[2]}"><div class="foto">${foto("prod-" + (n + 1), p[0])}</div><h3>${p[0]}</h3><p class="ficha num">${p[1]}</p><p class="precio num">${peso(p[3])}</p></article>`).join("")}</div></div></section>`,
-  visita: () => `<section id="visita"><div class="ancho ${est === "2" ? "dos" : ""}"><h2>Cómo es venir a la óptica</h2>
+  coleccion: () => `<section id="coleccion"><div class="ancho"><h2>${est === "2" ? "Modelos" : "Todos los modelos"}</h2>
+    <p class="suave">Toca un modelo para verlo en grande y cotizarlo. El precio final depende de tu receta y del cristal que elijas.</p>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar modelos"><button class="btn" type="button" data-filtro="todos" aria-pressed="true">Todos</button>${CATS.map(c => `<button class="btn" type="button" data-filtro="${c.k}" aria-pressed="false">${c.n}</button>`).join("")}</div>
+    <p class="cuantos num suave" id="cuantos" aria-live="polite"></p>
+    <div class="prods" id="prods"></div>
+    <div class="mas"><button class="btn" type="button" id="ver-mas"></button></div></div></section>`,
+  visita: () => `<section id="visita"><div class="ancho ${est === "2" ? "dos" : ""}"><h2>Cómo comprar</h2>
     <div><ol class="pasos">
-      <li><div><h3>Vienes con tu receta o te revisamos acá</h3><p>Sirve la receta vigente de tu oftalmólogo o tecnólogo médico. Si no tienes, pide hora para la evaluación visual.</p></div></li>
-      <li><div><h3>Te pruebas los marcos que quieras</h3><p>Te decimos cuánto sale cada cristal antes de que elijas.</p></div></li>
-      <li><div><h3>Te avisamos por WhatsApp</h3><p>En general a los 5 días hábiles. Al retirarlos te los dejamos ajustados.</p></div></li></ol>
-    ${est === "3" ? `<figure class="receta"><table><thead><tr><th></th><th>Esfera</th><th>Cilindro</th><th>Eje</th></tr></thead><tbody><tr><td>Ojo derecho (OD)</td><td>−1,25</td><td>−0,50</td><td>180°</td></tr><tr><td>Ojo izquierdo (OI)</td><td>−1,00</td><td>−0,75</td><td>175°</td></tr></tbody></table><figcaption>Así viene una receta. Si no entiendes la tuya, tráela y te la explicamos.</figcaption></figure>` : ""}</div></div></section>`,
-  servicios: () => `<section id="servicios"><div class="ancho dos"><div><h2>Lo que hacemos en el local</h2>
+      <li><div><h3>Elige tu modelo</h3><p>Súmalo a tu lista acá en el sitio o sácale un pantallazo al que te guste.</p></div></li>
+      <li><div><h3>Mándanos tu receta por WhatsApp</h3><p>Basta una foto. Sirve la receta vigente de tu oftalmólogo o tecnólogo médico.</p></div></li>
+      <li><div><h3>Te cotizamos marco y cristales</h3><p>Con el precio de cada opción de cristal, para que elijas con calma.</p></div></li>
+      <li><div><h3>Pagas y los recibes</h3><p>Con link de pago o transferencia. Te los enviamos a cualquier región o los retiras en el local.</p></div></li></ol>
+    ${est === "3" ? `<figure class="receta"><table><thead><tr><th></th><th>Esfera</th><th>Cilindro</th><th>Eje</th></tr></thead><tbody><tr><td>Ojo derecho (OD)</td><td>−1,25</td><td>−0,50</td><td>180°</td></tr><tr><td>Ojo izquierdo (OI)</td><td>−1,00</td><td>−0,75</td><td>175°</td></tr></tbody></table><figcaption>Así viene una receta. Si no entiendes la tuya, mándala igual y te la explicamos.</figcaption></figure>` : ""}</div></div></section>`,
+  packs: () => `<section id="packs"><div class="ancho ${est === "2" ? "dos" : ""}"><h2>${est === "4" ? "Packs para llevar dos" : "Packs"}</h2>
+    <div><ul class="servicios packs">${PACKS.map(p => `<li><div><b>${p[0]}</b><small>${p[1]}</small></div><strong class="num">${peso(p[2])}</strong></li>`).join("")}</ul>
+    <p class="suave nota-pack">Los aviadores ópticos parten en ${peso(34990)}. Graduaciones altas y multifocales se cotizan aparte.</p></div></div></section>`,
+  servicios: () => `<section id="servicios"><div class="ancho dos"><div><h2>Cristales y tratamientos</h2>
     <ul class="servicios">
-      <li><b>Evaluación visual</b><span>30 minutos, con hora</span></li>
-      <li><b>Lentes ópticos y multifocales</b><span>Monofocales, bifocales, progresivos</span></li>
-      <li><b>Lentes de sol, con o sin receta</b><span>Filtro UV400</span></li>
-      <li><b>Lentes de contacto</b><span>Adaptación y reposición</span></li>
-      <li><b>Reparaciones</b><span>Plaquetas, tornillos, soldaduras</span></li></ul></div>
-    <div class="pagos" id="pagos"><h3>Convenios</h3><p class="suave">Isapres, seguros complementarios y cajas de compensación. Te entregamos la boleta y el detalle para tu reembolso.</p>
-      <h3>Medios de pago</h3><p class="suave">Débito, transferencia, efectivo y crédito hasta en 6 cuotas sin interés.</p>
-      <h3>Ajustes</h3><p class="suave">Gratis, las veces que haga falta. Pasa sin hora.</p></div></div></section>`,
+      <li><b>Monofocales</b><span>Para ver de lejos o de cerca</span></li>
+      <li><b>Bifocales y multifocales</b><span>Lejos y cerca en un mismo lente</span></li>
+      <li><b>Antirreflejo y filtro UV</b><span>Menos brillos al manejar de noche</span></li>
+      <li><b>Filtro azul</b><span>Para las horas de pantalla</span></li>
+      <li><b>Fotocromáticos</b><span>Gris, café, rosa o violeta</span></li>
+      <li><b>De sol polarizados</b><span>Con o sin receta</span></li></ul></div>
+    <div class="pagos" id="pagos"><h3>Boleta para reembolso</h3><p class="suave">Te entregamos la boleta con el detalle para que la presentes en tu Isapre o seguro complementario.</p>
+      <h3>Medios de pago</h3><p class="suave">Link de pago con débito o crédito, transferencia y efectivo en el local.</p>
+      <h3>Envíos</h3><p class="suave">A todo Santiago y a regiones. Si prefieres, los retiras en el local.</p></div></div></section>`,
   promesas: () => `<section class="promesas"><div class="ancho"><ul>
-      <li>Hasta 6 cuotas sin interés<small>Con tarjeta de crédito.</small></li>
-      <li>Listos en 5 días hábiles<small>Te avisamos por WhatsApp.</small></li>
-      <li>Ajustes gratis<small>Las veces que haga falta, sin hora.</small></li></ul></div></section>`,
+      <li>Envíos a todo Chile<small>O retiro en el local, como te acomode.</small></li>
+      <li>Boleta para tu reembolso<small>Sirve para Isapre y seguro complementario.</small></li>
+      <li>Cotiza por WhatsApp<small>Mandas la foto de tu receta y te respondemos en horario de atención.</small></li></ul></div></section>`,
   opiniones: () => `<section id="opiniones"><div class="ancho"><h2>${est === "2" ? "Opiniones en Google" : "Lo que dicen en Google"}</h2>
     <div class="opiniones">${OPINIONES.map(o => `<blockquote class="opinion" style="margin:0"><p>${o[0]}</p><footer>${o[1]} · ${o[2]}</footer></blockquote>`).join("")}</div></div></section>`,
   insta: () => `<section id="instagram"><div class="ancho"><h2>En Instagram: <a href="#">@${D.usuario}</a></h2>
-    <div class="insta">${["Lentes sobre un escritorio", "Lentes de sol redondos", "Clienta mostrando un marco", "Lentes en su estuche", "Lentes de sol junto a un teclado", "Lentes sobre un libro"].map((a, n) => `<div>${foto("insta-" + (n + 1), a)}</div>`).join("")}</div></div></section>`,
+    <div class="insta">${[2, 3, 4, 5, 6, 7].map(f => `<div><img src="fotos/amb-${f}.webp" alt="" loading="lazy" width="640" height="640"></div>`).join("")}</div></div></section>`,
   local: () => `<section id="local" class="local"><div class="ancho dos"><div><h2>Cómo llegar</h2>
     <dl><dt>Dirección</dt><dd>${D.direccion}<br>${D.comuna}, ${D.ciudad}</dd><dt>Horario</dt><dd>${D.horario}</dd><dt>WhatsApp</dt><dd class="num">${D.whatsapp}</dd></dl>
-    <details><summary>¿Necesito hora para probarme marcos?</summary><p>No. Solo la evaluación visual es con hora.</p></details>
-    <details><summary>¿Puedo usar mi marco actual?</summary><p>Casi siempre. Lo revisamos en el local para confirmar que resiste el cambio de cristales.</p></details>
-    <details><summary>¿Cuánto demoran los lentes?</summary><p>En general 5 días hábiles. Los multifocales y las graduaciones altas pueden tomar unos días más.</p></details>
-    <details><summary>¿Sirve mi receta de otro lugar?</summary><p>Sí, mientras esté vigente y sea de un oftalmólogo o de un tecnólogo médico con mención en oftalmología.</p></details></div>
+    <details><summary>¿Hacen envíos a regiones?</summary><p>Sí, a todo Chile. El valor y el plazo del envío te los confirmamos al cotizar.</p></details>
+    <details><summary>¿Cómo les mando mi receta?</summary><p>Con una foto por WhatsApp, donde se lean bien los números. Si tienes dudas con algún dato, te ayudamos a leerla.</p></details>
+    <details><summary>¿Cuánto demoran los lentes?</summary><p>Depende del cristal. Los multifocales y las graduaciones altas toman más días; te damos el plazo antes de que pagues.</p></details>
+    <details><summary>¿Puedo usar mi marco actual?</summary><p>Casi siempre. Mándanos una foto o tráelo al local para confirmar que resiste el cambio de cristales.</p></details>
+    <details><summary>¿Entregan boleta para reembolso?</summary><p>Sí, con el detalle del marco y de los cristales.</p></details></div>
     <div class="mapa"><span class="suave">Aquí va el mapa de Google</span><b>${D.direccion}, ${D.comuna}</b><a class="btn" data-mapa href="#">Abrir en Google Maps</a></div></div></section>`,
-  cierre: () => `<section id="agenda" class="cierre"><div class="ancho"><h2>¿Necesitas hora?</h2>
-    <p class="suave" style="max-width:46ch">Escríbenos por WhatsApp y vemos qué día te acomoda. Respondemos en horario de atención.</p>
-    <div class="acciones"><a class="btn wa" data-wa href="#">Escribir por WhatsApp</a><a class="btn" href="#local">Ver cómo llegar</a></div></div></section>`
+  cierre: () => `<section id="agenda" class="cierre"><div class="ancho"><h2>¿Tienes tu receta a mano?</h2>
+    <p class="suave" style="max-width:46ch">Mándanos una foto por WhatsApp junto con el modelo que te gustó y te cotizamos. Respondemos en horario de atención.</p>
+    <div class="acciones"><a class="btn wa" data-wa href="#">Enviar mi receta por WhatsApp</a><a class="btn" href="#local">Ver cómo llegar</a></div></div></section>`
 };
 
 document.getElementById("pagina").innerHTML = ESTILOS[est].orden.map(k => S[k]()).join("");
@@ -417,32 +504,100 @@ document.querySelectorAll("[data-d]").forEach(e => { e.textContent = d[e.dataset
 document.title = d.nombre + " · Óptica en " + d.comuna + " (maqueta)";
 document.getElementById("estilos").insertAdjacentHTML("beforeend", Object.entries(ESTILOS).map(([k, v]) => `<a href="?estilo=${k}" class="${k === est ? "activo" : ""}"${k === est ? ' aria-current="page"' : ""}>${k}. ${v.n}</a>`).join("") + `<a href="./">Comparar los 4</a><a href="../">Plan de redes</a>`);
 const wa = "https://wa.me/" + String(d.whatsapp).replace(/\D/g, "");
-document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa; });
+const waTxt = t => wa + "?text=" + encodeURIComponent(t);
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = waTxt("Hola, quiero cotizar unos lentes. Les mando mi receta."); a.target = "_blank"; a.rel = "noopener"; });
 document.querySelectorAll("[data-mapa]").forEach(a => { a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(d.direccion + ", " + d.comuna + ", " + d.ciudad); a.target = "_blank"; a.rel = "noopener"; });
+
+/* Mi lista: los modelos que la persona quiere cotizar. Se guarda en el teléfono y sale completa por WhatsApp */
+let LISTA = [];
+try { LISTA = (JSON.parse(localStorage.getItem("optica.lista")) || []).filter(modelo); } catch {}
+const alCambiar = [];
+const enLista = id => LISTA.includes(id);
+const alterna = id => { LISTA = enLista(id) ? LISTA.filter(x => x !== id) : [...LISTA, id]; try { localStorage.setItem("optica.lista", JSON.stringify(LISTA)); } catch {} alCambiar.forEach(f => f()); };
+const dlgLista = document.getElementById("lista-dlg"), dlgFicha = document.getElementById("ficha");
+const pintaLista = () => {
+  document.querySelectorAll(".ver-lista").forEach(b => { b.textContent = LISTA.length ? `Mi lista (${LISTA.length})` : "Mi lista"; });
+  dlgLista.querySelector("ul").innerHTML = LISTA.map(id => { const m = modelo(id); return `<li><img src="${m.f}" alt="" width="64" height="64"><span>Modelo ${m.id}<small>${m.l}</small></span><button type="button" data-quita="${m.id}" aria-label="Quitar el modelo ${m.id}">Quitar</button></li>`; }).join("");
+  dlgLista.querySelector(".vacia").hidden = LISTA.length > 0;
+  const env = document.getElementById("lista-wa"); env.hidden = !LISTA.length;
+  env.href = waTxt("Hola, quiero cotizar estos modelos: " + LISTA.map(id => id + " (" + modelo(id).l + ")").join("; ") + ". Les mando mi receta.");
+};
+alCambiar.push(pintaLista); pintaLista();
+
+/* Catálogo: filtro por categoría y carga de a tandas, para que el teléfono no baje 200 fotos de una */
+const TANDA = 12; let filtro = "todos", visibles = TANDA;
+const pintaCat = () => {
+  const todos = filtro === "todos" ? MODELOS : MODELOS.filter(m => m.k === filtro), quedan = todos.length - visibles;
+  document.getElementById("prods").innerHTML = todos.slice(0, visibles).map(m => `<article class="prod"><div class="foto"><img src="${m.f}" alt="${m.l}, modelo ${m.id}" loading="lazy" decoding="async" width="800" height="600"></div><h3>Modelo ${m.id}</h3><p class="ficha">${m.l}</p><p class="precio num">${precioTxt(m)}</p><button class="abre" type="button" data-abre="${m.id}" aria-label="Ver el modelo ${m.id}"></button></article>`).join("");
+  document.getElementById("cuantos").textContent = todos.length + " modelos";
+  const mas = document.getElementById("ver-mas"); mas.hidden = quedan <= 0; mas.textContent = `Ver ${Math.min(TANDA, quedan)} más (quedan ${quedan})`;
+};
+const filtra = k => { filtro = k; visibles = TANDA; document.querySelectorAll("[data-filtro]").forEach(x => { x.setAttribute("aria-pressed", x.dataset.filtro === k); if (x.dataset.filtro === k) x.scrollIntoView({ block: "nearest", inline: "center" }); }); pintaCat(); };
+pintaCat();
+
+/* Ficha de un modelo: foto grande, cotizar ese modelo o sumarlo a la lista */
+let abierto = null;
+const pintaFicha = () => { if (abierto) document.getElementById("ficha-sumar").textContent = enLista(abierto) ? "Quitar de mi lista" : "Sumar a mi lista"; };
+const abre = id => {
+  const m = modelo(id); abierto = id;
+  dlgFicha.querySelector("img").src = m.f; dlgFicha.querySelector("img").alt = m.l + ", modelo " + m.id;
+  dlgFicha.querySelector("h3").textContent = "Modelo " + m.id; dlgFicha.querySelector(".ficha").textContent = m.l; dlgFicha.querySelector(".precio").textContent = precioTxt(m);
+  document.getElementById("ficha-wa").href = waTxt(`Hola, quiero cotizar el modelo ${m.id} (${m.l}). Les mando mi receta.`);
+  pintaFicha(); dlgFicha.showModal();
+};
+alCambiar.push(pintaFicha);
+document.addEventListener("click", ev => {
+  const t = ev.target;
+  if (t.tagName === "DIALOG") { t.close(); return; }
+  const b = t.closest("[data-filtro], [data-abre], [data-ir], [data-quita], .ver-lista, #ver-mas, #ficha-sumar, [data-cierra]"); if (!b) return;
+  if (b.dataset.filtro) filtra(b.dataset.filtro);
+  else if (b.dataset.ir) filtra(b.dataset.ir);
+  else if (b.dataset.abre) abre(b.dataset.abre);
+  else if (b.dataset.quita) alterna(b.dataset.quita);
+  else if (b.id === "ver-mas") { const antes = visibles; visibles += TANDA; pintaCat(); const p = document.querySelectorAll("#prods .abre")[antes]; if (p) p.focus({ preventScroll: true }); }
+  else if (b.id === "ficha-sumar") alterna(abierto);
+  else if (b.dataset.cierra !== undefined) b.closest("dialog").close();
+  else dlgLista.showModal();
+});
 /* Probador: la foto real de cada marco, que se inclina, se pone sobre un retrato y se suma a una lista */
 (function () {
   const sec = document.getElementById("probador"); if (!sec) return;
   const $ = id => document.getElementById("pb-" + id), n = MARCOS.length, escena = $("escena"), cv = $("visor"), ft = $("foto");
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches, fino = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const mini = k => `fotos/${MARCOS[k].f}.webp`;
-  let i = 0, cara = 0, lista = [], saliendo = false, pend = 0, anims = [];
-  const medidas = f => { const m = f.match(/(\d+)□(\d+)-(\d+)/); return f.split(" · ").slice(0, -1).join(" · ") + (m ? ` · lente ${m[1]} mm, puente ${m[2]} mm, patilla ${m[3]} mm` : ""); };
+  const mini = k => `fotos/${MARCOS[k].f}.webp`, puesta = k => `fotos/${MARCOS[k].f}-p.webp`;
+  /* Puesto se usa la versión sin patillas: en la foto de mesa van plegadas detrás de los cristales */
+  const vista = () => escena.dataset.modo === "puesto" ? puesta(i) : mini(i);
+  let i = 0, cara = 0, saliendo = false, pend = 0, anims = [];
   if (quieto) $("pista").hidden = true; else $("pista").textContent = fino ? "Mueve el cursor para inclinarlo" : "Desliza para inclinarlo";
 
-  const pintaLista = () => {
-    $("sumar").textContent = lista.includes(i) ? "Quitar de mi lista" : "Quiero probármelo";
-    $("lista").hidden = !lista.length;
-    $("lista").querySelector("ul").innerHTML = lista.map(k => `<li><img src="${mini(k)}" alt=""><span>${MARCOS[k].n}<small class="num">${peso(MARCOS[k].p)}</small></span><button type="button" data-quita="${k}" aria-label="Quitar ${MARCOS[k].n}">Quitar</button></li>`).join("");
-    $("wa").href = wa + "?text=" + encodeURIComponent("Hola, quiero probarme estos marcos: " + lista.map(k => MARCOS[k].n).join("; ") + ". ¿Cuándo puedo pasar?");
-  };
-  /* Deja la foto centrada en la escena o, si va puesta, con el centro de cada lente sobre un ojo del retrato */
+  const pintaBoton = () => { $("sumar").textContent = enLista(MARCOS[i].ref) ? "Quitar de mi lista" : "Sumar a mi lista"; };
+  alCambiar.push(pintaBoton);
+  /* Deja la foto centrada en la escena o, si va puesta, a la escala del rostro: el centro de cada lente cae sobre un ojo,
+     el marco nunca queda más ancho que la cara y las patillas se dibujan abiertas, desde la bisagra hasta la oreja */
+  const patas = $("patas"), trazos = patas.querySelectorAll("path"), grads = patas.querySelectorAll("linearGradient");
   const coloca = suave => {
-    const m = MARCOS[i], E = escena.getBoundingClientRect(), w = cv.offsetWidth, h = w * m.r;
+    const pu = escena.dataset.modo === "puesto", m = MARCOS[i], E = escena.getBoundingClientRect(), w = cv.offsetWidth, h = w * (pu ? m.r : m.rm);
     let t = `translate(${(E.width / 2).toFixed(1)}px, ${(E.height / 2).toFixed(1)}px) rotate(0rad) scale(1) translate(${(-w / 2).toFixed(1)}px, ${(-h / 2).toFixed(1)}px)`;
     if (escena.dataset.modo === "puesto") {
-      const c = CARAS[cara], B = escena.querySelector(".cara").getBoundingClientRect(), o = m.o;
+      const c = CARAS[cara], B = escena.querySelector(".cara").getBoundingClientRect(), o = m.o, bx = B.left - E.left, by = B.top - E.top;
       const dx = (c.oi[0] - c.od[0]) * B.width, dy = (c.oi[1] - c.od[1]) * B.height;
-      t = `translate(${(B.left - E.left + (c.od[0] + c.oi[0]) / 2 * B.width).toFixed(1)}px, ${(B.top - E.top + (c.od[1] + c.oi[1]) / 2 * B.height).toFixed(1)}px) rotate(${Math.atan2(dy, dx).toFixed(4)}rad) scale(${(Math.hypot(dx, dy) * (m.k || 1.08) / ((o[2] - o[0]) * w)).toFixed(4)}) translate(${(-(o[0] + o[2]) / 2 * w).toFixed(1)}px, ${(-(o[1] + o[3]) / 2 * h).toFixed(1)}px)`;
+      const cx = bx + (c.od[0] + c.oi[0]) / 2 * B.width, cy = by + (c.od[1] + c.oi[1]) / 2 * B.height;
+      const ang = Math.atan2(dy, dx) - Math.atan2((o[3] - o[1]) * h, (o[2] - o[0]) * w);
+      const s = Math.min(Math.hypot(dx, dy) * .97 / Math.hypot((o[2] - o[0]) * w, (o[3] - o[1]) * h), (c.sien[1] - c.sien[0]) * B.width / ((m.h[2] - m.h[0]) * w));
+      const pvx = (o[0] + o[2]) / 2 * w, pvy = (o[1] + o[3]) / 2 * h, co = Math.cos(ang), si = Math.sin(ang);
+      t = `translate(${cx.toFixed(1)}px, ${cy.toFixed(1)}px) rotate(${ang.toFixed(4)}rad) scale(${s.toFixed(4)}) translate(${(-pvx).toFixed(1)}px, ${(-pvy).toFixed(1)}px)`;
+      const g1 = s * w * .042, g2 = g1 * .62;
+      [0, 1].forEach(l => {
+        const lx = (m.h[l * 2] + (l ? -.012 : .012)) * w - pvx, ly = m.h[l * 2 + 1] * h - pvy;
+        const hx = cx + s * (lx * co - ly * si), hy = cy + s * (lx * si + ly * co), ox = bx + c.oreja[l][0] * B.width, oy = by + c.oreja[l][1] * B.height;
+        const vx = ox - hx, vy = oy - hy, d = Math.hypot(vx, vy), fuera = l ? vx > 0 : vx < 0;
+        if (!fuera || d < g1 * .5) { trazos[l].setAttribute("d", ""); trazos[l + 2].setAttribute("d", ""); return; }
+        const nx = -vy / d, ny = vx / d, f = v => v.toFixed(1);
+        const camino = (k, b) => `M${f(hx + nx * g1 / 2)} ${f(hy + ny * g1 / 2 + b)}L${f(ox + nx * g2 / 2 * k)} ${f(oy + ny * g2 / 2 * k + b)}L${f(ox - nx * g2 / 2 * k)} ${f(oy - ny * g2 / 2 * k + b)}L${f(hx - nx * g1 / 2)} ${f(hy - ny * g1 / 2 + b)}Z`;
+        trazos[l].setAttribute("d", camino(1.3, g1 * .45)); trazos[l + 2].setAttribute("d", camino(1, 0)); trazos[l + 2].setAttribute("fill", `url(#pb-g${l})`);
+        const g = grads[l]; g.setAttribute("x1", f(hx)); g.setAttribute("y1", f(hy)); g.setAttribute("x2", f(ox)); g.setAttribute("y2", f(oy));
+        g.innerHTML = `<stop offset="0" style="stop-color:${m.c}"/><stop offset=".86" style="stop-color:color-mix(in srgb, ${m.c} 70%, #000)"/><stop offset="1" style="stop-color:color-mix(in srgb, ${m.c} 60%, #000);stop-opacity:0"/>`;
+      });
     }
     if (!suave) cv.style.transition = "none";
     cv.style.transform = t;
@@ -450,12 +605,13 @@ document.querySelectorAll("[data-mapa]").forEach(a => { a.href = "https://www.go
   };
   const pinta = () => {
     const m = MARCOS[i], a = (i + n - 1) % n, s = (i + 1) % n;
-    $("nombre").textContent = m.n; $("medidas").textContent = medidas(m.d); $("precio").textContent = peso(m.p);
+    $("nombre").textContent = m.n; $("medidas").textContent = "Modelo " + m.ref + " · " + modelo(m.ref).l; $("precio").textContent = precioTxt(modelo(m.ref));
+    $("cotiza").href = waTxt(`Hola, quiero cotizar el modelo ${m.ref} (${m.n}). Les mando mi receta.`);
     $("cuenta").textContent = (i + 1) + " de " + n;
     $("ant").firstChild.src = mini(a); $("ant").setAttribute("aria-label", "Ver " + MARCOS[a].n);
     $("sig").firstChild.src = mini(s); $("sig").setAttribute("aria-label", "Ver " + MARCOS[s].n);
-    ft.src = mini(i); ft.alt = m.n;
-    pintaLista(); coloca(false);
+    ft.src = vista(); ft.alt = m.n;
+    pintaBoton(); coloca(false);
   };
   const aparece = () => { if (!quieto) ft.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" }); };
   const cambia = dir => {
@@ -495,38 +651,71 @@ document.querySelectorAll("[data-mapa]").forEach(a => { a.href = "https://www.go
     libre = false; $("pista").classList.add("fuera");
   });
   ["pointerup", "pointercancel", "pointerleave"].forEach(e => escena.addEventListener(e, () => { px = null; libre = true; }));
-  const precarga = () => { if (cargadas) return; cargadas = true; MARCOS.forEach((m, k) => { new Image().src = mini(k); }); };
+  const precarga = () => { if (cargadas) return; cargadas = true; MARCOS.forEach((m, k) => { new Image().src = mini(k); new Image().src = puesta(k); }); };
   if (visible) precarga(); else new IntersectionObserver(e => { visible = e[0].isIntersecting; if (visible) { precarga(); anda(); } }, { rootMargin: "200px" }).observe(escena);
 
   const modo = m => {
     anims.forEach(a => a.cancel()); anims = [];
-    escena.dataset.modo = m; coloca(!quieto); anda();
+    escena.dataset.modo = m; ft.src = vista(); coloca(!quieto); anda();
     $("caras").hidden = m !== "puesto";
     $("cara").alt = m === "puesto" ? "Retrato de ejemplo" : "";
     sec.querySelectorAll("[data-modo].btn").forEach(b => b.setAttribute("aria-pressed", b.dataset.modo === m));
   };
   const vuela = () => {
-    const a = escena.getBoundingClientRect(), b = $("lista").querySelector("li:last-child img").getBoundingClientRect(), f = new Image(), w = Math.min(a.width * .6, 320);
-    f.src = mini(i); f.className = "vuelo"; f.alt = ""; f.style.cssText = `left:${a.left + a.width / 2 - w / 2}px;top:${a.top + a.height / 2 - w * MARCOS[i].r / 2}px;width:${w}px`;
+    const a = escena.getBoundingClientRect(), b = [...document.querySelectorAll(".ver-lista")].find(x => x.offsetWidth).getBoundingClientRect(), f = new Image(), w = Math.min(a.width * .6, 320);
+    f.src = mini(i); f.className = "vuelo"; f.alt = ""; f.style.cssText = `left:${a.left + a.width / 2 - w / 2}px;top:${a.top + a.height / 2 - w * MARCOS[i].rm / 2}px;width:${w}px`;
     document.body.append(f);
-    f.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${b.left + b.width / 2 - (a.left + a.width / 2)}px, ${b.top + b.height / 2 - (a.top + a.height / 2)}px) scale(${(b.width / w).toFixed(3)})`, opacity: .3 }], { duration: 520, easing: "cubic-bezier(.5,0,.2,1)" }).finished.then(() => f.remove());
+    f.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${b.left + b.width / 2 - (a.left + a.width / 2)}px, ${b.top + b.height / 2 - (a.top + a.height / 2)}px) scale(.12)`, opacity: .3 }], { duration: 520, easing: "cubic-bezier(.5,0,.2,1)" }).finished.then(() => f.remove());
   };
   sec.addEventListener("click", ev => {
     const b = ev.target.closest("button"); if (!b) return;
     if (b.id === "pb-ant") cambia(-1); else if (b.id === "pb-sig") cambia(1);
     else if (b.dataset.modo) modo(b.dataset.modo);
-    else if (b.dataset.cara) { cara = +b.dataset.cara; const im = $("cara"), k = cara; im.src = `fotos/cara-${k + 1}.jpg`; (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => { if (k === cara) { coloca(false); aparece(); } }); sec.querySelectorAll("[data-cara]").forEach(x => x.setAttribute("aria-pressed", x === b)); }
-    else if (b.dataset.quita) { lista = lista.filter(k => k !== +b.dataset.quita); pintaLista(); ($("lista").querySelector("[data-quita]") || $("sumar")).focus(); }
-    else if (b.id === "pb-sumar") { const esta = lista.includes(i); lista = esta ? lista.filter(k => k !== i) : [...lista, i]; pintaLista(); if (!esta && !quieto) vuela(); }
+    else if (b.dataset.cara) ponCara(+b.dataset.cara);
+    else if (b.id === "pb-selfie") abreSelfie();
+    else if (b.id === "pb-sumar") { const esta = enLista(MARCOS[i].ref); alterna(MARCOS[i].ref); if (!esta && !quieto) vuela(); }
+  });
+  const pintaCaras = () => { $("caras").innerHTML = CARAS.map((c, k) => `<button type="button" data-cara="${k}" aria-pressed="${k === cara}" aria-label="${c.mia ? "Mi foto" : "Retrato " + (k + 1)}"><img src="${c.f}" alt=""></button>`).join("") + `<button type="button" class="btn selfie" id="pb-selfie">${CARAS.some(c => c.mia) ? "Cambiar mi foto" : "Probar con mi foto"}</button>`; };
+  const ponCara = k => { cara = k; const im = $("cara"); im.src = CARAS[k].f; (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => { if (k === cara) { coloca(false); aparece(); } }); pintaCaras(); };
+  /* Foto propia: cámara o archivo, encuadrada con un óvalo y dos marcas para los ojos. No sale del teléfono */
+  const dlg = document.getElementById("selfie"), zona = document.getElementById("sf-zona"), vid = zona.querySelector("video"), fo = zona.querySelector("img"), zoom = document.getElementById("sf-zoom"), aviso = document.getElementById("sf-aviso");
+  let flujo = null, P = { x: 0, y: 0, z: 1 }, arr = null, urlMia = "";
+  const apaga = () => { if (flujo) { flujo.getTracks().forEach(t => t.stop()); flujo = null; } vid.srcObject = null; };
+  const paso = cual => { dlg.dataset.paso = cual; document.getElementById("sf-texto").textContent = cual === "camara" ? "Pon tu cara dentro del óvalo, con los ojos sobre las dos marcas. De frente, sin lentes y con buena luz." : cual === "ajuste" ? "Mueve la foto y usa el zoom hasta que tus ojos queden sobre las dos marcas." : "Sube una foto de frente, sin lentes y con buena luz. Después la encuadras con la guía."; };
+  const mueve = () => { fo.style.transform = `translate(${P.x}px, ${P.y}px) scale(${P.z})`; };
+  const ajusta = src => { apaga(); P = { x: 0, y: 0, z: 1 }; zoom.value = 1; fo.onload = () => { paso("ajuste"); mueve(); }; fo.src = src; };
+  const camara = async () => {
+    paso("camara"); aviso.textContent = "";
+    try { flujo = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false }); vid.srcObject = flujo; await vid.play(); }
+    catch (e) { apaga(); paso("sin"); aviso.textContent = "No pudimos abrir la cámara. Puedes subir una foto."; }
+  };
+  const abreSelfie = () => { dlg.showModal(); if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) camara(); else paso("sin"); };
+  dlg.addEventListener("close", apaga);
+  document.getElementById("sf-toma").addEventListener("click", () => {
+    if (!vid.videoWidth) return;
+    const c = document.createElement("canvas"); c.width = vid.videoWidth; c.height = vid.videoHeight;
+    const x = c.getContext("2d"); x.translate(c.width, 0); x.scale(-1, 1); x.drawImage(vid, 0, 0); ajusta(c.toDataURL("image/jpeg", .92));
+  });
+  document.getElementById("sf-archivo").addEventListener("change", ev => { const f = ev.target.files[0]; if (f) { const l = new FileReader(); l.onload = () => ajusta(l.result); l.readAsDataURL(f); } ev.target.value = ""; });
+  document.getElementById("sf-otra").addEventListener("click", () => { if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) camara(); else paso("sin"); });
+  zoom.addEventListener("input", () => { P.z = +zoom.value; mueve(); });
+  zona.addEventListener("pointerdown", ev => { if (dlg.dataset.paso !== "ajuste") return; arr = { x: ev.clientX - P.x, y: ev.clientY - P.y }; zona.setPointerCapture(ev.pointerId); });
+  zona.addEventListener("pointermove", ev => { if (!arr) return; P.x = ev.clientX - arr.x; P.y = ev.clientY - arr.y; mueve(); });
+  ["pointerup", "pointercancel"].forEach(e => zona.addEventListener(e, () => { arr = null; }));
+  document.getElementById("sf-usar").addEventListener("click", () => {
+    const sw = zona.clientWidth, sh = zona.clientHeight, k = 720 / sw, c = document.createElement("canvas"); c.width = 720; c.height = 900;
+    const e = Math.max(sw / fo.naturalWidth, sh / fo.naturalHeight), bw = fo.naturalWidth * e * P.z, bh = fo.naturalHeight * e * P.z, x = c.getContext("2d");
+    x.fillStyle = "#ddd"; x.fillRect(0, 0, 720, 900); x.drawImage(fo, (sw / 2 + P.x - bw / 2) * k, (sh / 2 + P.y - bh / 2) * k, bw * k, bh * k);
+    c.toBlob(bl => {
+      if (urlMia) URL.revokeObjectURL(urlMia); urlMia = URL.createObjectURL(bl);
+      const mia = Object.assign({ f: urlMia, mia: true }, GUIA), q = CARAS.findIndex(z => z.mia);
+      if (q < 0) CARAS.push(mia); else CARAS[q] = mia;
+      dlg.close(); if (escena.dataset.modo !== "puesto") modo("puesto"); ponCara(CARAS.findIndex(z => z.mia));
+    }, "image/jpeg", .9);
   });
   if ("ResizeObserver" in window) new ResizeObserver(() => coloca(false)).observe(escena);
-  pinta(); anda();
+  pintaCaras(); pinta(); anda();
 })();
-document.addEventListener("click", ev => {
-  const b = ev.target.closest("[data-filtro]"); if (!b) return;
-  document.querySelectorAll("[data-filtro]").forEach(x => x.setAttribute("aria-pressed", x === b));
-  document.querySelectorAll(".prod").forEach(p => { p.hidden = b.dataset.filtro !== "todos" && p.dataset.tipo !== b.dataset.filtro; });
-});
 </script>
 </body>
 </html>
