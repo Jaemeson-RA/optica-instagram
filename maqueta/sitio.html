@@ -112,7 +112,7 @@ body > footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-be
 #pb-patas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity .12s; }
 #pb-patas .som { fill: rgba(20,10,5,.32); filter: url(#pb-som); }
 [data-modo="puesto"] #pb-patas { opacity: 1; transition: opacity .28s .4s; }
-[data-modo="puesto"] #pb-visor { filter: drop-shadow(0 3px 3px rgba(20,10,5,.3)); }
+[data-modo="puesto"] #pb-visor { filter: var(--luz, brightness(1)) drop-shadow(0 3px 3px rgba(20,10,5,.3)); } [data-modo="puesto"] #pb-patas { filter: var(--luz, none); }
 .pista { position: absolute; left: 0; right: 0; bottom: 12px; margin: 0; text-align: center; font-size: .85rem; color: var(--suave); pointer-events: none; transition: opacity .3s; }
 [data-modo="puesto"] .pista, .pista.fuera { opacity: 0; }
 .lado { position: absolute; bottom: 8px; width: 15%; min-width: 64px; aspect-ratio: 42/26; padding: 0; border: 0; background: none; cursor: pointer; opacity: .5; touch-action: manipulation; transition: opacity .15s, transform .2s cubic-bezier(.2,.8,.2,1); }
@@ -253,7 +253,9 @@ dialog h3 { font-family: var(--ft); font-weight: var(--pt, 400); font-size: 1.6r
 [data-estilo="3"] .heroe { padding: clamp(48px, 9vw, 110px) 0 0; text-align: center; }
 [data-estilo="3"] .heroe .bajada { max-width: 46ch; margin: 0 auto; color: var(--suave); font-size: 1.1rem; }
 [data-estilo="3"] .heroe .acciones { justify-content: center; }
-[data-estilo="3"] .heroe .foto { max-width: 1120px; margin: clamp(36px, 6vw, 64px) auto 0; aspect-ratio: 21/9; padding: 0 22px; } [data-estilo="3"] .heroe .foto img { border-radius: var(--r); }
+[data-estilo="3"] .heroe .muro { width: min(1076px, 100% - 44px); margin: clamp(36px, 6vw, 64px) auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 3vw, 44px); padding: clamp(26px, 4.5vw, 60px) clamp(18px, 6vw, 90px); background: var(--sup); border-radius: var(--r); }
+[data-estilo="3"] .heroe .muro img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: contain; filter: drop-shadow(0 10px 9px rgb(30 30 20 / .18)); }
+@media (max-width: 560px) { [data-estilo="3"] .heroe .muro { grid-template-columns: 1fr 1fr; padding: 22px 16px; } [data-estilo="3"] .heroe .muro img:nth-child(3) { display: none; } }
 [data-estilo="3"] .btn { letter-spacing: .02em; } [data-estilo="3"] .btn.lleno { background: var(--acento); border-color: var(--acento); color: #fff; }
 @media (hover: hover) { [data-estilo="3"] .btn:hover { background: var(--tinta); border-color: var(--tinta); } }
 [data-estilo="3"] .receta { margin: 30px 0 0; border: 1px solid var(--tinta); background: #f8f9f5; padding: 18px 20px; max-width: 520px; }
@@ -288,6 +290,7 @@ dialog h3 { font-family: var(--ft); font-weight: var(--pt, 400); font-size: 1.6r
 [data-estilo="4"] .heroe .bajada { font-size: 1.15rem; max-width: 40ch; }
 [data-estilo="4"] .gafas { display: flex; align-items: center; justify-content: center; }
 [data-estilo="4"] .gafas .lente { flex: 1 1 0; max-width: 250px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 10px solid var(--tinta); background: var(--rosa); }
+[data-estilo="4"] .gafas .lente + .puente + .lente { background: #bfe6ff; } [data-estilo="4"] .gafas .lente img { width: 100%; height: 100%; object-fit: contain; padding: 12%; filter: drop-shadow(0 6px 5px rgb(20 20 20 / .2)); }
 [data-estilo="4"] .gafas .puente { flex: 0 0 9%; height: 26px; border-top: 10px solid var(--tinta); border-radius: 50% 50% 0 0 / 100% 100% 0 0; margin: 0 -3px; transform: translateY(-14px); }
 [data-estilo="4"] .btn { border-width: 2px; font-weight: 600; } [data-estilo="4"] .btn.lleno { background: var(--tinta); color: #fff; }
 [data-estilo="4"] .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
@@ -428,12 +431,12 @@ const HEROE = {
       <h1>Marcos elegidos <em>uno por uno</em>. Cotiza con tu receta.</h1>
       <p class="bajada">Nos mandas la receta, eliges el marco y te decimos cuánto sale con cada cristal. Retiro en ${D.comuna} o envío a todo Chile.</p>
       <div class="acciones"><a class="btn lleno" data-wa href="#">Enviar mi receta</a><a class="btn" href="#coleccion">Ver los marcos</a></div></div>
-      <div class="foto">${foto("heroe-3", "Lentes de metal sobre una mesa", false)}</div></div>`,
+      <div class="foto muro">${["mujer-18", "mujer-12", "mujer-45"].map(f => `<img src="fotos/cat/${f}.webp" alt="" width="800" height="600">`).join("")}</div></div>`,
   4: () => `<div class="heroe"><div class="ancho"><div>
       <h1>Lentes con cristales desde ${peso(DESDE)}</h1>
       <p class="bajada">Ópticos, clip on y deportivos. Elige el tuyo, manda tu receta y te llega a la casa.</p>
       <div class="acciones"><a class="btn lleno" href="#coleccion">Ver modelos</a><a class="btn" href="#packs">Ver packs</a></div></div>
-      <div class="gafas" aria-hidden="true"><div class="lente">${foto("cat-sol", "", false)}</div><div class="puente"></div><div class="lente">${foto("heroe-4", "", false)}</div></div></div></div>`
+      <div class="gafas" aria-hidden="true"><div class="lente"><img src="fotos/cat/mujer-34.webp" alt="" width="800" height="600"></div><div class="puente"></div><div class="lente"><img src="fotos/cat/mujer-35.webp" alt="" width="800" height="600"></div></div></div></div>`
 };
 
 const S = {
@@ -680,7 +683,7 @@ document.addEventListener("click", ev => {
     else if (b.id === "pb-sumar") { const esta = enLista(MARCOS[i].ref); alterna(MARCOS[i].ref); if (!esta && !quieto) vuela(); }
   });
   const pintaCaras = () => { $("caras").innerHTML = CARAS.map((c, k) => `<button type="button" data-cara="${k}" aria-pressed="${k === cara}" aria-label="${c.mia ? "Mi foto" : "Retrato " + (k + 1)}"><img src="${c.f}" alt=""></button>`).join("") + `<button type="button" class="btn selfie" id="pb-selfie">${CARAS.some(c => c.mia) ? "Cambiar mi foto" : "Probar con mi foto"}</button>`; };
-  const ponCara = k => { cara = k; const im = $("cara"); im.src = CARAS[k].f; (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => { if (k === cara) { coloca(false); aparece(); } }); pintaCaras(); };
+  const ponCara = k => { cara = k; const im = $("cara"); if (CARAS[k].luz) escena.style.setProperty("--luz", CARAS[k].luz); else escena.style.removeProperty("--luz"); im.src = CARAS[k].f; (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => { if (k === cara) { coloca(false); aparece(); } }); pintaCaras(); };
   /* Foto propia: cámara o archivo, encuadrada con un óvalo y dos marcas para los ojos. No sale del teléfono */
   const dlg = document.getElementById("selfie"), zona = document.getElementById("sf-zona"), vid = zona.querySelector("video"), fo = zona.querySelector("img"), zoom = document.getElementById("sf-zoom"), aviso = document.getElementById("sf-aviso");
   let flujo = null, P = { x: 0, y: 0, z: 1 }, arr = null, urlMia = "";
@@ -706,13 +709,38 @@ document.addEventListener("click", ev => {
   zona.addEventListener("pointerdown", ev => { if (dlg.dataset.paso !== "ajuste") return; arr = { x: ev.clientX - P.x, y: ev.clientY - P.y }; zona.setPointerCapture(ev.pointerId); });
   zona.addEventListener("pointermove", ev => { if (!arr) return; P.x = ev.clientX - arr.x; P.y = ev.clientY - arr.y; mueve(); });
   ["pointerup", "pointercancel"].forEach(e => zona.addEventListener(e, () => { arr = null; }));
+  /* Iguala la luz de la foto propia a la de las fotos de los marcos: luz de día, neutra y pareja */
+  const iguala = x => {
+    let d; try { d = x.getImageData(0, 0, 720, 900); } catch (e) { return ""; }
+    const p = d.data, hi = new Uint32Array(256), hc = new Uint32Array(256), sum = [0, 0, 0]; let nt = 0, nc = 0;
+    for (let y = 0; y < 900; y += 3) for (let xx = 0; xx < 720; xx += 3) {
+      const k = (y * 720 + xx) * 4, l = (p[k] * 54 + p[k + 1] * 183 + p[k + 2] * 19) >> 8;
+      hi[l]++; nt++; sum[0] += p[k]; sum[1] += p[k + 1]; sum[2] += p[k + 2];
+      if (xx > 216 && xx < 504 && y > 250 && y < 610) { hc[l]++; nc++; }
+    }
+    const pct = (h, n, q) => { let a = 0; for (let v = 0; v < 256; v++) { a += h[v]; if (a >= n * q) return v; } return 255; };
+    const lo = Math.min(pct(hi, nt, .01), 60), al = Math.max(pct(hi, nt, .995), 170), med = (pct(hc, nc, .5) - lo) / (al - lo);
+    const gam = Math.min(1.25, Math.max(.55, Math.log(.6) / Math.log(Math.min(.95, Math.max(.08, med)))));
+    const gris = (sum[0] + sum[1] + sum[2]) / 3, lut = [0, 1, 2].map(c => {
+      const g = Math.min(1.2, Math.max(.85, 1 + (gris / Math.max(1, sum[c]) - 1) * .6)), t = new Uint8ClampedArray(256);
+      for (let v = 0; v < 256; v++) t[v] = 255 * Math.pow(Math.min(1, Math.max(0, (v * g - lo) / (al - lo))), gam);
+      return t;
+    });
+    for (let k = 0; k < p.length; k += 4) { p[k] = lut[0][p[k]]; p[k + 1] = lut[1][p[k + 1]]; p[k + 2] = lut[2][p[k + 2]]; }
+    x.putImageData(d, 0, 0);
+    /* Si la foto salió suave (cámara web, poca luz), el marco se suaviza igual para que no parezca pegado */
+    let gr = 0, ng = 0;
+    for (let y = 420; y < 610; y += 2) for (let xx = 216; xx < 504; xx += 2) { const k = (y * 720 + xx) * 4; gr += Math.abs((p[k + 8] * 54 + p[k + 9] * 183 + p[k + 10] * 19 - p[k] * 54 - p[k + 1] * 183 - p[k + 2] * 19) >> 8); ng++; }
+    const sua = Math.min(1, Math.max(0, (4.5 - gr / ng) / 4.5));
+    return sua > .08 ? `blur(${(sua * 1.4).toFixed(2)}px) contrast(${(1 - sua * .22).toFixed(2)}) saturate(${(1 - sua * .25).toFixed(2)})` : "";
+  };
   document.getElementById("sf-usar").addEventListener("click", () => {
     const sw = zona.clientWidth, sh = zona.clientHeight, k = 720 / sw, c = document.createElement("canvas"); c.width = 720; c.height = 900;
     const e = Math.max(sw / fo.naturalWidth, sh / fo.naturalHeight), bw = fo.naturalWidth * e * P.z, bh = fo.naturalHeight * e * P.z, x = c.getContext("2d");
-    x.fillStyle = "#ddd"; x.fillRect(0, 0, 720, 900); x.drawImage(fo, (sw / 2 + P.x - bw / 2) * k, (sh / 2 + P.y - bh / 2) * k, bw * k, bh * k);
+    x.fillStyle = "#ddd"; x.fillRect(0, 0, 720, 900); x.drawImage(fo, (sw / 2 + P.x - bw / 2) * k, (sh / 2 + P.y - bh / 2) * k, bw * k, bh * k); const luz = iguala(x);
     c.toBlob(bl => {
       if (urlMia) URL.revokeObjectURL(urlMia); urlMia = URL.createObjectURL(bl);
-      const mia = Object.assign({ f: urlMia, mia: true }, GUIA), q = CARAS.findIndex(z => z.mia);
+      const mia = Object.assign({ f: urlMia, mia: true, luz }, GUIA), q = CARAS.findIndex(z => z.mia);
       if (q < 0) CARAS.push(mia); else CARAS[q] = mia;
       dlg.close(); if (escena.dataset.modo !== "puesto") modo("puesto"); ponCara(CARAS.findIndex(z => z.mia));
     }, "image/jpeg", .9);
