@@ -134,7 +134,13 @@ body > footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-be
 .caras { flex-wrap: wrap; } .caras .selfie { width: auto; height: auto; min-height: 44px; padding: 0 16px; border-radius: var(--rb, 999px); border: 1px solid var(--tinta); opacity: 1; overflow: visible; }
 #selfie { width: min(440px, calc(100% - 32px)); } .sf-in { padding: 22px; position: relative; } .sf-in .suave { margin: 0 0 14px; min-height: 3.2em; }
 .sf-zona { position: relative; aspect-ratio: 4/5; max-height: 52dvh; margin: 0 auto; background: #1d1418; border-radius: var(--r); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
-.sf-zona video, .sf-zona img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .sf-zona video { transform: scaleX(-1); } .sf-zona img { cursor: grab; -webkit-user-drag: none; }
+.sf-zona video, .sf-zona img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .sf-zona video { transform: scaleX(-1); } .sf-zona img { -webkit-user-drag: none; }
+.sf-p { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; display: none; }
+[data-paso="ajuste"] .sf-p { display: block; } [data-paso="ajuste"] .sf-zona svg { display: none; }
+.sf-p.ojo::before { content: ""; position: absolute; inset: 8px; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgb(0 0 0 / .55), inset 0 0 0 1px rgb(0 0 0 / .55); }
+.sf-p.ojo::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .6); }
+.sf-p.borde { height: 110px; margin-top: -55px; cursor: ew-resize; } .sf-p.borde::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: #fff; border-radius: 2px; box-shadow: 0 0 0 1px rgb(0 0 0 / .55); }
+.sf-p:focus-visible { outline: 2px solid #fff; outline-offset: -3px; border-radius: 6px; }
 .sf-zona svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .sf-zoom { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-size: .95rem; } .sf-zoom input { flex: 1; min-height: 44px; accent-color: var(--acento, var(--tinta)); }
 .sf-aviso { margin: 10px 0 0; font-size: .95rem; } .sf-aviso:empty { display: none; } .sf-nota { margin: 14px 0 0; font-size: .85rem; color: var(--suave); }
@@ -340,9 +346,8 @@ dialog h3 { font-family: var(--ft); font-weight: var(--pt, 400); font-size: 1.6r
   <h3 id="sf-t">Pruébatelos con tu foto</h3>
   <p class="suave" id="sf-texto"></p>
   <div class="sf-zona" id="sf-zona"><video playsinline muted></video><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" draggable="false">
-    <svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path fill="rgba(20,10,16,.55)" fill-rule="evenodd" d="M0 0H400V500H0ZM200 60C262 60 312 122 312 215S262 372 200 372 88 308 88 215 138 60 200 60Z"/><path fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="9 7" d="M200 60C262 60 312 122 312 215S262 372 200 372 88 308 88 215 138 60 200 60Z"/><g fill="none" stroke="#fff" stroke-width="2"><circle cx="152" cy="210" r="13"/><circle cx="248" cy="210" r="13"/><path d="M135 210h-14M279 210h-14" stroke-linecap="round"/></g></svg></div>
+    <svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path fill="rgba(20,10,16,.55)" fill-rule="evenodd" d="M0 0H400V500H0ZM200 48C262 48 310 96 312 190C313 250 305 300 282 340C262 372 232 388 200 388C168 388 138 372 118 340C95 300 87 250 88 190C90 96 138 48 200 48Z"/><path fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="9 7" d="M200 48C262 48 310 96 312 190C313 250 305 300 282 340C262 372 232 388 200 388C168 388 138 372 118 340C95 300 87 250 88 190C90 96 138 48 200 48Z"/><g fill="none" stroke="#fff" stroke-width="2"><circle cx="152" cy="210" r="13"/><circle cx="248" cy="210" r="13"/><path d="M135 210h-14M279 210h-14" stroke-linecap="round"/></g></svg><button type="button" class="sf-p borde" data-p="sd" aria-label="Borde izquierdo de la cara"></button><button type="button" class="sf-p borde" data-p="si" aria-label="Borde derecho de la cara"></button><button type="button" class="sf-p ojo" data-p="od" aria-label="Ojo de la izquierda"></button><button type="button" class="sf-p ojo" data-p="oi" aria-label="Ojo de la derecha"></button></div>
   <p class="sf-aviso" id="sf-aviso" role="status"></p>
-  <label class="sf-zoom">Zoom <input type="range" id="sf-zoom" min="1" max="3" step="0.01" value="1"></label>
   <div class="acciones"><button class="btn lleno sf-camara" type="button" id="sf-toma">Tomar la foto</button><button class="btn lleno sf-ajuste" type="button" id="sf-usar">Usar esta foto</button><button class="btn sf-ajuste" type="button" id="sf-otra">Tomar otra</button><label class="btn sf-sube">Subir una foto<input type="file" id="sf-archivo" accept="image/*" hidden></label></div>
   <p class="sf-nota">La foto se queda en tu teléfono: no se sube a ninguna parte ni se guarda.</p>
   <button class="cerrar" type="button" data-cierra aria-label="Cerrar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -685,12 +690,24 @@ document.addEventListener("click", ev => {
   const pintaCaras = () => { $("caras").innerHTML = CARAS.map((c, k) => `<button type="button" data-cara="${k}" aria-pressed="${k === cara}" aria-label="${c.mia ? "Mi foto" : "Retrato " + (k + 1)}"><img src="${c.f}" alt=""></button>`).join("") + `<button type="button" class="btn selfie" id="pb-selfie">${CARAS.some(c => c.mia) ? "Cambiar mi foto" : "Probar con mi foto"}</button>`; };
   const ponCara = k => { cara = k; const im = $("cara"); if (CARAS[k].luz) escena.style.setProperty("--luz", CARAS[k].luz); else escena.style.removeProperty("--luz"); im.src = CARAS[k].f; (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => { if (k === cara) { coloca(false); aparece(); } }); pintaCaras(); };
   /* Foto propia: cámara o archivo, encuadrada con un óvalo y dos marcas para los ojos. No sale del teléfono */
-  const dlg = document.getElementById("selfie"), zona = document.getElementById("sf-zona"), vid = zona.querySelector("video"), fo = zona.querySelector("img"), zoom = document.getElementById("sf-zoom"), aviso = document.getElementById("sf-aviso");
-  let flujo = null, P = { x: 0, y: 0, z: 1 }, arr = null, urlMia = "";
+  const dlg = document.getElementById("selfie"), zona = document.getElementById("sf-zona"), vid = zona.querySelector("video"), fo = zona.querySelector("img"), aviso = document.getElementById("sf-aviso");
+  let flujo = null, M = {}, arr = null, urlMia = "";
+  const pts = [...zona.querySelectorAll(".sf-p")], lim = (v, a = .02, b = .98) => Math.min(b, Math.max(a, v));
   const apaga = () => { if (flujo) { flujo.getTracks().forEach(t => t.stop()); flujo = null; } vid.srcObject = null; };
-  const paso = cual => { dlg.dataset.paso = cual; document.getElementById("sf-texto").textContent = cual === "camara" ? "Pon tu cara dentro del óvalo, con los ojos sobre las dos marcas. De frente, sin lentes y con buena luz." : cual === "ajuste" ? "Mueve la foto y usa el zoom hasta que tus ojos queden sobre las dos marcas." : "Sube una foto de frente, sin lentes y con buena luz. Después la encuadras con la guía."; };
-  const mueve = () => { fo.style.transform = `translate(${P.x}px, ${P.y}px) scale(${P.z})`; };
-  const ajusta = src => { apaga(); P = { x: 0, y: 0, z: 1 }; zoom.value = 1; fo.onload = () => { paso("ajuste"); mueve(); }; fo.src = src; };
+  const paso = cual => { dlg.dataset.paso = cual; document.getElementById("sf-texto").textContent = cual === "camara" ? "Pon tu cara dentro de la silueta, con los ojos sobre las dos marcas. De frente, sin lentes y con buena luz." : cual === "ajuste" ? "Arrastra cada círculo al centro de un ojo y las dos líneas al borde de tu cara. Así el marco queda a tu medida." : "Sube una foto de frente, sin lentes y con buena luz. Después marcas tus ojos y el borde de tu cara."; };
+  /* Corrector: cuatro marcas que se arrastran. Con ellas se reencuadra la foto y el marco toma la medida de la cara */
+  const pon = () => { M.sd[1] = M.si[1] = (M.od[1] + M.oi[1]) / 2; pts.forEach(b => { const v = M[b.dataset.p]; b.style.left = v[0] * 100 + "%"; b.style.top = v[1] * 100 + "%"; }); };
+  const detecta = async () => {
+    if (!("FaceDetector" in window)) return;
+    try {
+      const c = (await new FaceDetector({ fastMode: true, maxDetectedFaces: 1 }).detect(fo))[0]; if (!c) return;
+      const sw = zona.clientWidth, sh = zona.clientHeight, e = Math.max(sw / fo.naturalWidth, sh / fo.naturalHeight), ox = (sw - fo.naturalWidth * e) / 2, oy = (sh - fo.naturalHeight * e) / 2;
+      const ojos = (c.landmarks || []).filter(l => l.type === "eye").map(l => l.locations[0]).sort((a, b) => a.x - b.x), b = c.boundingBox;
+      if (ojos.length === 2) { M.od = [lim((ox + ojos[0].x * e) / sw), lim((oy + ojos[0].y * e) / sh)]; M.oi = [lim((ox + ojos[1].x * e) / sw), lim((oy + ojos[1].y * e) / sh)]; }
+      M.sd = [lim((ox + b.x * e) / sw), 0]; M.si = [lim((ox + (b.x + b.width) * e) / sw), 0]; pon();
+    } catch (e) {}
+  };
+  const ajusta = src => { apaga(); M = { od: [.38, .42], oi: [.62, .42], sd: [.22, .42], si: [.78, .42] }; aviso.textContent = ""; fo.onload = () => { paso("ajuste"); pon(); detecta(); }; fo.src = src; };
   const camara = async () => {
     paso("camara"); aviso.textContent = "";
     try { flujo = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false }); vid.srcObject = flujo; await vid.play(); }
@@ -705,10 +722,13 @@ document.addEventListener("click", ev => {
   });
   document.getElementById("sf-archivo").addEventListener("change", ev => { const f = ev.target.files[0]; if (f) { const l = new FileReader(); l.onload = () => ajusta(l.result); l.readAsDataURL(f); } ev.target.value = ""; });
   document.getElementById("sf-otra").addEventListener("click", () => { if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) camara(); else paso("sin"); });
-  zoom.addEventListener("input", () => { P.z = +zoom.value; mueve(); });
-  zona.addEventListener("pointerdown", ev => { if (dlg.dataset.paso !== "ajuste") return; arr = { x: ev.clientX - P.x, y: ev.clientY - P.y }; zona.setPointerCapture(ev.pointerId); });
-  zona.addEventListener("pointermove", ev => { if (!arr) return; P.x = ev.clientX - arr.x; P.y = ev.clientY - arr.y; mueve(); });
-  ["pointerup", "pointercancel"].forEach(e => zona.addEventListener(e, () => { arr = null; }));
+  pts.forEach(b => {
+    const ojo = b.classList.contains("ojo");
+    b.addEventListener("pointerdown", ev => { const R = zona.getBoundingClientRect(), v = M[b.dataset.p]; arr = { b, x: ev.clientX - v[0] * R.width, y: ev.clientY - v[1] * R.height }; b.setPointerCapture(ev.pointerId); ev.preventDefault(); });
+    b.addEventListener("pointermove", ev => { if (!arr || arr.b !== b) return; const R = zona.getBoundingClientRect(), v = M[b.dataset.p]; v[0] = lim((ev.clientX - arr.x) / R.width); if (ojo) v[1] = lim((ev.clientY - arr.y) / R.height); pon(); });
+    ["pointerup", "pointercancel"].forEach(e => b.addEventListener(e, () => { arr = null; }));
+    b.addEventListener("keydown", ev => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[ev.key]; if (!d) return; ev.preventDefault(); const v = M[b.dataset.p]; v[0] = lim(v[0] + d[0] * .005); if (ojo) v[1] = lim(v[1] + d[1] * .005); pon(); });
+  });
   /* Iguala la luz de la foto propia a la de las fotos de los marcos: luz de día, neutra y pareja */
   const iguala = x => {
     let d; try { d = x.getImageData(0, 0, 720, 900); } catch (e) { return ""; }
@@ -735,12 +755,17 @@ document.addEventListener("click", ev => {
     return sua > .08 ? `blur(${(sua * 1.4).toFixed(2)}px) contrast(${(1 - sua * .22).toFixed(2)}) saturate(${(1 - sua * .25).toFixed(2)})` : "";
   };
   document.getElementById("sf-usar").addEventListener("click", () => {
-    const sw = zona.clientWidth, sh = zona.clientHeight, k = 720 / sw, c = document.createElement("canvas"); c.width = 720; c.height = 900;
-    const e = Math.max(sw / fo.naturalWidth, sh / fo.naturalHeight), bw = fo.naturalWidth * e * P.z, bh = fo.naturalHeight * e * P.z, x = c.getContext("2d");
-    x.fillStyle = "#ddd"; x.fillRect(0, 0, 720, 900); x.drawImage(fo, (sw / 2 + P.x - bw / 2) * k, (sh / 2 + P.y - bh / 2) * k, bw * k, bh * k); const luz = iguala(x);
+    const { od, oi, sd, si } = M, dist = Math.hypot((oi[0] - od[0]) * 720, (oi[1] - od[1]) * 900);
+    if (!(sd[0] < od[0] && od[0] < oi[0] && oi[0] < si[0])) { aviso.textContent = "Revisa las marcas: los círculos van sobre los ojos y las líneas por fuera, en el borde de la cara."; return; }
+    if (dist < 70) { aviso.textContent = "Tu cara se ve muy chica en la foto. Toma otra más de cerca."; return; }
+    /* Reencuadre: lleva los ojos al lugar de la guía, sin dejar zonas vacías */
+    const z = Math.min(3, Math.max(1, 172.8 / dist)), tx = Math.min(0, Math.max(720 * (1 - z), 360 - z * (od[0] + oi[0]) * 360)), ty = Math.min(0, Math.max(900 * (1 - z), 378 - z * (od[1] + oi[1]) * 450));
+    const e = Math.max(720 / fo.naturalWidth, 900 / fo.naturalHeight), bw = fo.naturalWidth * e, bh = fo.naturalHeight * e, c = document.createElement("canvas"); c.width = 720; c.height = 900;
+    const x = c.getContext("2d"), q = v => [(tx + z * v[0] * 720) / 720, (ty + z * v[1] * 900) / 900], a = q(od), b = q(oi), s0 = q(sd)[0], s1 = q(si)[0];
+    x.fillStyle = "#ddd"; x.fillRect(0, 0, 720, 900); x.drawImage(fo, tx + z * (720 - bw) / 2, ty + z * (900 - bh) / 2, z * bw, z * bh); const luz = iguala(x);
     c.toBlob(bl => {
       if (urlMia) URL.revokeObjectURL(urlMia); urlMia = URL.createObjectURL(bl);
-      const mia = Object.assign({ f: urlMia, mia: true, luz }, GUIA), q = CARAS.findIndex(z => z.mia);
+      const mia = { f: urlMia, mia: true, luz, od: a, oi: b, sien: [s0, s1], oreja: [[s0 - .003, a[1] - .01], [s1 + .003, b[1] - .01]] }, q = CARAS.findIndex(z => z.mia);
       if (q < 0) CARAS.push(mia); else CARAS[q] = mia;
       dlg.close(); if (escena.dataset.modo !== "puesto") modo("puesto"); ponCara(CARAS.findIndex(z => z.mia));
     }, "image/jpeg", .9);
