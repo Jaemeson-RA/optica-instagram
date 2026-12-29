@@ -76,7 +76,7 @@ const PAG = {
     main.innerHTML = `<section><div class="ancho"><p class="migas"><a href="./">Inicio</a><span><a href="modelos.html">Modelos</a></span><span><a href="modelos.html?cat=${m.k}">${cat.n}</a></span><span>${m.id}</span></p>
       <div class="modelo"><div><div class="gal-foto" id="gal"><img src="${m.f}" alt="${vistas[0][1]}" width="800" height="600"></div>
         <div class="gal-minis" role="group" aria-label="Fotos del modelo">${vistas.length > 1 ? vistas.map((v, k) => `<button type="button" class="${v[2]}" data-v="${k}" aria-pressed="${!k}" aria-label="${k ? "Verlo puesto" : "Ver el marco"}"><img src="${v[0]}" alt=""></button>`).join("") : ""}</div></div>
-      <div><h1>${esc(pb ? pb.n : titulo(m))}</h1><p class="suave">Modelo ${m.id} · ${m.l}</p><p class="precio num">${precioTxt(m)}</p>
+      <div><h1>${esc(pb ? pb.n : titulo(m))}</h1><p class="suave">${m.nombre ? `Modelo ${m.id} · ` : ""}${m.l}</p><p class="precio num">${precioTxt(m)}</p>
         <p>Mándanos tu receta y te cotizamos este modelo con el cristal que necesites.</p>
         <div class="acciones"><a class="btn wa" data-wat="Hola, quiero cotizar el modelo ${m.id} (${m.l}). Les mando mi receta." href="#">Cotizar por WhatsApp</a><button class="btn" type="button" data-suma="${m.id}"></button>${pb ? `<a class="btn lleno" href="probador.html?m=${m.id}">Probármelo con mi foto</a>` : ""}</div>
         <ul class="puntos"><li>Envío a todo Chile o retiro en ${D.comuna}</li><li>Boleta con detalle para Isapre o seguro</li><li>Antirreflejo, filtro azul o fotocromático, a elección</li></ul></div></div>

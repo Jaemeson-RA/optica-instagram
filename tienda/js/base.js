@@ -63,11 +63,11 @@ const waTxt = t => wa + "?text=" + encodeURIComponent(t);
 const X = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
 
 /* Cabecera, pie y Mi lista: iguales en todas las páginas */
-const NAV = [["modelos", "Modelos"], ["probador", "Probador"], ["packs", "Packs"], ["como-comprar", "Cómo comprar"], ["local", "Cómo llegar"]];
+const NAV = [["modelos", "Modelos"], ["probador", "Probador"], ["packs", "Packs"], ["como-comprar", "Cómo comprar", "Comprar"], ["local", "Cómo llegar", "Local"]];
 const pag = document.body.dataset.pagina;
 document.getElementById("cab").innerHTML = `<div class="ancho">
   <a class="marca" href="./">${D.nombre}</a>
-  <nav aria-label="Principal">${NAV.map(n => `<a href="${n[0]}.html"${n[0] === pag ? ' aria-current="page"' : ""}>${n[1]}</a>`).join("")}</nav>
+  <nav aria-label="Principal">${NAV.map(n => `<a href="${n[0]}.html"${n[0] === pag ? ' aria-current="page"' : ""}>${n[2] ? `<span class="largo">${n[1]}</span><span class="corto">${n[2]}</span>` : n[1]}</a>`).join("")}</nav>
   <div class="cab-der"><a class="cuenta-ico" href="cuenta.html" aria-label="Mi cuenta"${pag === "cuenta" ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
   <button class="btn lleno ver-lista" type="button">Mi lista</button></div></div>`;
 document.getElementById("pie").innerHTML = `<div class="ancho pie-cols">

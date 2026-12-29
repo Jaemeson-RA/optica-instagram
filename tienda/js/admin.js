@@ -3,7 +3,7 @@
   const main = document.getElementById("pagina"), cab = (t, b) => `<div class="cabeza"><div class="ancho"><p class="migas"><a href="./">Inicio</a><span>Administración</span></p><h1>${t}</h1>${b ? `<p>${b}</p>` : ""}</div></div>`;
   const s = await listo;
   if (!s || !s.admin) {
-    main.innerHTML = cab("Administración", "Zona para quienes atienden la óptica.") + `<section><div class="ancho estrecho" style="margin-left:max(0px,calc((100% - var(--ancho,1120px))/2))">${Back.demo
+    main.innerHTML = cab("Administración", "Zona para quienes atienden la óptica.") + `<section><div class="ancho estrecho">${Back.demo
       ? `<p>En la demostración no hay contraseña: el panel se abre para que veas cómo funciona. Los cambios se guardan solo en este navegador.</p><button class="btn lleno" type="button" id="demo-admin">Abrir el panel de demostración</button>`
       : `<p>${s ? "Tu cuenta no tiene permiso de administración." : "Entra con la cuenta de administración."}</p><a class="btn lleno" href="cuenta.html">${s ? "Ir a mi cuenta" : "Entrar"}</a>`}</div></section>`;
     const b = document.getElementById("demo-admin"); if (b) b.onclick = async () => { await Back.entraAdmin(); location.reload(); };
