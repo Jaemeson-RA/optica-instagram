@@ -113,6 +113,10 @@ body > footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-be
 #pb-patas .som { fill: rgba(20,10,5,.32); filter: url(#pb-som); }
 [data-modo="puesto"] #pb-patas { opacity: 1; transition: opacity .28s .4s; }
 [data-modo="puesto"] #pb-visor { filter: var(--luz, brightness(1)) drop-shadow(0 3px 3px rgba(20,10,5,.3)); } [data-modo="puesto"] #pb-patas { filter: var(--luz, none); }
+/* Retratos de ejemplo: la foto con el marco ya viene compuesta (luz, sombras y patillas), así que el marco suelto se esconde */
+#pb-hecha { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s var(--esp, 0s); }
+.hecha #pb-hecha { opacity: 1; }
+.horno #pb-foto { opacity: 0; transition: opacity .2s var(--esp, 0s); } .horno #pb-patas { opacity: 0 !important; transition: none; }
 .pista { position: absolute; left: 0; right: 0; bottom: 12px; margin: 0; text-align: center; font-size: .85rem; color: var(--suave); pointer-events: none; transition: opacity .3s; }
 [data-modo="puesto"] .pista, .pista.fuera { opacity: 0; }
 .lado { position: absolute; bottom: 8px; width: 15%; min-width: 64px; aspect-ratio: 42/26; padding: 0; border: 0; background: none; cursor: pointer; opacity: .5; touch-action: manipulation; transition: opacity .15s, transform .2s cubic-bezier(.2,.8,.2,1); }
@@ -403,9 +407,9 @@ const MARCOS = [
 ];
 /* Retratos de frente. od/oi: ojos; sien: bordes de la cara a la altura de los ojos; oreja: donde la patilla se pierde */
 const CARAS = [
-  { f: "fotos/cara-2.jpg", od: [.3825, .4193], oi: [.6175, .4207], sien: [.215, .78], oreja: [[.212, .405], [.785, .405]] },
-  { f: "fotos/cara-5.jpg", od: [.3825, .42], oi: [.6175, .42], sien: [.272, .725], oreja: [[.268, .415], [.728, .412]] },
-  { f: "fotos/cara-4.jpg", od: [.3825, .3584], oi: [.6175, .3608], sien: [.215, .76], oreja: [[.213, .35], [.762, .352]] }
+  { f: "fotos/cara-2.jpg", k: "c2", od: [.3825, .4193], oi: [.6175, .4207], sien: [.215, .78], oreja: [[.212, .405], [.785, .405]] },
+  { f: "fotos/cara-5.jpg", k: "c5", od: [.3825, .42], oi: [.6175, .42], sien: [.272, .725], oreja: [[.268, .415], [.728, .412]] },
+  { f: "fotos/cara-4.jpg", k: "c4", od: [.3825, .3584], oi: [.6175, .3608], sien: [.215, .76], oreja: [[.213, .35], [.762, .352]] }
 ];
 /* La foto propia se encuadra con la misma guía, así que los ojos y la cara quedan en un lugar conocido */
 const GUIA = { od: [.38, .42], oi: [.62, .42], sien: [.22, .78], oreja: [[.217, .41], [.783, .41]] };
@@ -452,7 +456,7 @@ const S = {
     <p class="suave">Son fotos de nuestros marcos, no dibujos. Inclínalos, míralos puestos y suma a tu lista los que te gusten.</p>
     <div class="probador"><div class="escenario">
       <div class="escena" id="pb-escena" data-modo="marco">
-        <div class="cara"><img id="pb-cara" src="fotos/cara-2.jpg" alt="" loading="lazy"></div>
+        <div class="cara"><img id="pb-cara" src="fotos/cara-2.jpg" alt="" loading="lazy"><img id="pb-hecha" alt=""></div>
         <svg id="pb-patas" aria-hidden="true"><defs><linearGradient id="pb-g0" gradientUnits="userSpaceOnUse"></linearGradient><linearGradient id="pb-g1" gradientUnits="userSpaceOnUse"></linearGradient><filter id="pb-som" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="2.2"/></filter></defs><path class="som"/><path class="som"/><path/><path/></svg>
         <div id="pb-visor"><img id="pb-foto" alt="" draggable="false"></div>
         <p class="pista" id="pb-pista"></p></div>
@@ -576,7 +580,7 @@ document.addEventListener("click", ev => {
   const sec = document.getElementById("probador"); if (!sec) return;
   const $ = id => document.getElementById("pb-" + id), n = MARCOS.length, escena = $("escena"), cv = $("visor"), ft = $("foto");
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches, fino = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const mini = k => `fotos/${MARCOS[k].f}.webp`, puesta = k => `fotos/${MARCOS[k].f}-p.webp?v=3`;
+  const mini = k => `fotos/${MARCOS[k].f}.webp`, puesta = k => `fotos/${MARCOS[k].f}-p.webp?v=4`;
   /* Puesto se usa la versión sin patillas: en la foto de mesa van plegadas detrás de los cristales */
   const vista = () => escena.dataset.modo === "puesto" ? puesta(i) : mini(i);
   let i = 0, cara = 0, saliendo = false, pend = 0, anims = [];
@@ -587,6 +591,16 @@ document.addEventListener("click", ev => {
   /* Deja la foto centrada en la escena o, si va puesta, a la escala del rostro: el centro de cada lente cae sobre un ojo,
      el marco nunca queda más ancho que la cara y las patillas se dibujan abiertas, desde la bisagra hasta la oreja */
   const patas = $("patas"), trazos = patas.querySelectorAll("path"), grads = patas.querySelectorAll("linearGradient");
+  const hecha = $("hecha"), horno = () => { const c = CARAS[cara]; return escena.dataset.modo === "puesto" && c.k ? `fotos/pu/${c.k}-${MARCOS[i].f.slice(3)}.jpg` : ""; };
+  const hornea = () => {
+    const u = horno(); escena.classList.toggle("horno", !!u);
+    if (!u) { escena.classList.remove("hecha"); return; }
+    if (hecha.dataset.u === u) { escena.classList.add("hecha"); return; }
+    if ((hecha.dataset.u || "").slice(0, 11) !== u.slice(0, 11)) escena.classList.remove("hecha");
+    const im = new Image(), k = CARAS[cara].k;
+    im.onload = () => { if (horno() !== u) return; hecha.src = u; hecha.dataset.u = u; escena.classList.add("hecha"); MARCOS.forEach(m => { new Image().src = `fotos/pu/${k}-${m.f.slice(3)}.jpg`; }); };
+    im.src = u;
+  };
   const coloca = suave => {
     const pu = escena.dataset.modo === "puesto", m = MARCOS[i], E = escena.getBoundingClientRect(), w = cv.offsetWidth, h = w * (pu ? m.r : m.rm);
     let t = `translate(${(E.width / 2).toFixed(1)}px, ${(E.height / 2).toFixed(1)}px) rotate(0rad) scale(1) translate(${(-w / 2).toFixed(1)}px, ${(-h / 2).toFixed(1)}px)`;
@@ -598,7 +612,7 @@ document.addEventListener("click", ev => {
       const s = Math.min(Math.hypot(dx, dy) * .97 / Math.hypot((o[2] - o[0]) * w, (o[3] - o[1]) * h), (c.sien[1] - c.sien[0]) * B.width / ((m.h[2] - m.h[0]) * w));
       const pvx = (o[0] + o[2]) / 2 * w, pvy = (o[1] + o[3]) / 2 * h, co = Math.cos(ang), si = Math.sin(ang);
       t = `translate(${cx.toFixed(1)}px, ${cy.toFixed(1)}px) rotate(${ang.toFixed(4)}rad) scale(${s.toFixed(4)}) translate(${(-pvx).toFixed(1)}px, ${(-pvy).toFixed(1)}px)`;
-      const g1 = s * w * .042, g2 = g1 * .62;
+      const g1 = s * w * .026, g2 = g1 * .6;
       [0, 1].forEach(l => {
         const lx = (m.h[l * 2] + (l ? -.012 : .012)) * w - pvx, ly = m.h[l * 2 + 1] * h - pvy;
         const hx = cx + s * (lx * co - ly * si), hy = cy + s * (lx * si + ly * co); let ox = bx + c.oreja[l][0] * B.width, oy = by + c.oreja[l][1] * B.height;
@@ -616,6 +630,7 @@ document.addEventListener("click", ev => {
     if (!suave) cv.style.transition = "none";
     cv.style.transform = t;
     if (!suave) { cv.offsetWidth; cv.style.transition = ""; }
+    hornea();
   };
   const pinta = () => {
     const m = MARCOS[i], a = (i + n - 1) % n, s = (i + 1) % n;
@@ -627,7 +642,7 @@ document.addEventListener("click", ev => {
     ft.src = vista(); ft.alt = m.n;
     pintaBoton(); coloca(false);
   };
-  const aparece = () => { if (!quieto) ft.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" }); };
+  const aparece = () => { if (!quieto && !escena.classList.contains("horno")) ft.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" }); };
   const cambia = dir => {
     const paso = () => { i = (((i + dir + pend) % n) + n) % n; pend = 0; pinta(); };
     if (saliendo) { pend += dir; return; }
@@ -670,6 +685,7 @@ document.addEventListener("click", ev => {
 
   const modo = m => {
     anims.forEach(a => a.cancel()); anims = [];
+    escena.style.setProperty("--esp", m === "puesto" && !quieto ? ".45s" : "0s"); setTimeout(() => escena.style.setProperty("--esp", "0s"), 700);
     escena.dataset.modo = m; ft.src = vista(); coloca(!quieto); anda();
     $("caras").hidden = m !== "puesto";
     $("cara").alt = m === "puesto" ? "Retrato de ejemplo" : "";
