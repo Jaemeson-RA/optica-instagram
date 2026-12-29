@@ -580,7 +580,7 @@ document.addEventListener("click", ev => {
   const sec = document.getElementById("probador"); if (!sec) return;
   const $ = id => document.getElementById("pb-" + id), n = MARCOS.length, escena = $("escena"), cv = $("visor"), ft = $("foto");
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches, fino = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const mini = k => `fotos/${MARCOS[k].f}.webp`, puesta = k => `fotos/${MARCOS[k].f}-p.webp?v=4`;
+  const mini = k => `fotos/${MARCOS[k].f}.webp`, puesta = k => `fotos/${MARCOS[k].f}-p.webp?v=5`;
   /* Puesto se usa la versión sin patillas: en la foto de mesa van plegadas detrás de los cristales */
   const vista = () => escena.dataset.modo === "puesto" ? puesta(i) : mini(i);
   let i = 0, cara = 0, saliendo = false, pend = 0, anims = [];
@@ -591,14 +591,51 @@ document.addEventListener("click", ev => {
   /* Deja la foto centrada en la escena o, si va puesta, a la escala del rostro: el centro de cada lente cae sobre un ojo,
      el marco nunca queda más ancho que la cara y las patillas se dibujan abiertas, desde la bisagra hasta la oreja */
   const patas = $("patas"), trazos = patas.querySelectorAll("path"), grads = patas.querySelectorAll("linearGradient");
-  const hecha = $("hecha"), horno = () => { const c = CARAS[cara]; return escena.dataset.modo === "puesto" && c.k ? `fotos/pu/${c.k}-${MARCOS[i].f.slice(3)}.jpg?v=4` : ""; };
+  /* Foto propia: la misma composición de los retratos de ejemplo, hecha en el teléfono (la foto no sale del dispositivo) */
+  const lienzos = new Map(), trae = u => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = u; });
+  const compone = async (c, k) => {
+    const id = c.f + "|" + k; if (lienzos.has(id)) return lienzos.get(id);
+    lienzos.forEach((u, q) => { if (q.indexOf(c.f + "|")) { URL.revokeObjectURL(u); lienzos.delete(q); } });
+    const m = MARCOS[k], [ca, fr] = await Promise.all([trae(c.f), trae(puesta(k))]), W = 720, H = 900, w = fr.naturalWidth, h = fr.naturalHeight, o = m.o;
+    const cn = document.createElement("canvas"); cn.width = W; cn.height = H; const x = cn.getContext("2d"); x.drawImage(ca, 0, 0, W, H);
+    const dx = (c.oi[0] - c.od[0]) * W, dy = (c.oi[1] - c.od[1]) * H, cx = (c.od[0] + c.oi[0]) / 2 * W, cy = (c.od[1] + c.oi[1]) / 2 * H;
+    const ang = Math.atan2(dy, dx) - Math.atan2((o[3] - o[1]) * h, (o[2] - o[0]) * w);
+    const s = Math.min(Math.hypot(dx, dy) * .97 / Math.hypot((o[2] - o[0]) * w, (o[3] - o[1]) * h), (c.sien[1] - c.sien[0]) * W / ((m.h[2] - m.h[0]) * w));
+    const pvx = (o[0] + o[2]) / 2 * w, pvy = (o[1] + o[3]) / 2 * h, co = Math.cos(ang), si = Math.sin(ang), g1 = s * w * .024, g2 = g1 * .55;
+    const marco = () => { x.save(); x.translate(cx, cy); x.rotate(ang); x.scale(s, s); x.drawImage(fr, -pvx, -pvy, w, h); x.restore(); };
+    const ps = [0, 1].map(l => {
+      const lx = (m.h[l * 2] + (l ? -.012 : .012)) * w - pvx, ly = m.h[l * 2 + 1] * h - pvy, hx = cx + s * (lx * co - ly * si), hy = cy + s * (lx * si + ly * co);
+      const tp = (c.oreja[l][0] * W - hx) * co + (c.oreja[l][1] * H - hy) * si, ab = Math.abs(tp), ox = hx + co * tp + si * ab * .1, oy = hy + si * tp - co * ab * .1;
+      const vx = ox - hx, vy = oy - hy, d = Math.hypot(vx, vy); if ((l ? vx <= 0 : vx >= 0) || d < g1 * 1.2) return null;
+      return { hx, hy, ox, oy, nx: -vy / d, ny: vx / d };
+    }).filter(Boolean);
+    const pata = p => { x.beginPath(); x.moveTo(p.hx + p.nx * g1 / 2, p.hy + p.ny * g1 / 2); x.lineTo(p.ox + p.nx * g2 / 2, p.oy + p.ny * g2 / 2); x.lineTo(p.ox - p.nx * g2 / 2, p.oy - p.ny * g2 / 2); x.lineTo(p.hx - p.nx * g1 / 2, p.hy - p.ny * g1 / 2); x.closePath(); x.fill(); };
+    const tinte = (p, a, b) => { const g = x.createLinearGradient(p.hx, p.hy, p.ox, p.oy); g.addColorStop(0, a); g.addColorStop(.8, b); g.addColorStop(1, "rgba(0,0,0,0)"); return g; };
+    /* Sombras sobre la piel: se dibuja todo corrido fuera del lienzo y solo cae la sombra (funciona también en Safari) */
+    [[5, 2.5, .5], [16, 6, .3]].forEach(([bl, dy2, al]) => {
+      x.save(); x.shadowColor = `rgba(24,12,6,${al})`; x.shadowBlur = bl; x.shadowOffsetX = 3000; x.shadowOffsetY = dy2; x.translate(-3000, 0);
+      ps.forEach(p => { x.fillStyle = tinte(p, "#000", "#000"); pata(p); }); marco(); x.restore();
+    });
+    if (c.luz && "filter" in x) x.filter = c.luz;
+    ps.forEach(p => {
+      x.fillStyle = tinte(p, m.c, "#" + [1, 3, 5].map(q => Math.round(parseInt(m.c.slice(q, q + 2), 16) * .62).toString(16).padStart(2, "0")).join("")); pata(p);
+      x.strokeStyle = tinte(p, "rgba(255,255,255,.3)", "rgba(255,255,255,.08)"); x.lineWidth = Math.max(.8, g1 * .16); const q = p.ny > 0 ? -1 : 1;
+      x.beginPath(); x.moveTo(p.hx + q * p.nx * g1 * .36, p.hy + q * p.ny * g1 * .36); x.lineTo(p.ox + q * p.nx * g2 * .36, p.oy + q * p.ny * g2 * .36); x.stroke();
+    });
+    marco();
+    const u = URL.createObjectURL(await new Promise(ok => cn.toBlob(ok, "image/jpeg", .9))); lienzos.set(id, u); return u;
+  };
+  const hecha = $("hecha"), quien = () => { const c = CARAS[cara]; return c.k || (c.mia ? c.f : ""); };
+  const horno = () => { const c = CARAS[cara]; return escena.dataset.modo !== "puesto" ? "" : c.k ? `fotos/pu/${c.k}-${MARCOS[i].f.slice(3)}.jpg?v=4` : c.mia ? c.f + "|" + i : ""; };
   const hornea = () => {
-    const u = horno(); escena.classList.toggle("horno", !!u);
+    const u = horno(), c = CARAS[cara]; escena.classList.toggle("horno", !!u);
     if (!u) { escena.classList.remove("hecha"); return; }
     if (hecha.dataset.u === u) { escena.classList.add("hecha"); return; }
-    if ((hecha.dataset.u || "").slice(0, 11) !== u.slice(0, 11)) escena.classList.remove("hecha");
-    const im = new Image(), k = CARAS[cara].k;
-    im.onload = () => { if (horno() !== u) return; hecha.src = u; hecha.dataset.u = u; escena.classList.add("hecha"); MARCOS.forEach(m => { new Image().src = `fotos/pu/${k}-${m.f.slice(3)}.jpg?v=4`; }); };
+    if (hecha.dataset.q !== quien()) escena.classList.remove("hecha");
+    const pon = src => { if (horno() !== u) return; hecha.src = src; hecha.dataset.u = u; hecha.dataset.q = quien(); escena.classList.add("hecha"); };
+    if (c.mia) { compone(c, i).then(pon, () => { if (horno() === u) escena.classList.remove("horno", "hecha"); }); return; }
+    const im = new Image(), k = c.k;
+    im.onload = () => { pon(u); MARCOS.forEach(m => { new Image().src = `fotos/pu/${k}-${m.f.slice(3)}.jpg?v=4`; }); };
     im.src = u;
   };
   const coloca = suave => {
