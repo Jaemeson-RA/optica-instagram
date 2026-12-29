@@ -292,39 +292,108 @@ dialog h3 { font-family: var(--ft); font-weight: var(--pt, 400); font-size: 1.6r
 @media (max-width: 560px) { [data-estilo="3"] .prod { grid-template-columns: 84px 1fr; } [data-estilo="3"] .prod .foto { grid-row: span 3; } [data-estilo="3"] .prod .precio { grid-column: 2; grid-row: auto; max-width: none; text-align: left; } [data-estilo="3"] .heroe .foto { aspect-ratio: 4/3; } }
 
 /* ================= 4 · Color ================= */
-[data-estilo="4"] { --fondo:#fff; --tinta:#18123a; --suave:#4a4666; --sup:#f1efff; --acento:#2f49e0; --linea:#18123a; --ft:"Bricolage Grotesque", system-ui, sans-serif; --fc:"Bricolage Grotesque", system-ui, sans-serif; --pt:800; --r:22px; --rb:999px; --amarillo:#ffd84d; --rosa:#ffc2d4; }
+.suma { display: none; }
+[data-estilo="4"] { --fondo:#fff; --tinta:#18123a; --suave:#4a4666; --sup:#f1efff; --acento:#2f49e0; --linea:#18123a; --ft:"Bricolage Grotesque", system-ui, sans-serif; --fc:"Bricolage Grotesque", system-ui, sans-serif; --pt:800; --r:22px; --rb:999px; --amarillo:#ffd84d; --rosa:#ffc2d4; --celeste:#bfe6ff; --menta:#c8f0cf; --durazno:#ffe0c2; --lila:#e2d8ff; }
 [data-estilo="4"] ::selection, [data-estilo="4"]::selection { background: var(--amarillo); color: var(--tinta); }
 [data-estilo="4"] h1 { font-size: clamp(2.5rem, 7.5vw, 5.2rem); line-height: .98; letter-spacing: -.035em; }
 [data-estilo="4"] h2 { font-size: clamp(1.9rem, 4.6vw, 3.1rem); letter-spacing: -.03em; line-height: 1.02; }
 [data-estilo="4"] header { background: var(--amarillo); border-bottom: 0; } [data-estilo="4"] .marca { font-size: 1.4rem; letter-spacing: -.02em; }
-[data-estilo="4"] .heroe { background: var(--amarillo); padding: clamp(24px, 5vw, 56px) 0 clamp(40px, 7vw, 80px); }
-[data-estilo="4"] .heroe .ancho { display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; align-items: center; }
-[data-estilo="4"] .heroe .bajada { font-size: 1.15rem; max-width: 40ch; }
-[data-estilo="4"] .gafas { display: flex; align-items: center; justify-content: center; }
-[data-estilo="4"] .gafas .lente { flex: 1 1 0; max-width: 250px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 10px solid var(--tinta); background: var(--rosa); }
-[data-estilo="4"] .gafas .lente + .puente + .lente { background: #bfe6ff; } [data-estilo="4"] .gafas .lente img { width: 100%; height: 100%; object-fit: contain; padding: 12%; filter: drop-shadow(0 6px 5px rgb(20 20 20 / .2)); }
-[data-estilo="4"] .gafas .puente { flex: 0 0 9%; height: 26px; border-top: 10px solid var(--tinta); border-radius: 50% 50% 0 0 / 100% 100% 0 0; margin: 0 -3px; transform: translateY(-14px); }
 [data-estilo="4"] .btn { border-width: 2px; font-weight: 600; } [data-estilo="4"] .btn.lleno { background: var(--tinta); color: #fff; }
+
+/* Portada: el precio manda y al lado van tres retratos con marcos de la tienda */
+[data-estilo="4"] .heroe { background: var(--amarillo); padding: clamp(20px, 5vw, 56px) 0 clamp(48px, 7vw, 84px); overflow: hidden; }
+[data-estilo="4"] .heroe .ancho { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(30px, 4vw, 56px); align-items: center; }
+[data-estilo="4"] h1 .pr { display: inline-block; background: #fff; border-radius: .22em; padding: .02em .16em .07em; rotate: -2deg; white-space: nowrap; }
+[data-estilo="4"] .heroe .bajada { font-size: 1.15rem; max-width: 40ch; }
+[data-estilo="4"] .retratos { display: grid; grid-template-columns: 1fr 1.2fr 1fr; align-items: center; padding: 0 2% 14px; }
+[data-estilo="4"] .ret { position: relative; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; border-radius: var(--r); }
+[data-estilo="4"] .ret img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border: 5px solid #fff; border-radius: var(--r); box-shadow: 0 18px 26px -16px rgb(24 18 58 / .55); }
+[data-estilo="4"] .ret:nth-child(1) { rotate: -5deg; translate: 9% 5%; } [data-estilo="4"] .ret:nth-child(1) img { border-radius: 999px 999px var(--r) var(--r); }
+[data-estilo="4"] .ret:nth-child(2) { z-index: 1; }
+[data-estilo="4"] .ret:nth-child(3) { rotate: 4deg; translate: -9% -4%; }
+[data-estilo="4"] .ret > span { position: absolute; left: 50%; bottom: -12px; translate: -50% 0; background: var(--tinta); color: #fff; font-size: .8rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-estilo="4"] .ret { animation: sube .7s cubic-bezier(.2,.8,.2,1) both; } [data-estilo="4"] .ret:nth-child(1) { animation-delay: .1s; } [data-estilo="4"] .ret:nth-child(3) { animation-delay: .2s; }
+  @keyframes sube { from { opacity: 0; translate: 0 28px; } }
+}
+@media (hover: hover) { [data-estilo="4"] .ret { transition: scale .25s cubic-bezier(.2,.8,.2,1); } [data-estilo="4"] .ret:hover { scale: 1.04; z-index: 2; } }
+
+/* Categorías en baldosas de color */
 [data-estilo="4"] .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
-[data-estilo="4"] .cat { text-decoration: none; font-weight: 600; font-size: 1.1rem; border-radius: var(--r); padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 14px; }
-[data-estilo="4"] .cat:nth-child(1) { background: var(--rosa); } [data-estilo="4"] .cat:nth-child(2) { background: var(--amarillo); } [data-estilo="4"] .cat:nth-child(3) { background: #bfe6ff; } [data-estilo="4"] .cat:nth-child(4) { background: #c8f0cf; } [data-estilo="4"] .cat:nth-child(5) { background: #ffe0c2; } [data-estilo="4"] .cat:nth-child(6) { background: #e2d8ff; }
-[data-estilo="4"] .cat .foto { aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
+[data-estilo="4"] .cat { text-decoration: none; font-weight: 600; font-size: 1.1rem; line-height: 1.2; border-radius: var(--r); padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+[data-estilo="4"] .cat small { display: block; font-weight: 400; font-size: .9rem; color: var(--suave); margin-top: 3px; }
+[data-estilo="4"] .cat:nth-child(1) { background: var(--rosa); } [data-estilo="4"] .cat:nth-child(2) { background: var(--amarillo); } [data-estilo="4"] .cat:nth-child(3) { background: var(--celeste); } [data-estilo="4"] .cat:nth-child(4) { background: var(--menta); } [data-estilo="4"] .cat:nth-child(5) { background: var(--durazno); } [data-estilo="4"] .cat:nth-child(6) { background: var(--lila); }
+[data-estilo="4"] .cat .foto { aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #fff; }
 @media (hover: hover) { [data-estilo="4"] .cat .foto { transition: transform .25s cubic-bezier(.2,.8,.2,1); } [data-estilo="4"] .cat:hover .foto { transform: rotate(-4deg) scale(1.03); } }
+
+/* Filas que se deslizan con el dedo: marcos con color y retratos */
+[data-estilo="4"] .fila { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 22px; overscroll-behavior-x: contain; margin: 24px -22px 0; padding: 4px 22px 18px; scrollbar-width: thin; scrollbar-color: var(--tinta) transparent; }
+[data-estilo="4"] .fila > * { flex: 0 0 min(58%, 240px); scroll-snap-align: start; }
+[data-estilo="4"] #color { background: var(--sup); }
+[data-estilo="4"] .tono { border: 0; padding: 14px 14px 16px; border-radius: var(--r); background: var(--t); color: var(--tinta); font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; display: flex; flex-direction: column; gap: 2px; }
+[data-estilo="4"] .tono img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: contain; margin-bottom: 8px; filter: drop-shadow(0 8px 7px rgb(24 18 58 / .22)); transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+[data-estilo="4"] .tono b { font-size: 1.05rem; line-height: 1.2; } [data-estilo="4"] .tono small { color: var(--suave); }
+[data-estilo="4"] .tono:active img { transform: scale(.96); }
+@media (hover: hover) and (pointer: fine) { [data-estilo="4"] .tono:hover img { transform: rotate(-4deg) scale(1.06); } }
+[data-estilo="4"] #puestos { background: var(--rosa); }
+[data-estilo="4"] .fila > .look { flex-basis: min(66%, 270px); }
+[data-estilo="4"] .look { border: 0; padding: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; touch-action: manipulation; border-radius: var(--r); }
+[data-estilo="4"] .look img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--r); transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+[data-estilo="4"] .look:active img { transform: scale(.98); }
+[data-estilo="4"] .look b { display: block; margin-top: 10px; line-height: 1.2; } [data-estilo="4"] .look small { color: var(--suave); }
+
+/* Catálogo: tarjetas blancas sobre azul, cada foto con su fondo de color */
 [data-estilo="4"] #coleccion { background: var(--acento); color: #fff; } [data-estilo="4"] #coleccion .suave, [data-estilo="4"] #coleccion .ficha { color: #dfe4ff; }
-[data-estilo="4"] .prods { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 22px 18px; margin: 26px -22px 0; scrollbar-color: #fff transparent; scrollbar-width: thin; }
-[data-estilo="4"] .prod { flex: 0 0 min(64%, 260px); scroll-snap-align: start; background: #fff; color: var(--tinta); border-radius: var(--r); padding: 10px 10px 18px; }
-[data-estilo="4"] .prod .foto { border-radius: 14px; } [data-estilo="4"] .prod h3, [data-estilo="4"] .prod p { padding: 0 8px; } [data-estilo="4"] #coleccion .prod .ficha { color: var(--suave); }
-[data-estilo="4"] .prod .precio { font-size: 1.05rem; font-weight: 800; letter-spacing: -.01em; } [data-estilo="4"] .prod .abre { border-radius: var(--r); } [data-estilo="4"] #coleccion .btn { border-color: #fff; color: #fff; } [data-estilo="4"] #coleccion .btn[aria-pressed="true"] { background: #fff; color: var(--tinta); } [data-estilo="4"] #packs { background: var(--amarillo); } [data-estilo="4"] #packs .servicios li { border-color: var(--tinta); } [data-estilo="4"] .packs strong { font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; }
-[data-estilo="4"] .promesas { background: var(--rosa); } [data-estilo="4"] .promesas ul { display: grid; gap: 6px; }
+[data-estilo="4"] .prods { grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 26px; }
+[data-estilo="4"] .prod { background: #fff; color: var(--tinta); border-radius: var(--r); padding: 8px 8px 16px; }
+[data-estilo="4"] .prod .foto { border-radius: 16px; aspect-ratio: 1; background: var(--rosa); }
+[data-estilo="4"] .prod:nth-child(6n+2) .foto { background: var(--amarillo); } [data-estilo="4"] .prod:nth-child(6n+3) .foto { background: var(--celeste); } [data-estilo="4"] .prod:nth-child(6n+4) .foto { background: var(--menta); } [data-estilo="4"] .prod:nth-child(6n+5) .foto { background: var(--durazno); } [data-estilo="4"] .prod:nth-child(6n) .foto { background: var(--lila); }
+[data-estilo="4"] .prod h3, [data-estilo="4"] .prod p { padding: 0 8px; } [data-estilo="4"] #coleccion .prod .ficha { color: var(--suave); }
+[data-estilo="4"] .prod .precio { font-size: 1rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.25; } [data-estilo="4"] .prod .abre { border-radius: var(--r); }
+[data-estilo="4"] .suma { display: grid; place-items: center; position: absolute; top: 14px; right: 14px; z-index: 1; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--tinta); font: 800 1.5rem/1 var(--ft); cursor: pointer; touch-action: manipulation; transition: transform .15s, background-color .15s; }
+[data-estilo="4"] .suma::before { content: "+"; } [data-estilo="4"] .suma[aria-pressed="true"] { background: var(--tinta); color: #fff; } [data-estilo="4"] .suma[aria-pressed="true"]::before { content: "✓"; font-size: 1.15rem; }
+[data-estilo="4"] .suma:active { transform: scale(.88); }
+[data-estilo="4"] #coleccion .btn { border-color: #fff; color: #fff; } [data-estilo="4"] #coleccion .btn[aria-pressed="true"] { background: #fff; color: var(--tinta); }
+
+/* Probador */
+[data-estilo="4"] .escena { --escena: var(--celeste); } [data-estilo="4"] .panel h3 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); letter-spacing: -.03em; line-height: 1.02; } [data-estilo="4"] .panel .precio { font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; }
+
+/* Packs: una tarjeta por pack, con su precio y su botón */
+[data-estilo="4"] #packs { background: var(--amarillo); }
+[data-estilo="4"] .packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
+[data-estilo="4"] #packs .servicios li { border: 0; background: #fff; border-radius: var(--r); padding: 20px; flex-direction: column; align-items: flex-start; gap: 16px; }
+[data-estilo="4"] .packs b { display: block; font-size: 1.15rem; line-height: 1.2; }
+[data-estilo="4"] .packs strong { font-size: clamp(2rem, 3.4vw, 2.6rem); font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+[data-estilo="4"] .packs .btn { margin-top: auto; align-self: stretch; }
+[data-estilo="4"] .nota-pack { margin-top: 18px; color: var(--tinta); }
+
+[data-estilo="4"] .promesas { background: var(--menta); } [data-estilo="4"] .promesas ul { display: grid; gap: 6px; }
 [data-estilo="4"] .promesas li { font-family: var(--ft); font-weight: 800; font-size: clamp(1.6rem, 4.6vw, 3.1rem); letter-spacing: -.03em; line-height: 1.08; }
 [data-estilo="4"] .promesas li small { display: block; font-size: 1rem; font-weight: 400; letter-spacing: 0; margin: .3em 0 .9em; }
-[data-estilo="4"] .insta div { border-radius: 14px; } [data-estilo="4"] .insta div:nth-child(3n+1) { background: var(--amarillo); } [data-estilo="4"] .insta div:nth-child(3n+2) { background: var(--rosa); }
-[data-estilo="4"] .escena { --escena: var(--rosa); } [data-estilo="4"] .panel h3 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); letter-spacing: -.03em; line-height: 1.02; } [data-estilo="4"] .panel .precio { font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; }
+
+/* Cómo comprar: cuatro tarjetas numeradas */
 [data-estilo="4"] #visita { background: var(--sup); }
-[data-estilo="4"] .mapa { border: 0; }
+[data-estilo="4"] .pasos { max-width: none; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 24px; }
+[data-estilo="4"] .pasos li { display: block; background: #fff; border-radius: var(--r); padding: 18px 18px 20px; }
+[data-estilo="4"] .pasos li::before { content: counter(paso); display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--amarillo); color: var(--tinta); font: 800 1.5rem/1 var(--ft); margin-bottom: 14px; }
+[data-estilo="4"] .pasos li:nth-child(2)::before { background: var(--rosa); } [data-estilo="4"] .pasos li:nth-child(3)::before { background: var(--celeste); } [data-estilo="4"] .pasos li:nth-child(4)::before { background: var(--menta); }
+[data-estilo="4"] .pasos h3 { font-size: 1.15rem; line-height: 1.2; margin: 0 0 .4em; }
+
+[data-estilo="4"] #opiniones { background: var(--celeste); }
+[data-estilo="4"] .opiniones { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+[data-estilo="4"] .opinion { background: #fff; border-radius: var(--r); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+[data-estilo="4"] .opinion p { font-size: 1.05rem; line-height: 1.45; margin: 0; }
+
+[data-estilo="4"] .insta div { border-radius: 14px; } [data-estilo="4"] .insta div:nth-child(3n+1) { background: var(--amarillo); } [data-estilo="4"] .insta div:nth-child(3n+2) { background: var(--rosa); }
+[data-estilo="4"] .insta div.p img { width: 100%; height: 100%; object-fit: cover; filter: none; }
+[data-estilo="4"] #local { background: var(--sup); } [data-estilo="4"] .mapa { border: 0; background: #fff; }
 [data-estilo="4"] .cierre { background: var(--tinta); color: #fff; } [data-estilo="4"] .cierre .suave { color: #cfcbe6; } [data-estilo="4"] .cierre .btn:not(.wa) { border-color: #fff; color: #fff; }
 [data-estilo="4"] .servicios li, [data-estilo="4"] details { border-color: #cfcbe6; }
-@media (max-width: 860px) { [data-estilo="4"] .heroe .ancho { grid-template-columns: 1fr; } [data-estilo="4"] .cats { grid-template-columns: 1fr 1fr; } [data-estilo="4"] .gafas .lente { border-width: 8px; } [data-estilo="4"] .gafas .puente { border-top-width: 8px; } }
+@media (max-width: 1000px) { [data-estilo="4"] .prods { grid-template-columns: repeat(3, 1fr); } [data-estilo="4"] .pasos { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 860px) { [data-estilo="4"] .heroe .ancho, [data-estilo="4"] .packs, [data-estilo="4"] .opiniones { grid-template-columns: 1fr; } [data-estilo="4"] .cats { grid-template-columns: 1fr 1fr; } [data-estilo="4"] .retratos { max-width: 520px; margin-inline: auto; } }
+@media (max-width: 560px) { [data-estilo="4"] .ret .mo { display: none; } [data-estilo="4"] .ret > span { font-size: .76rem; padding: 4px 10px; } }
+@media (max-width: 700px) { [data-estilo="4"] .prods { grid-template-columns: 1fr 1fr; gap: 10px; } [data-estilo="4"] .prod { padding: 6px 6px 14px; } [data-estilo="4"] .suma { top: 10px; right: 10px; } }
+@media (max-width: 560px) { [data-estilo="4"] .pasos { grid-template-columns: 1fr; } [data-estilo="4"] .pasos li { display: grid; grid-template-columns: 52px 1fr; gap: 14px; } [data-estilo="4"] .pasos li::before { margin: 0; } }
 </style>
 </head>
 <body>
@@ -421,11 +490,13 @@ const CARAS = [
 ];
 /* La foto propia se encuadra con la misma guía, así que los ojos y la cara quedan en un lugar conocido */
 const GUIA = { od: [.38, .42], oi: [.62, .42], sien: [.22, .78], oreja: [[.217, .41], [.783, .41]] };
+/* Estilo 4: marcos de color elegidos a mano. Foto, referencia, nombre del color y fondo de la baldosa */
+const TONOS = [["mujer-20", "M-20", "Verde transparente", "#cdeec0"], ["mujer-34", "M-34", "Miel", "#ffd9a8"], ["mujer-35", "M-35", "Amarillo con azul", "#cfe6ff"], ["mujer-48", "M-48", "Frambuesa", "#ffc2d4"], ["deporte-06", "D-06", "Espejo turquesa", "#b9ecf0"], ["mujer-46", "M-46", "Rosa transparente", "#ffdcd4"], ["deporte-14", "D-14", "Violeta", "#ddd2ff"], ["mujer-44", "M-44", "Burdeo", "#f1c9d0"], ["deporte-20", "D-20", "Amarillo flúor", "#eef5a0"], ["hombre-21", "H-21", "Blanco", "#dfe4f7"]];
 const ESTILOS = {
   1: { n: "Rosa", orden: ["heroe", "busca", "coleccion", "probador", "visita", "packs", "servicios", "opiniones", "insta", "local", "cierre"] },
   2: { n: "Catálogo", orden: ["heroe", "coleccion", "probador", "packs", "visita", "servicios", "opiniones", "local", "cierre"] },
   3: { n: "Gabinete", orden: ["heroe", "visita", "probador", "coleccion", "packs", "servicios", "opiniones", "local", "cierre"] },
-  4: { n: "Color", orden: ["heroe", "busca", "coleccion", "probador", "packs", "promesas", "visita", "servicios", "opiniones", "insta", "local", "cierre"] }
+  4: { n: "Color", orden: ["heroe", "busca", "color", "coleccion", "puestos", "probador", "packs", "promesas", "visita", "servicios", "opiniones", "insta", "local", "cierre"] }
 };
 const q = new URLSearchParams(location.search), est = ESTILOS[q.get("estilo")] ? q.get("estilo") : "1";
 document.body.dataset.estilo = est;
@@ -450,16 +521,23 @@ const HEROE = {
       <div class="acciones"><a class="btn lleno" data-wa href="#">Enviar mi receta</a><a class="btn" href="#coleccion">Ver los marcos</a></div></div>
       <div class="foto muro">${["mujer-18", "mujer-12", "mujer-45"].map(f => `<img src="fotos/cat/${f}.webp" alt="" width="800" height="600">`).join("")}</div></div>`,
   4: () => `<div class="heroe"><div class="ancho"><div>
-      <h1>Lentes con cristales desde ${peso(DESDE)}</h1>
+      <h1>Lentes con cristales desde <span class="pr">${peso(DESDE)}</span></h1>
       <p class="bajada">Ópticos, clip on y deportivos. Elige el tuyo, manda tu receta y te llega a la casa.</p>
-      <div class="acciones"><a class="btn lleno" href="#coleccion">Ver modelos</a><a class="btn" href="#packs">Ver packs</a></div></div>
-      <div class="gafas" aria-hidden="true"><div class="lente"><img src="fotos/cat/mujer-34.webp" alt="" width="800" height="600"></div><div class="puente"></div><div class="lente"><img src="fotos/cat/mujer-35.webp" alt="" width="800" height="600"></div></div></div></div>`
+      <div class="acciones"><a class="btn lleno" href="#coleccion">Ver los ${MODELOS.length} modelos</a><a class="btn" href="#packs">Ver packs</a></div></div>
+      <div class="retratos">${[["c6-mujer-20", "M-20", "Mujer sonriendo con el marco redondo verde"], ["dep-16", "D-16", "Deportista con el lente deportivo blanco"], ["c8-hombre-07", "H-07", "Hombre sonriendo con el marco de doble puente"]].map((r, n) => `<button type="button" class="ret" data-abre="${r[1]}"><img src="fotos/pu/${r[0]}.jpg" alt="${r[2]}, modelo ${r[1]}" width="720" height="900"${n === 1 ? ' fetchpriority="high"' : ""}><span><span class="mo">Modelo </span>${r[1]}</span></button>`).join("")}</div></div></div>`
 };
 
 const S = {
   heroe: () => HEROE[est](),
   busca: () => `<section id="busca"><div class="ancho"><h2>¿Qué andas buscando?</h2>
-    <div class="cats">${CATS.map((c, n) => `<a class="cat" href="#coleccion" data-ir="${c.k}"><div class="foto"><img src="fotos/cat/${c.k}-${["02", "06", "05", "06", "03", "05"][n]}.webp" alt="" loading="lazy" width="800" height="600"></div>${c.n}</a>`).join("")}</div></div></section>`,
+    <div class="cats">${CATS.map((c, n) => `<a class="cat" href="#coleccion" data-ir="${c.k}"><div class="foto"><img src="fotos/cat/${c.k}-${["02", "06", "05", "06", "03", "05"][n]}.webp" alt="" loading="lazy" width="800" height="600"></div>${est === "4" ? `<span>${c.n}<small>${c.c} modelos</small></span>` : c.n}</a>`).join("")}</div></div></section>`,
+  color: () => `<section id="color"><div class="ancho"><h2>Marcos con color</h2>
+    <p class="suave">Diez modelos para salir del negro de siempre. Toca uno para verlo en grande.</p>
+    <div class="fila">${TONOS.map(t => `<button type="button" class="tono" style="--t:${t[3]}" data-abre="${t[1]}"><img src="fotos/cat/${t[0]}.webp" alt="" loading="lazy" width="800" height="600"><b>${t[2]}</b><small>Modelo ${t[1]}</small></button>`).join("")}</div></div></section>`,
+  puestos: () => `<section id="puestos"><div class="ancho"><h2>Así se ven puestos</h2>
+    <p class="suave">Retratos de ejemplo con marcos de la tienda. Toca uno para verlo y cotizarlo.</p>
+    <div class="fila">${[0, 5, 4, 1, 8, 2, 7, 3, 9, 6].map(i => { const m = MARCOS[i], f = m.d || ["c6", "c7", "c7", "c6", "c8"][i] + "-" + m.f.slice(3); return `<button type="button" class="look" data-abre="${m.ref}"><img src="fotos/pu/${f}.jpg" alt="Persona con el modelo ${m.ref} puesto" loading="lazy" width="720" height="900"><b>${m.n}</b><small>Modelo ${m.ref}</small></button>`; }).join("")}</div>
+    <div class="acciones"><a class="btn lleno" href="#probador">Probármelos con mi foto</a></div></div></section>`,
   probador: () => `<section id="probador"><div class="ancho"><h2>${{ 1: "Míralos de cerca y puestos", 2: "Probador", 3: "Cada marco, de cerca", 4: "Míralos, pruébatelos, elige" }[est]}</h2>
     <p class="suave">Son fotos de nuestros marcos, no dibujos. Inclínalos, míralos puestos y suma a tu lista los que te gusten.</p>
     <div class="probador"><div class="escenario">
@@ -490,7 +568,7 @@ const S = {
       <li><div><h3>Pagas y los recibes</h3><p>Con link de pago o transferencia. Te los enviamos a cualquier región o los retiras en el local.</p></div></li></ol>
     ${est === "3" ? `<figure class="receta"><table><thead><tr><th></th><th>Esfera</th><th>Cilindro</th><th>Eje</th></tr></thead><tbody><tr><td>Ojo derecho (OD)</td><td>−1,25</td><td>−0,50</td><td>180°</td></tr><tr><td>Ojo izquierdo (OI)</td><td>−1,00</td><td>−0,75</td><td>175°</td></tr></tbody></table><figcaption>Así viene una receta. Si no entiendes la tuya, mándala igual y te la explicamos.</figcaption></figure>` : ""}</div></div></section>`,
   packs: () => `<section id="packs"><div class="ancho ${est === "2" ? "dos" : ""}"><h2>${est === "4" ? "Packs para llevar dos" : "Packs"}</h2>
-    <div><ul class="servicios packs">${PACKS.map(p => `<li><div><b>${p[0]}</b><small>${p[1]}</small></div><strong class="num">${peso(p[2])}</strong></li>`).join("")}</ul>
+    <div><ul class="servicios packs">${PACKS.map(p => `<li><div><b>${p[0]}</b><small>${p[1]}</small></div><strong class="num">${peso(p[2])}</strong>${est === "4" ? `<a class="btn lleno" data-wat="Hola, quiero cotizar el pack de ${p[0]}. Les mando mi receta." href="#">Cotizar este pack</a>` : ""}</li>`).join("")}</ul>
     <p class="suave nota-pack">Los aviadores ópticos parten en ${peso(34990)}. Graduaciones altas y multifocales se cotizan aparte.</p></div></div></section>`,
   servicios: () => `<section id="servicios"><div class="ancho dos"><div><h2>Cristales y tratamientos</h2>
     <ul class="servicios">
@@ -510,7 +588,7 @@ const S = {
   opiniones: () => `<section id="opiniones"><div class="ancho"><h2>${est === "2" ? "Opiniones en Google" : "Lo que dicen en Google"}</h2>
     <div class="opiniones">${OPINIONES.map(o => `<blockquote class="opinion" style="margin:0"><p>${o[0]}</p><footer>${o[1]} · ${o[2]}</footer></blockquote>`).join("")}</div></div></section>`,
   insta: () => `<section id="instagram"><div class="ancho"><h2>En Instagram: <a href="#">@${D.usuario}</a></h2>
-    <div class="insta">${["mujer-10", "hombre-07", "mujer-34", "deporte-15", "mujer-46", "mujer-18"].map(f => `<div><img src="fotos/cat/${f}.webp" alt="" loading="lazy" width="800" height="600"></div>`).join("")}</div></div></section>`,
+    <div class="insta">${(est === "4" ? ["pu/c7-mujer-21.jpg", "cat/mujer-34.webp", "pu/dep-06.jpg", "cat/mujer-35.webp", "pu/c6-mujer-17.jpg", "cat/deporte-14.webp"] : ["mujer-10", "hombre-07", "mujer-34", "deporte-15", "mujer-46", "mujer-18"].map(f => `cat/${f}.webp`)).map(f => `<div${f.startsWith("pu/") ? ' class="p"' : ""}><img src="fotos/${f}" alt="" loading="lazy" width="800" height="600"></div>`).join("")}</div></div></section>`,
   local: () => `<section id="local" class="local"><div class="ancho dos"><div><h2>Cómo llegar</h2>
     <dl><dt>Dirección</dt><dd>${D.direccion}<br>${D.comuna}, ${D.ciudad}</dd><dt>Horario</dt><dd>${D.horario}</dd><dt>WhatsApp</dt><dd class="num">${D.whatsapp}</dd></dl>
     <details><summary>¿Hacen envíos a regiones?</summary><p>Sí, a todo Chile. El valor y el plazo del envío te los confirmamos al cotizar.</p></details>
@@ -531,6 +609,7 @@ document.getElementById("estilos").insertAdjacentHTML("beforeend", Object.entrie
 const wa = "https://wa.me/" + String(d.whatsapp).replace(/\D/g, "");
 const waTxt = t => wa + "?text=" + encodeURIComponent(t);
 document.querySelectorAll("[data-wa]").forEach(a => { a.href = waTxt("Hola, quiero cotizar unos lentes. Les mando mi receta."); a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll("[data-wat]").forEach(a => { a.href = waTxt(a.dataset.wat); a.target = "_blank"; a.rel = "noopener"; });
 document.querySelectorAll("[data-mapa]").forEach(a => { a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(d.direccion + ", " + d.comuna + ", " + d.ciudad); a.target = "_blank"; a.rel = "noopener"; });
 
 /* Mi lista: los modelos que la persona quiere cotizar. Se guarda en el teléfono y sale completa por WhatsApp */
@@ -551,11 +630,14 @@ alCambiar.push(pintaLista); pintaLista();
 
 /* Catálogo: filtro por categoría y carga de a tandas, para que el teléfono no baje 200 fotos de una */
 const TANDA = 12; let filtro = "todos", visibles = TANDA;
+const marca = () => document.querySelectorAll("[data-suma]").forEach(b => { const on = enLista(b.dataset.suma); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", (on ? "Quitar de mi lista el modelo " : "Sumar a mi lista el modelo ") + b.dataset.suma); });
+alCambiar.push(marca);
 const pintaCat = () => {
   const todos = filtro === "todos" ? MODELOS : MODELOS.filter(m => m.k === filtro), quedan = todos.length - visibles;
-  document.getElementById("prods").innerHTML = todos.slice(0, visibles).map(m => `<article class="prod"><div class="foto"><img src="${m.f}" alt="${m.l}, modelo ${m.id}" loading="lazy" decoding="async" width="800" height="600"></div><h3>Modelo ${m.id}</h3><p class="ficha">${m.l}</p><p class="precio num">${precioTxt(m)}</p><button class="abre" type="button" data-abre="${m.id}" aria-label="Ver el modelo ${m.id}"></button></article>`).join("");
+  document.getElementById("prods").innerHTML = todos.slice(0, visibles).map(m => `<article class="prod"><div class="foto"><img src="${m.f}" alt="${m.l}, modelo ${m.id}" loading="lazy" decoding="async" width="800" height="600"></div><h3>Modelo ${m.id}</h3><p class="ficha">${m.l}</p><p class="precio num">${precioTxt(m)}</p><button class="abre" type="button" data-abre="${m.id}" aria-label="Ver el modelo ${m.id}"></button><button class="suma" type="button" data-suma="${m.id}"></button></article>`).join("");
   document.getElementById("cuantos").textContent = todos.length + " modelos";
   const mas = document.getElementById("ver-mas"); mas.hidden = quedan <= 0; mas.textContent = `Ver ${Math.min(TANDA, quedan)} más (quedan ${quedan})`;
+  marca();
 };
 const filtra = k => { filtro = k; visibles = TANDA; document.querySelectorAll("[data-filtro]").forEach(x => { x.setAttribute("aria-pressed", x.dataset.filtro === k); if (x.dataset.filtro === k) x.scrollIntoView({ block: "nearest", inline: "center" }); }); pintaCat(); };
 pintaCat();
@@ -574,8 +656,9 @@ alCambiar.push(pintaFicha);
 document.addEventListener("click", ev => {
   const t = ev.target;
   if (t.tagName === "DIALOG") { t.close(); return; }
-  const b = t.closest("[data-filtro], [data-abre], [data-ir], [data-quita], .ver-lista, #ver-mas, #ficha-sumar, [data-cierra]"); if (!b) return;
-  if (b.dataset.filtro) filtra(b.dataset.filtro);
+  const b = t.closest("[data-suma], [data-filtro], [data-abre], [data-ir], [data-quita], .ver-lista, #ver-mas, #ficha-sumar, [data-cierra]"); if (!b) return;
+  if (b.dataset.suma) alterna(b.dataset.suma);
+  else if (b.dataset.filtro) filtra(b.dataset.filtro);
   else if (b.dataset.ir) filtra(b.dataset.ir);
   else if (b.dataset.abre) abre(b.dataset.abre);
   else if (b.dataset.quita) alterna(b.dataset.quita);
