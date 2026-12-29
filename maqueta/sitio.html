@@ -605,7 +605,7 @@ document.addEventListener("click", ev => {
     const marco = () => { x.save(); x.translate(cx, cy); x.rotate(ang); x.scale(s, s); x.drawImage(fr, -pvx, -pvy, w, h); x.restore(); };
     const ps = [0, 1].map(l => {
       const lx = (m.h[l * 2] + (l ? -.012 : .012)) * w - pvx, ly = m.h[l * 2 + 1] * h - pvy, hx = cx + s * (lx * co - ly * si), hy = cy + s * (lx * si + ly * co);
-      const tp = (c.oreja[l][0] * W - hx) * co + (c.oreja[l][1] * H - hy) * si, ab = Math.abs(tp), ox = hx + co * tp + si * ab * .1, oy = hy + si * tp - co * ab * .1;
+      const tp = (c.oreja[l][0] * W - hx) * co + (c.oreja[l][1] * H - hy) * si, ab = Math.abs(tp), ox = hx + co * tp - si * ab * .04, oy = hy + si * tp + co * ab * .04;
       const vx = ox - hx, vy = oy - hy, d = Math.hypot(vx, vy); if ((l ? vx <= 0 : vx >= 0) || d < g1 * 1.2) return null;
       return { hx, hy, ox, oy, nx: -vy / d, ny: vx / d };
     }).filter(Boolean);
@@ -626,7 +626,7 @@ document.addEventListener("click", ev => {
     const u = URL.createObjectURL(await new Promise(ok => cn.toBlob(ok, "image/jpeg", .9))); lienzos.set(id, u); return u;
   };
   const hecha = $("hecha"), quien = () => { const c = CARAS[cara]; return c.k || (c.mia ? c.f : ""); };
-  const horno = () => { const c = CARAS[cara]; return escena.dataset.modo !== "puesto" ? "" : c.k ? `fotos/pu/${c.k}-${MARCOS[i].f.slice(3)}.jpg?v=4` : c.mia ? c.f + "|" + i : ""; };
+  const horno = () => { const c = CARAS[cara]; return escena.dataset.modo !== "puesto" ? "" : c.k ? `fotos/pu/${c.k}-${MARCOS[i].f.slice(3)}.jpg?v=5` : c.mia ? c.f + "|" + i : ""; };
   const hornea = () => {
     const u = horno(), c = CARAS[cara]; escena.classList.toggle("horno", !!u);
     if (!u) { escena.classList.remove("hecha"); return; }
@@ -635,7 +635,7 @@ document.addEventListener("click", ev => {
     const pon = src => { if (horno() !== u) return; hecha.src = src; hecha.dataset.u = u; hecha.dataset.q = quien(); escena.classList.add("hecha"); };
     if (c.mia) { compone(c, i).then(pon, () => { if (horno() === u) escena.classList.remove("horno", "hecha"); }); return; }
     const im = new Image(), k = c.k;
-    im.onload = () => { pon(u); MARCOS.forEach(m => { new Image().src = `fotos/pu/${k}-${m.f.slice(3)}.jpg?v=4`; }); };
+    im.onload = () => { pon(u); MARCOS.forEach(m => { new Image().src = `fotos/pu/${k}-${m.f.slice(3)}.jpg?v=5`; }); };
     im.src = u;
   };
   const coloca = suave => {
@@ -820,7 +820,7 @@ document.addEventListener("click", ev => {
     x.fillStyle = "#ddd"; x.fillRect(0, 0, 720, 900); x.drawImage(fo, tx + z * (720 - bw) / 2, ty + z * (900 - bh) / 2, z * bw, z * bh); const luz = iguala(x);
     c.toBlob(bl => {
       if (urlMia) URL.revokeObjectURL(urlMia); urlMia = URL.createObjectURL(bl);
-      const mia = { f: urlMia, mia: true, luz, od: a, oi: b, sien: [s0, s1], oreja: [[s0 - .003, a[1] - .01], [s1 + .003, b[1] - .01]] }, q = CARAS.findIndex(z => z.mia);
+      const mia = { f: urlMia, mia: true, luz, od: a, oi: b, sien: [s0, s1], oreja: [[s0 - .003, a[1]], [s1 + .003, b[1]]] }, q = CARAS.findIndex(z => z.mia);
       if (q < 0) CARAS.push(mia); else CARAS[q] = mia;
       dlg.close(); if (escena.dataset.modo !== "puesto") modo("puesto"); ponCara(CARAS.findIndex(z => z.mia));
     }, "image/jpeg", .9);
