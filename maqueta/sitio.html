@@ -408,7 +408,7 @@ const MARCOS = [
 /* Retratos de frente. od/oi: ojos; sien: bordes de la cara a la altura de los ojos; oreja: donde la patilla se pierde */
 const CARAS = [
   { f: "fotos/cara-2.jpg", k: "c2", od: [.3825, .4193], oi: [.6175, .4207], sien: [.215, .78], oreja: [[.212, .405], [.785, .405]] },
-  { f: "fotos/cara-5.jpg", k: "c5", od: [.3825, .42], oi: [.6175, .42], sien: [.272, .725], oreja: [[.268, .415], [.728, .412]] },
+  { f: "fotos/cara-5.jpg", k: "c5", od: [.409, .4133], oi: [.625, .4244], sien: [.272, .725], oreja: [[.268, .415], [.728, .412]] },
   { f: "fotos/cara-4.jpg", k: "c4", od: [.3825, .3584], oi: [.6175, .3608], sien: [.215, .76], oreja: [[.213, .35], [.762, .352]] }
 ];
 /* La foto propia se encuadra con la misma guía, así que los ojos y la cara quedan en un lugar conocido */
@@ -591,14 +591,14 @@ document.addEventListener("click", ev => {
   /* Deja la foto centrada en la escena o, si va puesta, a la escala del rostro: el centro de cada lente cae sobre un ojo,
      el marco nunca queda más ancho que la cara y las patillas se dibujan abiertas, desde la bisagra hasta la oreja */
   const patas = $("patas"), trazos = patas.querySelectorAll("path"), grads = patas.querySelectorAll("linearGradient");
-  const hecha = $("hecha"), horno = () => { const c = CARAS[cara]; return escena.dataset.modo === "puesto" && c.k ? `fotos/pu/${c.k}-${MARCOS[i].f.slice(3)}.jpg` : ""; };
+  const hecha = $("hecha"), horno = () => { const c = CARAS[cara]; return escena.dataset.modo === "puesto" && c.k ? `fotos/pu/${c.k}-${MARCOS[i].f.slice(3)}.jpg?v=4` : ""; };
   const hornea = () => {
     const u = horno(); escena.classList.toggle("horno", !!u);
     if (!u) { escena.classList.remove("hecha"); return; }
     if (hecha.dataset.u === u) { escena.classList.add("hecha"); return; }
     if ((hecha.dataset.u || "").slice(0, 11) !== u.slice(0, 11)) escena.classList.remove("hecha");
     const im = new Image(), k = CARAS[cara].k;
-    im.onload = () => { if (horno() !== u) return; hecha.src = u; hecha.dataset.u = u; escena.classList.add("hecha"); MARCOS.forEach(m => { new Image().src = `fotos/pu/${k}-${m.f.slice(3)}.jpg`; }); };
+    im.onload = () => { if (horno() !== u) return; hecha.src = u; hecha.dataset.u = u; escena.classList.add("hecha"); MARCOS.forEach(m => { new Image().src = `fotos/pu/${k}-${m.f.slice(3)}.jpg?v=4`; }); };
     im.src = u;
   };
   const coloca = suave => {
