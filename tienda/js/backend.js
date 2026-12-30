@@ -2,10 +2,10 @@
    Con SUPA vacío el sitio funciona en modo demostración: todo se guarda solo en este navegador y la contraseña no se comprueba.
    Para activar el backend real: crear un proyecto en Supabase, correr backend/esquema.sql y pegar aquí la URL y la clave pública (anon).
    La clave anon es pública por diseño: lo que protege los datos son las reglas (RLS) de esquema.sql. Nunca pegar aquí la clave service_role. */
-const SUPA = { url: "", anon: "" };
+const SUPA = { url: "https://jjassfgofbqcieftwbwq.supabase.co", anon: "sb_publishable_a6QnZQ7JZ_Hvdee-ZRn_RA_mrPCynuv" };
 
 const Back = (() => {
-  const demo = !SUPA.url, lee = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch { return v; } }, pon = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+  const demo = !SUPA.url || !SUPA.anon, lee = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch { return v; } }, pon = (k, v) => localStorage.setItem(k, JSON.stringify(v));
   const falla = m => { throw new Error(m); };
 
   /* ---------- Demostración ---------- */

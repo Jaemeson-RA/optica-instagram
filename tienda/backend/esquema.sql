@@ -86,5 +86,12 @@ language sql security definer set search_path = public as
 $$ delete from auth.users where id = auth.uid() $$;
 revoke execute on function public.borra_mi_cuenta() from anon;
 
+-- Permisos de la API (los proyectos nuevos no los dan solos). Las políticas de arriba siguen limitando cada fila.
+grant usage on schema public to anon, authenticated;
+grant select on public.modelos to anon;
+grant select, insert, update, delete on public.perfiles, public.favoritos, public.cotizaciones, public.modelos to authenticated;
+grant execute on function public.es_admin() to anon, authenticated;
+grant execute on function public.borra_mi_cuenta() to authenticated;
+
 -- Para nombrar a la primera persona administradora (después de que cree su cuenta en el sitio):
 -- insert into public.admins select id from auth.users where email = 'correo-de-la-duena@ejemplo.cl';
