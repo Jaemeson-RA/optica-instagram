@@ -55,8 +55,11 @@ const puestos = id => { const m = MARCOS.find(x => x.ref === id); if (!m) return
   if (m.d) return [...new Set([m.dm, m.dh].filter(Boolean))].map(f => [`${F}pu/${f}.jpg`, "Deportista con el modelo " + id]);
   return (m.f.includes("hombre") ? ["c8"] : ["c6", "c7"]).map(c => [`${F}pu/${c}-${m.f.slice(3)}.jpg`, "Persona con el modelo " + id + " puesto"]); };
 
-/* Los cambios hechos en el panel de administración (precio, nombre, oculto, destacado) se aplican encima del catálogo */
-const aplicaAjustes = aj => { TODOS.forEach(m => { const a = aj[m.id]; if (!a) return; if (a.precio != null && a.precio !== "") m.precio = +a.precio; if (a.nombre) m.nombre = a.nombre; m.oculto = !!a.oculto; m.destacado = !!a.destacado; }); MODELOS = TODOS.filter(m => !m.oculto); };
+/* Los cambios hechos en el panel de administración (precio, nombre, oculto, destacado y modelos nuevos) se aplican encima del catálogo */
+const aplicaAjustes = aj => {
+  /* Modelos creados a mano en el panel: van primero, como novedad */
+  Object.values(aj).forEach(a => { const c = a && a.nuevo && CATS.find(x => x.k === a.categoria); if (!c || !a.id || !a.foto || modelo(a.id)) return; TODOS.unshift({ id: a.id, k: c.k, l: c.l, f: a.foto, precio: c.precio, nuevo: true, descripcion: a.descripcion || "" }); });
+  TODOS.forEach(m => { const a = aj[m.id]; if (!a) return; if (a.precio != null && a.precio !== "") m.precio = +a.precio; if (a.nombre) m.nombre = a.nombre; m.oculto = !!a.oculto; m.destacado = !!a.destacado; }); MODELOS = TODOS.filter(m => !m.oculto); };
 
 const wa = "https://wa.me/" + String(d.whatsapp).replace(/\D/g, "");
 const waTxt = t => wa + "?text=" + encodeURIComponent(t);
@@ -68,7 +71,7 @@ const pag = document.body.dataset.pagina;
 document.getElementById("cab").innerHTML = `<div class="ancho">
   <a class="marca" href="./">${D.nombre}</a>
   <nav aria-label="Principal">${NAV.map(n => `<a href="${n[0]}.html"${n[0] === pag ? ' aria-current="page"' : ""}>${n[2] ? `<span class="largo">${n[1]}</span><span class="corto">${n[2]}</span>` : n[1]}</a>`).join("")}</nav>
-  <div class="cab-der"><a class="cuenta-ico" href="cuenta.html" aria-label="Mi cuenta"${pag === "cuenta" ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+  <div class="cab-der"><a class="cuenta-ico" href="cuenta.html"${pag === "cuenta" ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Entrar</span></a>
   <button class="btn lleno ver-lista" type="button">Mi lista</button></div></div>`;
 document.getElementById("pie").innerHTML = `<div class="ancho pie-cols">
   <div><b>${D.nombre}</b><p>${D.direccion}<br>${D.comuna}, ${D.ciudad}<br>${D.horario}</p></div>
