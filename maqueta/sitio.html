@@ -505,6 +505,7 @@ const ESTILOS = {
   4: { n: "Color", orden: ["heroe", "busca", "color", "coleccion", "puestos", "probador", "packs", "promesas", "visita", "servicios", "opiniones", "insta", "local", "cierre"] }
 };
 const q = new URLSearchParams(location.search), est = ESTILOS[q.get("estilo")] ? q.get("estilo") : "1";
+if (est === "4") location.replace("../tienda/");  // el estilo Color ya es el sitio completo, con cuentas
 document.body.dataset.estilo = est;
 if (q.get("vista") === "mini") document.body.classList.add("mini");
 

@@ -70,7 +70,7 @@ document.getElementById("lista").innerHTML = E.map((e, i) => `
       <h2>${i + 1}. ${e[0]}</h2>
       <p>${e[1]}</p>
       <dl><dt>Pone adelante</dt><dd>${e[2]}</dd><dt>Le habla a</dt><dd>${e[3]}</dd><dt>Letras</dt><dd>${e[5]}</dd><dt>Colores</dt><dd class="paleta">${e[4].map(c => `<i style="background:${c}"></i>`).join("")}</dd></dl>
-      <a class="btn" href="sitio.html?estilo=${i + 1}">Abrir la maqueta</a>${i === 3 ? `<a class="btn" href="../tienda/">Abrir el sitio completo</a>` : ""}
+      ${i === 3 ? `<a class="btn" href="../tienda/">Abrir el sitio completo</a>` : `<a class="btn" href="sitio.html?estilo=${i + 1}">Abrir la maqueta</a>`}
     </div>
   </article>`).join("");
 function escala() { const w = movil.matches ? 390 : 1280; document.querySelectorAll(".vista").forEach(v => { v.querySelector("iframe").style.transform = `scale(${v.clientWidth / w})`; }); }
