@@ -62,7 +62,14 @@
     document.getElementById("borrar").onclick = async e => { if (!seguro) { seguro = true; e.target.textContent = "Sí, eliminar todo"; e.target.classList.add("lleno"); return; } try { await Back.borraCuenta(); location.href = "./"; } catch (err) { aviso(err.message); } };
   };
 
-  const s = await listo;
-  if (!s) fuera(); else if (s.admin) { main.innerHTML = cab("Sesión de administración") + `<section><div class="ancho"><div class="acciones" style="margin:0"><a class="btn lleno" href="admin.html">Ir al panel</a><button class="btn" type="button" id="salir">Cerrar sesión</button></div></div></section>`; document.getElementById("salir").onclick = async () => { await Back.sale(); location.reload(); }; }
+  const s = await listo, tipo = await Back.tipoEnlace();
+  if (s && (tipo === "recovery" || tipo === "invite")) {
+    main.innerHTML = cab("Elige tu contraseña") + `<section class="fondo-sup"><div class="ancho"><div class="caja estrecho"><form id="f-clave" novalidate>
+      <p>Cuenta: <b>${esc(s.email)}</b></p>
+      <div class="campo"><label for="clave">Contraseña nueva</label><input id="clave" name="clave" type="password" autocomplete="new-password" minlength="8" required><small>Mínimo 8 caracteres.</small></div>
+      <p class="mensaje" id="msj" role="status"></p><button class="btn lleno" type="submit">Guardar contraseña</button></form></div></div></section>`;
+    document.getElementById("f-clave").onsubmit = async e => { e.preventDefault(); const c = e.target.clave.value; if (c.length < 8) return aviso("La contraseña debe tener al menos 8 caracteres."); try { await Back.cambiaClave(c); location.href = s.admin ? "admin.html" : "cuenta.html"; } catch (err) { aviso(err.message); } };
+  }
+  else if (!s) fuera(); else if (s.admin) { main.innerHTML = cab("Sesión de administración") + `<section><div class="ancho"><div class="acciones" style="margin:0"><a class="btn lleno" href="admin.html">Ir al panel</a><button class="btn" type="button" id="salir">Cerrar sesión</button></div></div></section>`; document.getElementById("salir").onclick = async () => { await Back.sale(); location.reload(); }; }
   else dentro(s);
 })();

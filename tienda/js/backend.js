@@ -20,7 +20,7 @@ const Back = (() => {
     async entra(email) { const u = lee("tienda.usuarios", {})[email]; if (!u) falla("No encontramos una cuenta con ese correo."); pon("tienda.sesion", { id: u.id, email, admin: false }); },
     async entraAdmin() { pon("tienda.sesion", { id: "demo-admin", email: "admin@demo", admin: true }); },
     async sale() { localStorage.removeItem("tienda.sesion"); },
-    async recupera() {},
+    async recupera() {}, async tipoEnlace() { return null; }, async cambiaClave() {},
     async perfil() { const s = lee("tienda.sesion", null); return s && lee("tienda.usuarios", {})[s.email] || null; },
     async guardaPerfil(p) { const s = lee("tienda.sesion", null), us = lee("tienda.usuarios", {}), a = us[s.email]; if (p.correos !== a.correos) p.correos_fecha = new Date().toISOString(); us[s.email] = { ...a, ...p }; pon("tienda.usuarios", us); },
     async favoritos() { const s = lee("tienda.sesion", null); return s ? lee("tienda.fav." + s.id, null) : null; },
@@ -45,7 +45,14 @@ const Back = (() => {
     if (!r.ok) falla({ invalid_credentials: "Correo o contraseña incorrectos.", user_already_exists: "Ya existe una cuenta con ese correo.", weak_password: "La contraseña es muy corta.", email_not_confirmed: "Falta confirmar tu correo: revisa tu bandeja." }[j && (j.error_code || j.code)] || "No pudimos completar la operación. Intenta de nuevo.");
     return j;
   };
-  const tok = async () => { if (!S) return null; if (Date.now() > S.v) { try { guarda(await pide("/auth/v1/token?grant_type=refresh_token", { metodo: "POST", cuerpo: { refresh_token: S.r } })); } catch { guarda(null); } } return S && S.t; };
+  /* Enlaces de los correos (confirmar, invitación, cambiar contraseña): llegan con la sesión en el # de la dirección */
+  let tipo = null;
+  const enlace = (async () => {
+    const h = new URLSearchParams(location.hash.slice(1)), t = h.get("access_token"); if (!t) return;
+    history.replaceState(null, "", location.pathname + location.search);
+    try { const user = await pide("/auth/v1/user", { token: t }); guarda({ access_token: t, refresh_token: h.get("refresh_token"), expires_in: +h.get("expires_in") || 3600, user }); tipo = h.get("type"); } catch {}
+  })();
+  const tok = async () => { await enlace; if (!S) return null; if (Date.now() > S.v) { try { guarda(await pide("/auth/v1/token?grant_type=refresh_token", { metodo: "POST", cuerpo: { refresh_token: S.r } })); } catch { guarda(null); } } return S && S.t; };
   const db = async (ruta, o = {}) => pide("/rest/v1/" + ruta, { ...o, token: await tok() });
   return {
     demo: false,
@@ -54,6 +61,8 @@ const Back = (() => {
     async entra(email, clave) { guarda(await pide("/auth/v1/token?grant_type=password", { metodo: "POST", cuerpo: { email, password: clave } })); },
     async sale() { const t = await tok(); if (t) await pide("/auth/v1/logout", { metodo: "POST", token: t }).catch(() => {}); guarda(null); },
     async recupera(email) { await pide("/auth/v1/recover", { metodo: "POST", cuerpo: { email } }); },
+    async tipoEnlace() { await enlace; return tipo; },
+    async cambiaClave(clave) { await pide("/auth/v1/user", { metodo: "PUT", cuerpo: { password: clave }, token: await tok() }); },
     async perfil() { if (!await tok()) return null; const p = (await db("perfiles?select=*&id=eq." + S.id))[0]; return p ? { ...p, email: S.email } : null; },
     async guardaPerfil(p) { await db("perfiles?id=eq." + S.id, { metodo: "PATCH", cuerpo: p }); },
     async favoritos() { if (!await tok()) return null; const f = await db("favoritos?select=modelo&order=creado"); return f.length ? f.map(x => x.modelo) : null; },
